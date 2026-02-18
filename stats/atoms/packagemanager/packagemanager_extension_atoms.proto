@@ -38,6 +38,10 @@ extend Atom {
       [(module_name) = "framework"];
   optional PiaInstallStagesReported pia_install_stages_reported = 1320
       [(module_name) = "packageinstaller"];
+  optional AppLockEnabledStateChanged app_lock_enabled_state_changed = 1392
+      [(module_name) = "framework"];
+  optional AppLockDailySnapshot app_lock_daily_snapshot = 10274
+      [(module_name) = "framework"];
 }
 
 /**
@@ -649,3 +653,46 @@ message PiaInstallStagesReported {
   repeated int32 install_stages_latency_ms = 4[(unit) = UNIT_MILLISECONDS];
 }
 
+/**
+ * Logs when the App Lock enablement state of an application is changed.
+ *
+ * Pushed from:
+ *   frameworks/base/services/core/java/com/android/server/pm/AppLockPackageHelper.java
+ */
+message AppLockEnabledStateChanged {
+    // The UID of the application for which the App Lock enabled state was changed.
+    optional int32 package_uid = 1 [(is_uid) = true];
+
+    // True if App Lock was enabled, or false if disabled.
+    optional bool new_state = 2;
+
+    // The reason why the App Lock enabled state was changed.
+    enum ChangeReason {
+        CHANGE_REASON_UNKNOWN = 0;
+        // The state change was triggered by explicit user choices.
+        CHANGE_REASON_USER_SETTINGS = 1;
+        // The state change was triggered by generic device updates (e.g. apps updated to headless,
+        // apps added to App Lock exempt list, or user profile changes).
+        CHANGE_REASON_DEVICE_UPDATES = 2;
+        // The state change was triggered by device credential changes (e.g. PIN/pattern/password
+        // removal).
+        CHANGE_REASON_DEVICE_CREDENTIAL_CHANGED = 3;
+        // The state change was triggered when a previously locked app was reinstalled.
+        CHANGE_REASON_LOCKED_APP_REINSTALLED = 4;
+    }
+    optional ChangeReason change_reason = 3;
+}
+
+/**
+ * Logs the daily snapshot of App Lock usage for a user.
+ *
+ * Pulled from:
+ *   frameworks/base/services/core/java/com/android/server/pm/AppLockPackageHelper.java
+ */
+message AppLockDailySnapshot {
+    // The user Id (as returned by UserHandle#getIdentifier()) for whom the snapshot was taken.
+    optional int32 user_id = 1;
+
+    // The number of packages that have App Lock enabled for this user.
+    optional int32 enabled_app_count = 2;
+}
