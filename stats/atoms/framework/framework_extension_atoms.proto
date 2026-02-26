@@ -1740,6 +1740,10 @@ message BinderCallsReported {
         },
         (unit) = UNIT_MICROSECONDS
       ];
+    // Whether the call blocked the main thread.
+    // This is a dimension used to aggregate the stats along with the
+    // client_uid, server_uid, aidl_interface, aidl_method.
+    optional bool blocking_main_thread = 16;
 }
 
 /**
