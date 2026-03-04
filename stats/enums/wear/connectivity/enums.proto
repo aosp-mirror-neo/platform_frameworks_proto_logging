@@ -42,7 +42,7 @@ enum MediatorAction {
 }
 
 /**
- * Keep sorted order in each block. Last enum num is 60
+ * Keep sorted order in each block. Last enum num is 61
  */
 enum TriggerEvent {
     TRIGGER_EVENT_UNKNOWN = 0;
@@ -78,6 +78,7 @@ enum TriggerEvent {
     WIFI_STATE_DISABLED = 26;
     WIFI_STATE_ENABLED = 27;
     WIFI_STATE_ENABLED_UNEXPECTED = 28;
+    NUM_WIFI_P2P_REQ_UPDATE = 61;
 
     // WearCellularMediator Only
     CELL_AUTO_SETTING = 29;
@@ -118,7 +119,7 @@ enum TriggerEvent {
 }
 
 /**
- * Keep sorted order in each block. Last enum num is 52
+ * Keep sorted order in each block. Last enum num is 55
  */
 enum Reason {
     REASON_UNKNOWN = 0;
@@ -188,6 +189,9 @@ enum Reason {
     OFF_POOR_SIGNAL = 51;
     ON_PEEK_SIGNAL = 52;
     ON_MODE_MANAGER = 53;
+
+    OFF_WIFI_P2P = 54;
+    ON_WIFI_P2P = 55;
 }
 
 /**
