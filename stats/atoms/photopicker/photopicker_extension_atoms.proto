@@ -70,6 +70,9 @@ extend Atom {
       [(module_name) = "mediaprovider"];
   optional PhotopickerSearchBarDisplayed photopicker_search_bar_displayed = 1130
       [(module_name) = "mediaprovider"];
+  optional PhotopickerSelectionParamsReported
+      photopicker_selection_params_reported = 1364
+      [(module_name) = "mediaprovider"];
 }
 
 /*
@@ -108,6 +111,7 @@ message PhotopickerApiInfoReported {
   optional bool is_local_search_enabled = 13;
   optional bool is_transcoding_requested = 14;
   optional android.photopicker.HighlightQueryType query_highlight_type = 15;
+  optional android.photopicker.ThumbnailAspectRatio thumbnail_aspect_ratio = 16;
 }
 
 /*
@@ -275,4 +279,18 @@ message PhotopickerSearchBarDisplayed {
   // that session.
   optional int32 session_id = 1;
   optional android.photopicker.SearchBarState  search_bar_state = 2;
+}
+
+/*
+ Logs details about the selection params set by the app
+ */
+message PhotopickerSelectionParamsReported {
+  optional int32 session_id = 1;
+  optional int64 max_media_item_size_bytes = 2 [(unit) = UNIT_BYTES];
+  optional int64 max_video_duration_nanos = 3 [(unit) = UNIT_NANOSECONDS];
+  optional int64 min_video_duration_nanos = 4 [(unit) = UNIT_NANOSECONDS];
+  optional int64 max_media_item_resolution_pixels = 5;
+  optional int64 min_media_item_resolution_pixels = 6;
+  optional android.photopicker.MediaType mime_types = 7;
+  optional int64 max_selection_batch_size_bytes = 8 [(unit) = UNIT_BYTES];
 }
