@@ -675,6 +675,7 @@ enum EventType {
   BOND_REPAIR = 66;
   LE_ENCRYPTION = 67;
   BREDR_ENCRYPTION = 68;
+  PAIRING_TYPE = 69;
 
   // AVDTP L2CAP Events
   AVDTP_L2CAP_CONNECTION_REQUEST_SENT = 500;
@@ -896,6 +897,13 @@ enum State {
   ENABLED = 183;
   DISABLED = 184;
 
+  // Pairing types
+  LE_SECURE_CONNECTIONS = 185;
+  BREDR_SECURE_CONNECTIONS = 186;
+  BREDR_SSP = 187;
+  BREDR_LEGACY = 188;
+  LE_LEGACY = 189;
+
   // L2CAP conn Result Codes
   // Define in packages/modules/Bluetooth/system/stack/include/l2cdefs.h
   L2CAP_CONN_STATUS_OK = 500;
@@ -1013,7 +1021,6 @@ enum State {
   STATE_NONE_REASON_REPEATED_ATTEMPTS = 1216;
   STATE_NONE_REASON_REMOTE_AUTH_CANCELED = 1217;
   STATE_NONE_REASON_REMOVED = 1218;
-
 
   // Bond fail at HCI layer
   STATE_NONE_HCI_PAGE_TIMEOUT = 1220;
