@@ -106,8 +106,12 @@ message VcnNetworkValidationStatusReported {
 message VcnUnderlyingNetworksStateChanged {
     // gw_id associated with the relevant VcnGatewayConnection.
     optional int32 gw_id = 1;
-    // The number of validated underlying networks tracked by the VcnGatewayConnection's UnderlyingNetworkController.
+    // The total number of validated underlying networks tracked by the VcnGatewayConnection's UnderlyingNetworkController.
     optional int32 validated_underlying_network_count = 2;
+    // The number of validated underlying cellular networks.
+    optional int32 cellular_validated_underlying_network_count = 3;
+    // The number of validated underlying wifi networks.
+    optional int32 wifi_validated_underlying_network_count = 4;
 }
 
 /**
