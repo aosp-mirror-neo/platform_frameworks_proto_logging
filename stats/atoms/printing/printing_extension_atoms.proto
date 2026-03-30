@@ -73,6 +73,7 @@ message FrameworkPrinterDiscovery {
 message FrameworkMainPrintUiLaunched {
   repeated int32 print_service_uids = 1 [(is_uid) = true];
   optional int32 printer_count = 2;
+  optional int32 calling_package_uid = 3 [(is_uid) = true];
 }
 
 // Logged from frameworks/base/packages/PrintSpooler/src/com/android/printspooler/ui/PrintActivity.java
