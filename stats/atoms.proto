@@ -7304,6 +7304,10 @@ message DreamUiEventReported {
 
     // The name of the dream component, which identifies the type of the dream.
     optional string dream_component_name = 4;
+
+    // The angle the device is postured when a dream ui event occurred.
+    // Only applicable when start dream "while charging and upright" setting was selected.
+    optional int32 device_angle_degrees = 5;
 }
 
 /**
