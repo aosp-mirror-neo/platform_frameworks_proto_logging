@@ -292,13 +292,17 @@ message PowerStatsEnergyConsumedReported {
     NULL = 1;
     // Results returned were as expected in terms of size and order.
     SUCCESS = 2;
-    // Results returned were missing entries as compared to the input.
-    MISSING = 3;
-    // Results returned were out of order as compared to the input.
-    OUT_OF_ORDER = 4;
+    // Results returned were anomalous, eg. missing some inputs.
+    ANOMALOUS = 3;
   }
-  optional ResultsType resultsType = 1;
+  optional ResultsType results_type = 1;
   optional int32 energy_consumer_type = 2;
-  repeated int64 energy_consumer_ids = 3;
-  repeated int64 energy_consumer_result_ids = 4;
+  repeated int32 energy_consumer_ids = 3;
+  repeated int32 energy_consumer_result_ids = 4;
+  // Results returned were missing some entries from the input.
+  optional bool results_missing = 5;
+  // Results returned were out of order as compared to the input.
+  optional bool results_out_of_order = 6;
+  // Results returned were having different length as compared to the input.
+  optional bool results_length_mismatch = 7;
 }
