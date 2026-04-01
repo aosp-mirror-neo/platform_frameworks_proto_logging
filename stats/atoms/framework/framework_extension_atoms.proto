@@ -180,6 +180,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional AnrWarningApiReported anr_warning_api_reported = 1344
       [(module_name) = "framework"];
+  optional NativeSubspeciesZygoteForked native_subspecies_zygote_forked = 1356
+      [(module_name) = "framework"];
 }
 
 /**
@@ -2181,6 +2183,23 @@ message MemoryLimiterOverLimitEvent {
   optional int32 limit_percent = 3 [(unit) = UNIT_PERCENTAGE];
   // The absolute limit, int bytes.
   optional int64 limit_absolute = 4;
+}
+
+/**
+ * Reports that a Subspecies Zygote has been forked from the Native Zygote.
+ * Logged from: system/zygote/zygote/src/server.rs
+ * Estimated Logging Rate:
+ *   On average, there should be less than ten events per day; this event occurs
+ *   when applications using Native Subspecies (App) Zygote (re)launch the
+ *   process.
+ */
+message NativeSubspeciesZygoteForked {
+  // The name of the subspecies zygote being forked (e.g. "chrome_zygote_native")
+  optional string subspecies_name = 1;
+
+  // The latency between the fork request arrival and the fork completion (in
+  // milliseconds).
+  optional int64 latency_ms = 2 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**
