@@ -42,6 +42,10 @@ extend Atom {
       1126 [(module_name) = "profiling"];
   optional ProfilingTriggerCallbackStatus profiling_trigger_callback_status =
       1317 [(module_name) = "profiling"];
+  optional ProfilingRateLimiterCheck profiling_rate_limiter_check =
+      1357 [(module_name) = "profiling"];
+  optional ProfilingRateLimiterStorageFailure profiling_rate_limiter_storage_failure =
+      1358 [(module_name) = "profiling"];
 }
 
 /*
@@ -161,4 +165,38 @@ message ProfilingTriggerCallbackStatus {
     optional int32 uid = 1 [(is_uid) = true];
     optional TriggerType trigger_type = 2;
     optional CallbackStatus status = 3;
+}
+
+/**
+  * Logs when the rate limiter is checked for a profiling request or trigger.
+  *
+  * Logs from: packages/modules/Profiling/service/java/com/android/os/profiling/RateLimiter.java
+  *
+  * Estimated Logging Rate:
+  * Peak: 3/minute | Avg: <50/day
+  */
+message ProfilingRateLimiterCheck {
+    optional int32 uid = 1 [(is_uid) = true];
+    optional bool is_rate_limiter_disabled = 2;
+    optional ProfilingRateLimiterResult rate_limiter_result = 3;
+    optional int64 time_since_boot_ms = 4 [(unit) = UNIT_MILLISECONDS];
+    optional int32 time_bucket_id = 5;
+    optional int32 time_bucket_max_cost_uid = 6;
+    optional int32 time_bucket_max_cost_system = 7;
+    optional int32 time_bucket_uid_consumed_cost = 8;
+    optional int32 time_bucket_system_consumed_cost = 9;
+    optional bool had_storage_falures = 10;
+}
+
+/**
+  * Logs when there is a storage failure reading or writing rate limiter data to storage.
+  *
+  * Logs from: packages/modules/Profiling/service/java/com/android/os/profiling/RateLimiterBase.java
+  *
+  * Estimated Logging Rate:
+  * Peak: 1/hour | Avg: <5/day
+  */
+message ProfilingRateLimiterStorageFailure {
+    optional int32 uid = 1 [(is_uid) = true];
+    optional ProfilingRateLimiterStorageFailureType failure_reason = 2;
 }
