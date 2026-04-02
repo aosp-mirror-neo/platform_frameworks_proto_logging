@@ -8167,6 +8167,12 @@ message BroadcastDeliveryEventReported {
     // How long since this package was stopped, if it was in
     // package_stopped_state == PACKAGE_STATE_STOPPED
     optional int64 millis_since_stopped = 19;
+
+    /** The process name of the broadcast receiver */
+    optional string receiver_process_name = 20;
+
+    /** The process name of the broadcast sender */
+    optional string sender_process_name = 21;
 }
 
 /**
