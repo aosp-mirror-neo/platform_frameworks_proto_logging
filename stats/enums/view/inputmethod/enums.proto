@@ -281,7 +281,7 @@ enum ImeRequestPhaseEnum {
     // The control target reported its requestedVisibleTypes back to WindowManagerService.
     PHASE_SERVER_UPDATE_DISPLAY_WINDOW_REQUESTED_VISIBLE_TYPES = 69;
     // The requestedVisibleTypes have not been changed, so this request is not continued.
-    PHASE_WM_REQUESTED_VISIBLE_TYPES_NOT_CHANGED = 70 [deprecated = true];
+    PHASE_SERVER_REQUESTED_VISIBLE_TYPES_NOT_CHANGED = 70;
     // Updating the currently animating types on the client side.
     PHASE_CLIENT_UPDATE_ANIMATING_TYPES = 71;
     // Updating the animating types in the WindowState on the WindowManager side.
@@ -302,5 +302,7 @@ enum ImeRequestPhaseEnum {
     PHASE_SERVER_ALREADY_VISIBLE = 79;
     // The show/hide request will be dispatched to the InsetsController of the ViewRootImpl.
     PHASE_CLIENT_INSETS_CONTROLLER_DISPATCH = 80;
+    // There is no ImeInsetsSourceProvider to dispatch the request to show the IME to.
+    PHASE_SERVER_NO_IME_INSETS_SOURCE_PROVIDER = 81;
 }
 
