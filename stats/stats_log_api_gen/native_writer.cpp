@@ -210,7 +210,7 @@ static int write_native_method_body_typesafe(FILE* out, const AtomDecl& atomDecl
     }
 
     // looping over atomDecl->fields due to we need to have access to field names
-    for (auto& field : atomDecl.fields) {
+    for (const auto& field : atomDecl.fields) {
         const char* fName = field.name.c_str();
         switch (field.javaType) {
             case JAVA_TYPE_ATTRIBUTION_CHAIN:
@@ -218,7 +218,7 @@ static int write_native_method_body_typesafe(FILE* out, const AtomDecl& atomDecl
                 fprintf(out, "    aChainUids_%s.reserve(atom.%s.size());\n", fName, fName);
                 fprintf(out, "    std::vector<const char*> aChainTags_%s;\n", fName);
                 fprintf(out, "    aChainUids_%s.reserve(atom.%s.size());\n", fName, fName);
-                fprintf(out, "    for (auto& aNode : atom.%s) {\n", fName);
+                fprintf(out, "    for (const auto& aNode : atom.%s) {\n", fName);
                 fprintf(out, "        aChainUids_%s.push_back(aNode.uid);\n", fName);
                 fprintf(out, "        aChainTags_%s.push_back(aNode.tag.c_str());\n", fName);
                 fprintf(out, "    }\n");
@@ -334,7 +334,7 @@ static void write_native_method_call(FILE* out, const string& methodName,
 
 static int write_native_stats_write_methods_typesafe(FILE* out, const Atoms& atoms,
                                                      const int minApiLevel) {
-    for (auto& atomDecl : atoms.decls) {
+    for (const auto& atomDecl : atoms.decls) {
         const bool atomHasRepeatedFields = contains_repeated_field(atomDecl->fields);
         if (minApiLevel < API_T && atomHasRepeatedFields) {
             fprintf(stderr, "Found repeated field type with minApiLevel < T.");
@@ -574,7 +574,7 @@ static void write_native_stats_write_non_chained_methods(FILE* out,
         // First arg is Attribution Chain.
         newSignature.push_back(JAVA_TYPE_ATTRIBUTION_CHAIN);
 
-        // Followed by the originial signature except the first 2 args.
+        // Followed by the original signature except the first 2 args.
         newSignature.insert(newSignature.end(), signature.begin() + 2, signature.end());
 
         const char* uidName = attributionDecl.fields.front().name.c_str();
@@ -748,7 +748,7 @@ int write_stats_log_header_typesafe(FILE* out, const Atoms& atoms, const string&
     fprintf(out, "// Write methods\n");
     fprintf(out, "//\n");
 
-    for (auto& atomDecl : atoms.decls) {
+    for (const auto& atomDecl : atoms.decls) {
         const string closer = contains_repeated_field(atomDecl->fields)
                                       ? " __INTRODUCED_IN(__ANDROID_API_T__)"
                                       : "";

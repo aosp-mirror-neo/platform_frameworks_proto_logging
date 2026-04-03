@@ -501,11 +501,23 @@ static int run(int argc, char const* const* argv) {
         }
 
         if (!isVendor) {
-            errorCount = android::stats_log_api_gen::write_stats_log_java(
-                    out, atoms, attributionDecl, javaClass, javaPackage, minApiLevel,
-                    supportWorkSource, javaStaticMethods, includeExtraSrcs);
+            if (typeSafe) {
+                errorCount = android::stats_log_api_gen::write_stats_log_java_typesafe(
+                        out, atoms, attributionDecl, javaClass, javaPackage, minApiLevel,
+                        supportWorkSource, javaStaticMethods, includeExtraSrcs);
+            } else {
+                errorCount = android::stats_log_api_gen::write_stats_log_java(
+                        out, atoms, attributionDecl, javaClass, javaPackage, minApiLevel,
+                        supportWorkSource, javaStaticMethods, includeExtraSrcs);
+            }
 #ifdef WITH_VENDOR
         } else {
+            if (typeSafe) {
+                // TODO (b/499355937): Support Java type-safe Vendor atoms logging code
+                fprintf(stderr,
+                        "Vendor Java Type-safe code generation not supported http://b/499355937");
+                return 1;
+            }
             if (supportWorkSource) {
                 fprintf(stderr, "The attribution chain is not supported for vendor atoms");
                 return 1;

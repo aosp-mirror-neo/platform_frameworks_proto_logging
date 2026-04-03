@@ -423,6 +423,28 @@ vector<AtomField> get_enum_fields(const AtomDecl& atomDecl) {
     return enum_fields;
 }
 
+int get_enum_types(const AtomDecl& atomDecl, map<string, AtomField>& enums) {
+    for (const auto& field : get_enum_fields(atomDecl)) {
+        // There might be N fields with the same enum type
+        // avoid duplication definitions
+        const auto& result = enums.insert(std::make_pair(field.enumTypeName, field));
+        if (!result.second) {
+            // test if fully qualified name is also the same
+            const auto& existingEnumTypeNameFull = result.first->second.enumTypeNameFull;
+            if (existingEnumTypeNameFull != field.enumTypeNameFull) {
+                fprintf(stderr, "Duplicated enum type name detected %s vs %s\n",
+                        existingEnumTypeNameFull.c_str(), field.enumTypeNameFull.c_str());
+                fprintf(stderr,
+                        "Unsupported fully qualified type names generation. "
+                        "Vote up for http://b/460830603\n");
+                return 1;
+            }
+            continue;
+        };
+    }
+    return 0;
+}
+
 string to_cpp_typesafe_name(const AtomField& field) {
     switch (field.javaType) {
         case JAVA_TYPE_BOOLEAN:
@@ -554,7 +576,7 @@ static bool contains_repeated_field(const vector<java_type_t>& signature) {
 }
 
 bool contains_repeated_field(const vector<AtomField>& atomFields) {
-    for (auto& field : atomFields) {
+    for (const auto& field : atomFields) {
         if (is_repeated_field(field.javaType)) {
             return true;
         }
@@ -655,6 +677,46 @@ void write_native_atom_constants(FILE* out, const Atoms& atoms, const AtomDecl& 
     fprintf(out, "\n");
 }
 
+// Writes the default value for a field, handling C++ vs Java specifics.
+// Returns 0 on success, 1 on error.
+int write_field_default_value(FILE* out, const AtomField& field, bool isJava) {
+    if (field.defaultValue.index() == 0) {
+        if (!isJava) {  // C++ requires explicit default initialization for some types.
+            fprintf(out, " = {}");
+        }
+        return 0;
+    }
+
+    fprintf(out, " = ");
+    if (get_if<string>(&field.defaultValue) != nullptr) {
+        fprintf(out, "\"%s\"", get<string>(field.defaultValue).c_str());
+    } else if (get_if<bool>(&field.defaultValue) != nullptr) {
+        fprintf(out, "%s", get<bool>(field.defaultValue) ? "true" : "false");
+    } else if (get_if<int32_t>(&field.defaultValue) != nullptr) {
+        fprintf(out, "%d", get<int32_t>(field.defaultValue));
+    } else if (get_if<int64_t>(&field.defaultValue) != nullptr) {
+        if (isJava) {
+            fprintf(out, "%" PRId64 "L", get<int64_t>(field.defaultValue));
+        } else {
+            fprintf(out, "%" PRId64, get<int64_t>(field.defaultValue));
+        }
+    } else if (get_if<float>(&field.defaultValue) != nullptr) {
+        fprintf(out, "%ff", get<float>(field.defaultValue));
+    } else if (get_if<AtomField::EnumValueConst>(&field.defaultValue) != nullptr) {
+        if (isJava) {
+            fprintf(out, "%s", get<AtomField::EnumValueConst>(field.defaultValue).name.c_str());
+        } else {
+            fprintf(out, "%s::%s", to_cpp_typesafe_name(field).c_str(),
+                    get<AtomField::EnumValueConst>(field.defaultValue).name.c_str());
+        }
+    } else {
+        fprintf(stderr, "[WARN] Unsupported default value type (%d)\n",
+                static_cast<int>(field.defaultValue.index()));
+        return 1;
+    }
+    return 0;
+}
+
 void write_native_atom_enums(FILE* out, const Atoms& atoms) {
     // Print constants for the enum values.
     fprintf(out, "//\n");
@@ -680,11 +742,30 @@ void write_native_atom_enums(FILE* out, const Atoms& atoms) {
     }
 }
 
-static int write_native_atom_enums_typesafe(FILE* out, const AtomDecl& atomFields);
+static int write_native_atom_enums_typesafe(FILE* out, const AtomDecl& atomFields) {
+    map<string, AtomField> enums;
+    if (get_enum_types(atomFields, enums) != 0) {
+        return 1;
+    }
+
+    for (const auto& [_, field] : enums) {
+        fprintf(out, "  enum %s {\n", field.enumTypeName.c_str());
+        size_t i = 0;
+        for (const auto& [val, name] : field.enumValues) {
+            fprintf(out, "    %s = %d", make_constant_name(name).c_str(), val);
+            char const* const comma = (i == field.enumValues.size() - 1) ? "" : ",";
+            fprintf(out, "%s\n", comma);
+            i++;
+        }
+
+        fprintf(out, "  };\n\n");
+    }
+    return 0;
+}
 
 int write_native_atom_types(FILE* out, const Atoms& atoms, const char* pushedApiName,
                             bool includeFields) {
-    for (auto& atomDecl : atoms.decls) {
+    for (const auto& atomDecl : atoms.decls) {
         // skip struct definition if no fields needed and no enums
         if (!includeFields && get_enum_fields(*atomDecl).empty()) {
             continue;
@@ -711,7 +792,7 @@ int write_native_atom_types(FILE* out, const Atoms& atoms, const char* pushedApi
         }
 
         // write fields
-        for (auto& field : atomDecl->fields) {
+        for (const auto& field : atomDecl->fields) {
             if (field.javaType == JAVA_TYPE_ATTRIBUTION_CHAIN) {
                 fprintf(out, "  std::vector<AttributionNode> %s;\n", field.name.c_str());
             } else {
@@ -719,75 +800,19 @@ int write_native_atom_types(FILE* out, const Atoms& atoms, const char* pushedApi
                 fprintf(out, "  %s %s", to_cpp_typesafe_name(field).c_str(), field.name.c_str());
 
                 // printing field default value if provided & supported
-                if (field.defaultValue.index() != 0) {
-                    if (get_if<string>(&field.defaultValue) != nullptr) {
-                        fprintf(out, " = \"%s\"", get<string>(field.defaultValue).c_str());
-                    } else if (get_if<bool>(&field.defaultValue) != nullptr) {
-                        fprintf(out, " = %s", get<bool>(field.defaultValue) ? "true" : "false");
-                    } else if (get_if<int32_t>(&field.defaultValue) != nullptr) {
-                        fprintf(out, " = %d", get<int32_t>(field.defaultValue));
-                    } else if (get_if<int64_t>(&field.defaultValue) != nullptr) {
-                        fprintf(out, " = %" PRId64, get<int64_t>(field.defaultValue));
-                    } else if (get_if<float>(&field.defaultValue) != nullptr) {
-                        fprintf(out, " = %ff", get<float>(field.defaultValue));
-                    } else if (get_if<AtomField::EnumValueConst>(&field.defaultValue) != nullptr) {
-                        fprintf(out, " = %s::%s", to_cpp_typesafe_name(field).c_str(),
-                                get<AtomField::EnumValueConst>(field.defaultValue).name.c_str());
-                    } else {
-                        fprintf(stderr, "[WARN] Unsupported default value type (%d)\n",
-                                static_cast<int>(field.defaultValue.index()));
-                        return 1;
-                    }
-                } else {
-                    fprintf(out, " = {}");
+                if (write_field_default_value(out, field, false /* isJava */) != 0) {
+                    return 1;
                 }
                 fprintf(out, ";\n");
             }
         }
 
-        fprintf(out, "  constexpr static int kAtomId = %d;\n",
-                static_cast<int>(atomDecl->code));
+        fprintf(out, "  constexpr static int kAtomId = %d;\n", static_cast<int>(atomDecl->code));
 
         fprintf(out, "  constexpr static int kFieldsCount = %d;\n",
                 static_cast<int>(atomDecl->fields.size()));
 
         fprintf(out, "};\n\n");
-    }
-    return 0;
-}
-
-static int write_native_atom_enums_typesafe(FILE* out, const AtomDecl& atomFields) {
-    // maps proto enumType to its full type name
-    map<string, string> processedEnums;
-    for (auto& field : get_enum_fields(atomFields)) {
-        // There might be N fields with the same enum type
-        // avoid duplication definitions
-        if (processedEnums.find(field.enumTypeName) != processedEnums.end()) {
-            // test if fully qualified name is also the same
-            if (processedEnums[field.enumTypeName] != field.enumTypeNameFull) {
-                fprintf(stderr, "Duplicated enum type name detected %s vs %s\n",
-                        processedEnums[field.enumTypeName].c_str(), field.enumTypeNameFull.c_str());
-                fprintf(stderr,
-                        "Unsupported fully qualified type names generation. "
-                        "Vote up for http://b/460830603\n");
-                return 1;
-            }
-            continue;
-        }
-
-        processedEnums.insert(std::make_pair(field.enumTypeName, field.enumTypeNameFull));
-
-        fprintf(out, "  enum %s {\n", field.enumTypeName.c_str());
-        size_t i = 0;
-        for (map<int, string>::const_iterator value = field.enumValues.begin();
-             value != field.enumValues.end(); value++) {
-            fprintf(out, "    %s = %d", make_constant_name(value->second).c_str(), value->first);
-            char const* const comma = (i == field.enumValues.size() - 1) ? "" : ",";
-            fprintf(out, "%s\n", comma);
-            i++;
-        }
-
-        fprintf(out, "  };\n\n");
     }
     return 0;
 }

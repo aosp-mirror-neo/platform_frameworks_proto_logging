@@ -7909,17 +7909,17 @@ message BinaryPushStateChanged {
 /* Test atom, is not logged anywhere */
 message TestAtomReported {
     repeated AttributionNode attribution_node = 1;
-    optional int32 int_field = 2;
-    optional int64 long_field = 3;
-    optional float float_field = 4;
-    optional string string_field = 5;
-    optional bool boolean_field = 6;
+    optional int32 int_field = 2 [default = 42];
+    optional int64 long_field = 3  [default = 4242424242424242];
+    optional float float_field = 4  [default = 4.2];
+    optional string string_field = 5 [default = "forty two"];
+    optional bool boolean_field = 6 [default = true];
     enum State {
         UNKNOWN = 0;
         OFF = 1;
         ON = 2;
     }
-    optional State state = 7;
+    optional State state = 7 [default = OFF];
     optional TrainExperimentIds bytes_field = 8 [(android.os.statsd.log_mode) = MODE_BYTES];
     repeated int32 repeated_int_field = 9;
     repeated int64 repeated_long_field = 10;

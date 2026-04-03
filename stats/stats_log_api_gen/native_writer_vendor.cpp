@@ -312,7 +312,7 @@ static int write_native_vendor_method_body_typesafe(FILE* out, const AtomDecl& a
 
     bool atomHasFieldsAnnotation = false;
     // looping over atomDecl->fields due to we need to have access to field names
-    for (auto& field : atomDecl.fields) {
+    for (const auto& field : atomDecl.fields) {
         // Exclude first field - which is reverseDomainName
         if (field.fieldNumber == 1) {
             continue;
@@ -454,7 +454,7 @@ static int write_native_vendor_method_body_typesafe(FILE* out, const AtomDecl& a
 }
 
 static int write_native_create_vendor_atom_methods_typesafe(FILE* out, const Atoms& atoms) {
-    for (auto& atomDecl : atoms.decls) {
+    for (const auto& atomDecl : atoms.decls) {
         if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
             const int ret = write_native_vendor_method_body_typesafe(out, *atomDecl);
             if (ret != 0) {
@@ -561,7 +561,7 @@ int write_stats_log_header_vendor_typesafe(FILE* out, const Atoms& atoms,
     fprintf(out, "// Write methods\n");
     fprintf(out, "//\n");
 
-    for (auto& atomDecl : atoms.decls) {
+    for (const auto& atomDecl : atoms.decls) {
         if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
             fprintf(out, "VendorAtom createVendorAtom(const %s& atom);\n",
                     atomDecl->message.c_str());
