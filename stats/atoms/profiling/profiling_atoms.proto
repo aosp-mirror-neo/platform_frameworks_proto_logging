@@ -176,16 +176,36 @@ message ProfilingTriggerCallbackStatus {
   * Peak: 3/minute | Avg: <50/day
   */
 message ProfilingRateLimiterCheck {
+    // The UID of the process making the rate limiter request
     optional int32 uid = 1 [(is_uid) = true];
+
+    // Whether the rate limiter has been disabled via adb.
     optional bool is_rate_limiter_disabled = 2;
+
+    // The result for the current bucket if specified, if no bucket is specified, it can fail with
+    // PROFILING_RATE_LIMITER_RESULT_DENIED_DATA_LOAD_FAILED or PROFILING_RATE_LIMITER_RESULT_UNSPECIFIED
     optional ProfilingRateLimiterResult rate_limiter_result = 3;
+
+    // Time since boot when the rate limiter check was made.
     optional int64 time_since_boot_ms = 4 [(unit) = UNIT_MILLISECONDS];
+
+    // The ID of the current time bucket, if no bucket is specified then it will be -1.
     optional int32 time_bucket_id = 5;
+
+    // Max cost allowed per-UID for the current time bucket. If no bucket is specified then it will be -1.
     optional int32 time_bucket_max_cost_uid = 6;
+
+    // Max cost allowed for all processes combined for current time bucket. If no bucket is specified then it will be -1.
     optional int32 time_bucket_max_cost_system = 7;
+
+    // Consumed cost for UID making the request within current time bucket. If no bucket is specified then it will be -1.
     optional int32 time_bucket_uid_consumed_cost = 8;
+
+    // Consumed cost for all processes combined within current time bucket. If no bucket is specified then it will be -1.
     optional int32 time_bucket_system_consumed_cost = 9;
-    optional bool had_storage_falures = 10;
+
+    // Whether there were any failures reading/writing rate limiter data to storage during this check.
+    optional bool had_storage_failures = 10;
 }
 
 /**
@@ -197,6 +217,9 @@ message ProfilingRateLimiterCheck {
   * Peak: 1/hour | Avg: <5/day
   */
 message ProfilingRateLimiterStorageFailure {
+    // The UID of the process who made the rate limiter check when storage failure occurred.
     optional int32 uid = 1 [(is_uid) = true];
+
+    // The storage failure reason.
     optional ProfilingRateLimiterStorageFailureType failure_reason = 2;
 }
