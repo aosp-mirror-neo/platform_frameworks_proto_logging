@@ -180,8 +180,6 @@ enum InteractionType {
     TASKBAR_ICON_APPEAR = 164;
     APP_UPDATE = 165;
     LAUNCHER_RECENTS_TO_HOME = 166;
-    DESKTOP_MODE_HOME_SCREEN_PEEK = 167;
-    DESKTOP_MODE_HOME_SCREEN_UNPEEK = 168;
 
     reserved 2;
     reserved 73 to 78; // For b/281564325.
