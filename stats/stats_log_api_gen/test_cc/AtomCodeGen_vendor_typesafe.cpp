@@ -589,5 +589,67 @@ TEST(ApiGenVendorAtomTypesafeTest, AtomFieldsDefaultValues) {
     EXPECT_EQ(atomData3.state, VendorAtomWithState3::TestState::TEST_STATE_1);
 }
 
+TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomTest) {
+    VendorAtom4 atomData{
+            .reverse_domain_name = kTestStringValue,
+            .float_field = kTestFloatValue,
+            .int_field = kTestIntValue,
+            .long_field = kTestLongValue,
+            .bool_field = kTestBoolValue,
+            .enum_field = VendorAtom4::EnumType4::TYPE_1,
+            .bool_repeated = {true, false, true},
+            .float_repeated = {kTestFloatValue, kTestFloatValue + 1.f, kTestFloatValue + 2.f},
+            .int_repeated = {kTestIntValue, kTestIntValue + 1, kTestIntValue + 2},
+            .long_repeated = {kTestLongValue, kTestLongValue + 1, kTestLongValue + 2},
+            .string_repeated = {kTestStringValue, kTestStringValue2, kTestStringValue},
+            .enum_repeated = {VendorAtom4::EnumType5::TYPE_5_1, VendorAtom4::EnumType5::TYPE_5_2}};
+
+    VendorAtom atom = createVendorAtom(atomData);
+
+    std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
+    ASSERT_TRUE(parsedAtomDataOpt.has_value());
+
+    const VendorAtom4& parsedAtomData = parsedAtomDataOpt.value();
+
+    // TODO: b/501526161 - Implement codegen for struct operator==()
+    EXPECT_EQ(parsedAtomData.reverse_domain_name, atomData.reverse_domain_name);
+    EXPECT_EQ(parsedAtomData.float_field, atomData.float_field);
+    EXPECT_EQ(parsedAtomData.int_field, atomData.int_field);
+    EXPECT_EQ(parsedAtomData.long_field, atomData.long_field);
+    EXPECT_EQ(parsedAtomData.bool_field, atomData.bool_field);
+    EXPECT_EQ(parsedAtomData.enum_field, atomData.enum_field);
+    EXPECT_EQ(parsedAtomData.bool_repeated, atomData.bool_repeated);
+    EXPECT_EQ(parsedAtomData.float_repeated, atomData.float_repeated);
+    EXPECT_EQ(parsedAtomData.int_repeated, atomData.int_repeated);
+    EXPECT_EQ(parsedAtomData.long_repeated, atomData.long_repeated);
+    EXPECT_EQ(parsedAtomData.string_repeated, atomData.string_repeated);
+    EXPECT_EQ(parsedAtomData.enum_repeated, atomData.enum_repeated);
+}
+
+TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidIdTest) {
+    VendorAtom4 atomData;
+    VendorAtom atom = createVendorAtom(atomData);
+    atom.atomId = 999999; // Invalid ID
+    std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
+    EXPECT_FALSE(parsedAtomDataOpt.has_value());
+}
+
+TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidValueCountTest) {
+    VendorAtom4 atomData;
+    VendorAtom atom = createVendorAtom(atomData);
+    atom.values.pop_back(); // Remove one value
+    std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
+    EXPECT_FALSE(parsedAtomDataOpt.has_value());
+}
+
+TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidValueTypeTest) {
+    VendorAtom4 atomData;
+    VendorAtom atom = createVendorAtom(atomData);
+    // Corrupt a type: field 0 is a float, change to string
+    atom.values[0].set<VendorAtomValue::stringValue>("wrong type");
+    std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
+    EXPECT_FALSE(parsedAtomDataOpt.has_value());
+}
+
 }  // namespace api_gen_vendor_tests
 }  // namespace android
