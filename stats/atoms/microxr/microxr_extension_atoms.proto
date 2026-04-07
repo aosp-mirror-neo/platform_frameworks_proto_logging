@@ -57,6 +57,8 @@ extend Atom {
       300008 [(module_name) = "microxr-vendor"];
   optional MicroXrMcuPowerWfiSleepInfoReported micro_xr_mcu_power_wfi_sleep_info_reported =
       300009 [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuDonDoffTriggerReported micro_xr_mcu_don_doff_trigger_reported = 300010
+      [(module_name) = "microxr-vendor"];
 }
 
 /**
@@ -600,3 +602,51 @@ message MicroXrMcuPowerWfiSleepInfoReported {
   // period.
   optional int64 total_sleep_duration_ms = 5 [(unit) = UNIT_MILLISECONDS];
 }
+
+/**
+ * Logged with certain frequency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrMcuDonDoffTriggerReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "com.google.microxr".
+  optional string reverse_domain_name = 1;
+
+  // The type of event that triggered a Don detection.
+  // Default value. This should not be used.
+  optional int64 don_trigger_unknown = 2;
+
+  // Don triggered by a physical proximity sensor.
+  optional int64 don_trigger_physical_p_sensor = 3;
+
+  // Don triggered by a machine learning model.
+  optional int64 don_trigger_machine_learning = 4;
+
+  // Don triggered by an audio event.
+  optional int64 don_trigger_audio = 5;
+
+  // The type of event that triggered a Doff detection.
+  // Default value. This should not be used.
+  optional int64 doff_trigger_unknown = 6;
+
+  // Doff triggered by a physical proximity sensor.
+  optional int64 doff_trigger_physical_p_sensor = 7;
+
+  // Doff triggered by a machine learning model.
+  optional int64 doff_trigger_machine_learning = 8;
+
+  // Doff triggered by an audio event.
+  optional int64 doff_trigger_audio = 9;
+
+  // Doff triggered by a stationary event.
+  optional int64 doff_trigger_stationary_event = 10;
+
+  // Doff triggered by a virtual hinge sensor.
+  optional int64 doff_trigger_virtual_hinge = 11;
+
+  // Doff false positive count
+  optional int64 doff_false_positive = 12;
+}
+
