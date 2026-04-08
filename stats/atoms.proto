@@ -21942,6 +21942,9 @@ message TimeZoneDetectorState {
     // affects runtime behavior. See LocationTimeZoneProviderController for
     // details.
     optional bool geo_detection_run_in_background_enabled = 14;
+
+    // The package uid of the location time zone provider.
+    optional int32 location_time_zone_provider_uid = 15 [(is_uid) = true];
 }
 
 /*
