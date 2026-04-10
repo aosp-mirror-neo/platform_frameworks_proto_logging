@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2153
+// Next ID: 2155
 enum Action {
 
     // Reserved for biometrics
@@ -2774,12 +2774,22 @@ enum Action {
     //         SetupSupervisionActivity > Skip recovery info setup
     // CATEGORY: SETTINGS
     ACTION_SUPERVISION_SKIP_PIN_RECOVERY = 2152;
+
+    // ACTION: Settings > Battery > Battery usage >
+    //         BatteryAdvancedInfoDialog > Click button
+    // CATEGORY: SETTINGS
+    ACTION_DIALOG_BATTERY_ADVANCED_INFO = 2153;
+
+    // ACTION: Settings > Battery > Battery usage >
+    //         BatteryAdvancedInfoSettings > Main toggle
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_SETTINGS = 2154;
 }
 
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2213
+// Next ID: 2214
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6402,6 +6412,11 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     ANDROID_OS_VERIFICATION = 2212;
+
+    // OPEN: Settings > Battery > Battery usage > BatteryAdvancedInfoSettings
+    // CATEGORY: SETTINGS
+    // OS: C
+    BATTERY_ADVANCED_INFO_SETTINGS = 2213;
 }
 
 // Battery Saver schedule types.
