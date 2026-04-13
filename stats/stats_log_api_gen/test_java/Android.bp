@@ -28,10 +28,11 @@ android_test {
         "src/**/*.java",
     ],
     static_libs: [
-        "junit",
         "compatibility-device-util-axt",
+        "junit",
         "statsdtest_cts_java_gen",
         "statsdtest_java_gen",
+        "statsdtest_typesafe_java_gen",
         "statsdtest_worksource_java_gen",
         "test_generic_vendor_java_gen",
         "test_platform_external_java_gen",
@@ -88,6 +89,14 @@ java_atomslog_library {
     atoms_module: "statsdtest",
     package_name: "com.android.test.statslogapigen",
     class_name: "TestAtomsLog",
+}
+
+java_atomslog_library {
+    name: "statsdtest_typesafe_java_gen",
+    atoms_module: "statsdtest",
+    package_name: "com.android.test.statslogapigen.typesafe",
+    class_name: "TestTypeSafeAtomsLog",
+    gen_type: "typesafe",
 }
 
 java_atomslog_library {

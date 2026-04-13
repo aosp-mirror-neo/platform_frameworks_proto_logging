@@ -98,6 +98,12 @@ std::optional<R> get_annotations(int fieldIndex, const C& fieldToAnnotationMap) 
 
 vector<AtomField> get_enum_fields(const AtomDecl& atomDecl);
 
+int get_enum_types(const AtomDecl& atomDecl, map<string, AtomField>& enums);
+
+// Common helpers
+
+int write_field_default_value(FILE* out, const AtomField& field, bool isJava);
+
 // Common Native helpers
 void write_namespace(FILE* out, const string& cppNamespaces);
 
