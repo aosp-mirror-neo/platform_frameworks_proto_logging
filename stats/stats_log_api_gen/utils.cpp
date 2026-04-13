@@ -745,11 +745,19 @@ int write_native_atom_types(FILE* out, const Atoms& atoms, const char* pushedApi
             }
         }
 
-        fprintf(out, "  constexpr static int kAtomId = %d;\n",
-                static_cast<int>(atomDecl->code));
+        fprintf(out, "  constexpr static int kAtomId = %d;\n", static_cast<int>(atomDecl->code));
 
         fprintf(out, "  constexpr static int kFieldsCount = %d;\n",
                 static_cast<int>(atomDecl->fields.size()));
+
+        if (includeFields && pushedApiName != nullptr &&
+            string(pushedApiName) == "createVendorAtom" && atomDecl->atomType == ATOM_TYPE_PUSHED) {
+            fprintf(out, "\n");
+            fprintf(out,
+                    "  static std::optional<%s> fromVendorAtom(const "
+                    "::aidl::android::frameworks::stats::VendorAtom& atom);\n",
+                    atomDecl->message.c_str());
+        }
 
         fprintf(out, "};\n\n");
     }
@@ -871,6 +879,7 @@ void write_native_header_preamble(FILE* out, const Atoms& atoms, const string& c
             break;
         case InterfaceApi::VENDOR:
             fprintf(out, "#include <aidl/android/frameworks/stats/VendorAtom.h>\n");
+            fprintf(out, "#include <optional>\n");
             break;
         default:
             break;

@@ -29,6 +29,10 @@ namespace stats_log_api_gen {
 
 using std::string;
 
+static int fieldNumberToValueIndex(int fieldNumber) {
+    return fieldNumber - 2;
+}
+
 static void write_native_vendor_annotation_header(FILE* out, const string& annotationName,
                                                   const char* indent) {
     fprintf(out, "%s{\n", indent);
@@ -129,7 +133,7 @@ static void write_native_annotations_vendor_for_field(FILE* out, int fieldIndex,
     const char* indent2 = "        ";
     const char* indent3 = "            ";
 
-    const int valueIndex = fieldIndex - 2;
+    const int valueIndex = fieldNumberToValueIndex(fieldIndex);
 
     for (const shared_ptr<AtomDecl>& atomDecl : atomDeclSet) {
         const string atomConstant = make_constant_name(atomDecl->name);
@@ -185,7 +189,7 @@ static int write_native_create_vendor_atom_methods(FILE* out,
         for (int argIndex = 2; argIndex <= signature.size(); argIndex++) {
             const java_type_t& argType = signature[argIndex - 1];
 
-            const int atomValueIndex = argIndex - 2;
+            const int atomValueIndex = fieldNumberToValueIndex(argIndex);
 
             switch (argType) {
                 case JAVA_TYPE_BYTE_ARRAY:
@@ -318,7 +322,7 @@ static int write_native_vendor_method_body_typesafe(FILE* out, const AtomDecl& a
             continue;
         }
         const char* fName = field.name.c_str();
-        const int atomValueIndex = field.fieldNumber - 2;
+        const int atomValueIndex = fieldNumberToValueIndex(field.fieldNumber);
 
         switch (field.javaType) {
             case JAVA_TYPE_BYTE_ARRAY:
@@ -422,7 +426,7 @@ static int write_native_vendor_method_body_typesafe(FILE* out, const AtomDecl& a
             const auto& fieldAnnotations = get_annotations<AnnotationSet>(
                     fieldProtoNumber, atomDecl.fieldNumberToAnnotations);
             if (fieldAnnotations) {
-                const int valueIndex = fieldProtoNumber - 2;
+                const int valueIndex = fieldNumberToValueIndex(fieldProtoNumber);
                 fprintf(out, "    {\n");
                 fprintf(out, "        std::vector<Annotation> annotations;\n");
                 const string atomWithfieldName = string("atom.") + atomDecl.fields[fieldIdx].name;
@@ -453,6 +457,190 @@ static int write_native_vendor_method_body_typesafe(FILE* out, const AtomDecl& a
     return 0;
 }
 
+// For examples of code-gen see http://go/paste/5576350040719360
+static int write_native_read_vendor_atom_method_typesafe(FILE* out, const AtomDecl& atomDecl) {
+    fprintf(out, "std::optional<%s> %s::fromVendorAtom(const VendorAtom& atom) {\n",
+            atomDecl.message.c_str(), atomDecl.message.c_str());
+    fprintf(out, "    if (atom.atomId != %s::kAtomId) {\n", atomDecl.message.c_str());
+    fprintf(out, "        return std::nullopt;\n");
+    fprintf(out, "    }\n");
+
+    fprintf(out, "    %s result;\n", atomDecl.message.c_str());
+    fprintf(out, "    result.reverse_domain_name = atom.reverseDomainName;\n");
+
+    fprintf(out, "    if (atom.values.size() != %s::kFieldsCount - 1) {\n",
+            atomDecl.message.c_str());
+    fprintf(out, "        return std::nullopt;\n");
+    fprintf(out, "    }\n");
+
+    for (auto& field : atomDecl.fields) {
+        if (field.fieldNumber == 1) continue;
+
+        const int atomValueIndex = fieldNumberToValueIndex(field.fieldNumber);
+        const char* fName = field.name.c_str();
+
+        switch (field.javaType) {
+            case JAVA_TYPE_BYTE_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::byteArrayValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::byteArrayValue>().value_or(std::"
+                        "vector<uint8_t>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_BOOLEAN:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::boolValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    result.%s = atom.values[%d].get<VendorAtomValue::boolValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_INT:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::intValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    result.%s = atom.values[%d].get<VendorAtomValue::intValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_ENUM:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::intValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "static_cast<decltype(result.%s)>(atom.values[%d].get<VendorAtomValue::"
+                        "intValue>());\n",
+                        fName, fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_FLOAT:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::floatValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = atom.values[%d].get<VendorAtomValue::floatValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_LONG:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::longValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    result.%s = atom.values[%d].get<VendorAtomValue::longValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_STRING:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::stringValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = atom.values[%d].get<VendorAtomValue::stringValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_BOOLEAN_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedBoolValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    {\n");
+                fprintf(out,
+                        "        const auto& arrayValue = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedBoolValue>().value_or(std::"
+                        "vector<bool>());\n",
+                        atomValueIndex);
+                fprintf(out, "        result.%s.assign(arrayValue.begin(), arrayValue.end());\n",
+                        fName);
+                fprintf(out, "    }\n");
+                break;
+            case JAVA_TYPE_INT_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedIntValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedIntValue>().value_or(std::"
+                        "vector<int32_t>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_ENUM_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedIntValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    {\n");
+                fprintf(out,
+                        "        const auto& arrayValue = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedIntValue>().value_or(std::"
+                        "vector<int32_t>());\n",
+                        atomValueIndex);
+                fprintf(out, "        result.%s.resize(arrayValue.size());\n", fName);
+                fprintf(out, "        for (size_t i = 0; i < arrayValue.size(); i++) {\n");
+                fprintf(out,
+                        "            result.%s[i] = static_cast<typename "
+                        "decltype(result.%s)::value_type>(arrayValue[i]);\n",
+                        fName, fName);
+                fprintf(out, "        }\n");
+                fprintf(out, "    }\n");
+                break;
+            case JAVA_TYPE_FLOAT_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedFloatValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedFloatValue>().value_or(std::"
+                        "vector<float>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_LONG_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedLongValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedLongValue>().value_or(std::"
+                        "vector<int64_t>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_STRING_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedStringValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    {\n");
+                fprintf(out,
+                        "        const auto& arrayValue = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedStringValue>().value_or(std::"
+                        "vector<std::optional<std::string>>());\n",
+                        atomValueIndex);
+                fprintf(out, "        result.%s.reserve(arrayValue.size());\n", fName);
+                fprintf(out, "        for (const auto& str : arrayValue) {\n");
+                fprintf(out, "            result.%s.push_back(str.value_or(\"\"));\n", fName);
+                fprintf(out, "        }\n");
+                fprintf(out, "    }\n");
+                break;
+            default:
+                fprintf(stderr, "Encountered unsupported type(%d) for field \"%s::%s\".\n",
+                        field.javaType, atomDecl.message.c_str(), fName);
+                return -1;
+        }
+    }
+
+    fprintf(out, "    return result;\n");
+    fprintf(out, "}\n\n");
+    return 0;
+}
+
 static int write_native_create_vendor_atom_methods_typesafe(FILE* out, const Atoms& atoms) {
     for (auto& atomDecl : atoms.decls) {
         if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
@@ -463,6 +651,15 @@ static int write_native_create_vendor_atom_methods_typesafe(FILE* out, const Ato
         } else {
             fprintf(stderr, "[WARN] Vendor pulled atom - not supported. Vote up b/447079434\n");
             return 1;
+        }
+    }
+
+    for (auto& atomDecl : atoms.decls) {
+        if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
+            const int ret = write_native_read_vendor_atom_method_typesafe(out, *atomDecl);
+            if (ret != 0) {
+                return ret;
+            }
         }
     }
 
