@@ -101,6 +101,9 @@ extend Atom {
   optional BluetoothGattOffloadSessionStateChanged
       bluetooth_gatt_offload_session_state_changed = 1260
       [(module_name) = "bluetooth"];
+  optional BluetoothPairingTypeEventReported
+      bluetooth_pairing_type_event_reported = 1359
+      [(module_name) = "bluetooth"];
 }
 
 /**
@@ -866,9 +869,10 @@ message BluetoothGattOffloadSessionStateChanged {
   // for ALL characteristics included in the offload session. This is an OR'ed
   // value of all individual characteristic properties. These values determine
   // how a Characteristic Value can be used or how its descriptors can be
-  // accessed. The bits are defined in android.bluetooth.BluetoothGattCharacteristic
-  // and are based on the Bluetooth Core Specification, Volume 3, Part G, Section 3.3.1.1.
-  // Each bit corresponds to a property:
+  // accessed. The bits are defined in
+  // android.bluetooth.BluetoothGattCharacteristic and are based on the
+  // Bluetooth Core Specification, Volume 3, Part G, Section 3.3.1.1. Each bit
+  // corresponds to a property:
   //   Bit 0 (0x01): PROPERTY_BROADCAST
   //   Bit 1 (0x02): PROPERTY_READ
   //   Bit 2 (0x04): PROPERTY_WRITE_NO_RESPONSE
@@ -887,11 +891,48 @@ message BluetoothGattOffloadSessionStateChanged {
   // Connection owner's UID, e.g. App uid
   optional int32 uid = 8 [(is_uid) = true];
   // The Attribution tag to identify the last caller in the attribution chain.
-  // It is particularly useful for distinguishing between apps that operate under the shared UID.
-  // This tag typically contains the application name or a feature identifier, and does not contain
-  // user-specific information. It helps provide more granular attribution than what might be
-  // available solely through the UID.
+  // It is particularly useful for distinguishing between apps that operate
+  // under the shared UID. This tag typically contains the application name or a
+  // feature identifier, and does not contain user-specific information. It
+  // helps provide more granular attribution than what might be available solely
+  // through the UID.
   optional string attribution_tag = 9;
+}
+
+/**
+ * Logs end-to-end native Bluetooth pairing type events
+ *
+ * Logged from:
+ *     system/bt
+ */
+message BluetoothPairingTypeEventReported {
+  // An identifier that can be used to match events for this device.
+  // Currently, this is a salted hash of the MAC address of this Bluetooth
+  // device. Salt: Randomly generated 256 bit value Hash algorithm: HMAC-SHA256
+  // Size: 32 byte
+  // Default: null or empty if the device identifier is not known
+  optional bytes obfuscated_id = 1 [(android.os.statsd.log_mode) = MODE_BYTES];
+  // The transport on which this pairing took place
+  optional android.bluetooth.TransportTypeEnum transport = 2;
+  // The pairing algorithm used
+  optional android.bluetooth.PairingAlgorithmEnum algorithm = 3;
+  // The pairing variant/method used
+  optional android.bluetooth.PairingVariantEnum variant = 4;
+  // Whether Cross-Transport Key Derivation (CTKD) was used
+  optional bool is_ctkd = 5;
+  // Whether the pairing was successful
+  optional bool is_successful = 6;
+  // The failure reason, if any (otherwise 0)
+  optional int32 fail_reason = 7;
+  // An identifier that can be used to match events for this device.
+  // The incremental identifier is locally generated and guaranteed not derived
+  // from any globally unique hardware id.
+  // For paired devices, it stays consistent between Bluetooth toggling for the
+  // same remote device.
+  // For unpaired devices, it stays consistent within the same Bluetooth adapter
+  // session for the same remote device.
+  // Default: 0 if the device's metric id is unknown.
+  optional int32 metric_id = 8;
 }
 
 message PhonebookDownloads {
