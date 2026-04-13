@@ -9968,7 +9968,7 @@ message DiskStats {
 
 
 /**
- * Free and total bytes of the Data, Cache, System, and Metadata partitions.
+ * Free and total bytes, and total inodes of the Data, Cache, System, and Metadata partitions.
  */
 message DirectoryUsage {
     enum Directory {
@@ -9981,6 +9981,7 @@ message DirectoryUsage {
     optional Directory directory = 1;
     optional int64 free_bytes = 2;
     optional int64 total_bytes = 3;
+    optional int64 total_inodes = 4;
 }
 
 
