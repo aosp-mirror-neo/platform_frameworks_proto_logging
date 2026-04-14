@@ -183,4 +183,6 @@ message LocationMlsViolationObserved {
   optional int32 grace_period_millis = 13[(unit) = UNIT_MILLISECONDS];
   // Whether the location app op was noted during a grace window
   optional bool in_grace_period = 14;
+  // Whether the device is in emergency mode.
+  optional bool is_in_emergency = 15;
 }
