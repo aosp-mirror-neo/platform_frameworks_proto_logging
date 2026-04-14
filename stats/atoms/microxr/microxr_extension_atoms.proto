@@ -249,6 +249,9 @@ message MicroXrSoundTriggerDetected {
 
   optional ValidationType validation_type = 2;
   optional ValidationStatus validation_status = 3;
+
+  // Latency from the first stage trigger to the second stage validation in milliseconds.
+  optional int32 validation_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**
