@@ -33,7 +33,7 @@ extend Atom {
       1289 [(module_name) = "privatecompute"];
   optional PccAssociationDecisionLatencyReported
       pcc_association_decision_latency_reported = 1290
-      [(module_name) = "privatecompute"];
+      [deprecated = true, (module_name) = "privatecompute"];
   optional PccBackupAgentStarted pcc_backup_agent_started = 1291
       [(module_name) = "privatecompute"];
   optional PccDataMigrationStateChanged pcc_data_migration_state_changed = 1292
@@ -47,8 +47,8 @@ extend Atom {
       [(module_name) = "privatecompute"];
   optional PccInputSanitizationReported pcc_input_sanitization_reported = 1296
       [(module_name) = "privatecompute"];
-  optional RegularAppAssociationLatencyReported
-      regular_app_association_latency_reported = 1297
+  optional NonPccAppAssociationLatencyWithPolicyReported
+      non_pcc_app_association_latency_with_policy_reported = 1297
       [(module_name) = "privatecompute"];
 }
 
@@ -106,13 +106,16 @@ message PccAssociationDecisionReported {
         PERMITTED_BY_ALLOW_ASSOCIATION = 9;
         PERMITTED_PER_ALLOW_COMPONENT_ACCESS = 10;
         NOT_PERMITTED_PER_ALLOW_COMPONENT_ACCESS = 11;
-        UNTRUSTED_PROVIDER = 12;
-        UNSAFE_BUNDLE = 13;
-        PCC_TO_UNTRUSTED_COMPONENT = 14;
-        NOT_PERMITTED_BY_ALLOW_ASSOCIATION = 15;
-        PACKAGE_ALLOW_ASSOCIATION_ABSENT = 16;
+        NOT_PERMITTED_BY_ALLOW_ASSOCIATION = 12;
+        PACKAGE_ALLOW_ASSOCIATION_ABSENT = 13;
     }
-    optional AssociationType association_type = 2;
+    optional AssociationType system_decision_association_type = 2;
+
+    optional AssociationType manifest_decision_association_type = 3;
+
+    optional bool app_declared_checked = 4;
+
+    optional int64 latency_nanos = 5 [(unit) = UNIT_NANOSECONDS];
 }
 
 /**
@@ -135,6 +138,8 @@ message PccAssociationAllowTypeReported {
 }
 
 /**
+ * Deprecated: use the latency_nanos field in the PccAssociationDecisionReported atom.
+ *
  * Logged when allow association latency is calculated for PCC components.
  *
  * Logged from:
@@ -145,7 +150,7 @@ message PccAssociationAllowTypeReported {
  *   Avg: 1 time in 10 minutes.
  */
 message PccAssociationDecisionLatencyReported {
-    optional int64 latency_millis = 1;
+    optional int64 latency_nanos = 1 [(unit) = UNIT_NANOSECONDS];
 
     optional bool app_declared_checked = 2;
 }
@@ -290,7 +295,7 @@ message PccInputSanitizationReported {
 }
 
 /**
- * Logged to measure a regular app's association latency.
+ * Logged to measure a non-pcc app's association latency.
  *
  * Logged from: frameworks/base/services/core/java/com/android/server/am/ActivityManagerService.java
  *
@@ -298,6 +303,6 @@ message PccInputSanitizationReported {
  *   Peak: 100 times per minute when the device is booting.
  *   Avg: 1 time in 10 minutes.
  */
-message RegularAppAssociationLatencyReported {
-    optional int64 latency_millis = 1;
+message NonPccAppAssociationLatencyWithPolicyReported {
+    optional int64 latency_nanos = 1 [(unit) = UNIT_NANOSECONDS];
 }
