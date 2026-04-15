@@ -26,12 +26,8 @@ enum AconfigOperation {
 
   ACONFIG_OPERATION_LOAD_PLATFORM_PACKAGE_MAP = 1;
   ACONFIG_OPERATION_LOAD_MAINLINE_PACKAGE_MAP = 2;
-
-  ACONFIG_OPERATION_OTA_STAGING = 3;
 }
 
 enum AconfigError {
   ACONFIG_ERROR_UNSPECIFIED = 0;
-
-  ACONFIG_ERROR_NONE = 1;  // Success, for cases where we want to log it.
 }
