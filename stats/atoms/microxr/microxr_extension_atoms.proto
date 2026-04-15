@@ -59,6 +59,8 @@ extend Atom {
       300009 [(module_name) = "microxr-vendor"];
   optional MicroXrMcuDonDoffTriggerReported micro_xr_mcu_don_doff_trigger_reported = 300010
       [(module_name) = "microxr-vendor"];
+  optional MicroXrApCalibrationHealthReported micro_xr_ap_calibration_health_reported = 300011
+      [(module_name) = "microxr-vendor"];
 }
 
 /**
@@ -653,3 +655,52 @@ message MicroXrMcuDonDoffTriggerReported {
   optional int64 doff_false_positive = 12;
 }
 
+
+/**
+ * Atom to report the health and configuration of the calibration service on the AP.
+ *
+ * Logged from:
+ * Calibration Service on AP (hardware/interfaces/calibration/1.0/default/CalibrationService.cpp equivalent).
+ * Similar to vr.perception.calibration_system_test.telemetry.XrCalibrationServiceTelemetry
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of a few times per device per day (on device boot and service restart).
+ */
+message MicroXrApCalibrationHealthReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "com.google.xr.calibration".
+  optional string reverse_domain_name = 1;
+
+  // Enum indicating the source of the calibration data being used.
+  enum CalibrationSource {
+    SOURCE_UNKNOWN = 0;
+    SOURCE_FACTORY = 1;   // Loaded from factory partition.
+    SOURCE_OVERRIDE = 2;  // Loaded from an override file path.
+    SOURCE_AVERAGE = 3;   // Loaded from an average model/CAD model.
+    SOURCE_PLAYBACK = 4;  // Loaded from a dataset.
+  }
+  optional CalibrationSource calibration_source = 2;
+
+
+  // --- Overall Health Check Result ---
+  enum HealthStatus {
+    HEALTH_STATUS_UNKNOWN = 0;  // Status could not be determined.
+    HEALTH_STATUS_PASS = 1;     // All checks passed.
+    HEALTH_STATUS_FAIL = 2;     // One or more critical checks failed.
+    HEALTH_STATUS_PARTIAL = 3;  // Some non-critical checks or data incomplete.
+  }
+  optional HealthStatus overall_health_status = 3;
+
+  // --- Detailed Failed Checks ---
+  // Enum representing the different calibration checks performed.
+  enum CalibrationCheckId {
+    CHECK_ID_UNKNOWN = 0;
+    CHECK_ID_DEVICE_MODEL = 1;             // Corresponds to "Device Model " check
+    CHECK_ID_IMU_PRESENCE_COUNT = 2;       // Corresponds to "IMU" check
+    CHECK_ID_TRACKING_CAMERAS_COUNT = 3;   // Corresponds to "Tracking Cameras" check
+    CHECK_ID_CAMERA_DISTORTION_MODELS = 4; // Corresponds to "Camera Distortion Models" check
+    CHECK_ID_EXTRINSIC_DEVIATIONS = 5;     // Corresponds to "Extrinsic Deviation Check"
+  }
+  // List of specific checks that reported a non-PASS status (FAIL, PARTIAL, MISSING, UNKNOWN).
+  repeated CalibrationCheckId failed_check_ids = 4;
+}
