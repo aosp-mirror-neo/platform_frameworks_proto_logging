@@ -2100,6 +2100,7 @@ message Atom {
     extensions 1357; // ProfilingRateLimiterCheck profiling_rate_limiter_check
     extensions 1358; // ProfilingRateLimiterStorageFailure profiling_rate_limiter_storage_failure
     extensions 1359; // BluetoothPairingTypeEventReported bluetooth_pairing_type_event_reported
+    extensions 1360; // TakeScreenshotByAccessibilityServiceReported take_screenshot_by_accessibility_service_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
