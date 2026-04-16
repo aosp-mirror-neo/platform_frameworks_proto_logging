@@ -224,6 +224,8 @@ message WearLiveEntrySettingEventReported {
 //
 // Logged ~6 times per day per device.
 message WearTrayAnimationStarted {
+  // Unused field, added to prevent this atom from being dropped by statsd.
+  optional bool unused_field = 1;
 }
 
 // Atom logged when a tray animation is finished.
@@ -232,6 +234,8 @@ message WearTrayAnimationStarted {
 //
 // Logged ~6 times per day per device.
 message WearTrayAnimationFinished {
+  // Unused field, added to prevent this atom from being dropped by statsd.
+  optional bool unused_field = 1;
 }
 
 /**

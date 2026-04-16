@@ -403,4 +403,7 @@ message DisplayInfoChanged {
  * Estimated Logging Rate:
  *   Avg: 150 per device per day
  */
-message DisplaySwitchToApIssued {}
+message DisplaySwitchToApIssued {
+  // Unused field, added to prevent this atom from being dropped by statsd.
+  optional bool unused_field = 1;
+}
