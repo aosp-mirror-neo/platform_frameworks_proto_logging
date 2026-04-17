@@ -122,6 +122,9 @@ extend Atom {
   optional HealthConnectBackupAgentEventReported
       health_connect_backup_agent_event_reported = 1203
       [(module_name) = "healthfitness"];
+
+  optional HealthConnectUdiStatsReported health_connect_udi_stats_reported = 1363
+      [(module_name) = "healthfitness"];
 }
 
 // Track HealthDataService API operations.
@@ -624,4 +627,20 @@ message HealthConnectBackupAgentEventReported {
   optional android.healthfitness.api.HealthConnectBackupAgentError error = 3;
 
   optional int32 latency_ms = 4;
+}
+
+/**
+ * Metrics for device UDI usage info
+ *
+ * Estimated Logging Rate: once per week
+ */
+message HealthConnectUdiStatsReported {
+  // Package name declared UDI permission and/or writing data
+  optional string package_name = 1;
+
+  // Total number of records inserted from the app
+  optional int32 num_of_records = 2;
+
+  // Total number of records contains UDI from the app
+  optional int32 num_of_records_with_udi = 3;
 }
