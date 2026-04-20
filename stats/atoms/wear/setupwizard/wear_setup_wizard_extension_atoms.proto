@@ -115,6 +115,9 @@ message WearSetupWizardConnectionEstablished {
   // Connection status between watch and companion
   // either NOT_ESTABLISHED (comms in progress) or ESTABLISHED
   optional com.google.android.clockwork.setup.ConnectionStatus connection_status = 1;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 2;
 }
 
 /**
@@ -127,6 +130,9 @@ message WearSetupWizardCheckinCompleted {
   // Watch checkin status
   // either NOT_COMPLETED (checkin in progress) or COMPLETED
   optional com.google.android.clockwork.setup.CheckinStatus checkin_status = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -138,6 +144,9 @@ message WearSetupWizardCompanionTimeReported {
 
   // Watch current time expressed in ms
   optional int64 watch_time_ms = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -151,6 +160,9 @@ message WearSetupWizardStatusReported {
   // Status of the message sent or received
   // Refer to frameworks/proto_logging/stats/atoms/wear/setupwizard atoms.proto file for possible message status types
   optional com.google.android.clockwork.setup.MessageStatus message_status = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -165,6 +177,9 @@ message WearSetupWizardHeartbeatReported {
   // Either REQUEST, RESPONSE, or UNSUPPORTED_COMMAND
   optional com.google.android.clockwork.setup.HeartbeatMessageType
     heartbeat_message_type = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -178,6 +193,9 @@ message WearSetupWizardFrpTriggered {
   // Statuses encountered during FRP
   // Refer to frameworks/proto_logging/stats/atoms/wear/setupwizard atoms.proto file for possible frp status types
   optional com.google.android.clockwork.setup.FrpStatus frp_status = 1;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 2;
 }
 
 /**
@@ -198,6 +216,9 @@ message WearSetupWizardSystemUpdateTriggered {
   // either NOT_COMPLETED (system update in progress) or COMPLETED
   optional com.google.android.clockwork.setup.SystemUpdateProgressStatus
     system_update_progress_status = 3;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 4;
 }
 
 /**
@@ -228,4 +249,7 @@ message WearSetupWizardBlockingAppUpdateResultReported {
 
   // The type of exception that occurred outside of Play Services.
   optional com.google.android.clockwork.setup.BlockingAppUpdateExceptionType exception_type = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
