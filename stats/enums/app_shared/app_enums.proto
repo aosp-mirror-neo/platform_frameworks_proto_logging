@@ -586,6 +586,12 @@ enum AppExitSubReasonCode {
      * The process was killed because it needed to be restarted due to a configuration change.
      */
     SUBREASON_CONFIG_RESET_RESTART = 60;
+
+    /**
+     * The process was killed because the client app interacting with the content provider process
+     * noticed it is not available and informed the System.
+     */
+    SUBREASON_PROVIDER_CLIENT_REPORTED_DEATH = 61;
 }
 
 /**
