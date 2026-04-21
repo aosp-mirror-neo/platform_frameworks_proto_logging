@@ -566,6 +566,26 @@ enum AppExitSubReasonCode {
      * The process was killed because its storage session was being reset.
      */
     SUBREASON_STORAGE_SESSION_RESET = 56;
+
+    /**
+     * The process was killed because it failed to launch an activity twice.
+     */
+    SUBREASON_ACTIVITY_LAUNCH_FAILURE = 57;
+
+    /**
+     * The process was killed because its activity is being restarted.
+     */
+    SUBREASON_RESTART_ACTIVITY_PROCESS_TIMEOUT = 58;
+
+    /**
+     * The process was killed because it was launching activities too rapidly.
+     */
+    SUBREASON_RAPID_ACTIVITY_LAUNCH = 59;
+
+    /**
+     * The process was killed because it needed to be restarted due to a configuration change.
+     */
+    SUBREASON_CONFIG_RESET_RESTART = 60;
 }
 
 /**
