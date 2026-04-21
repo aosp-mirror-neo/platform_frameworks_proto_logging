@@ -561,6 +561,11 @@ enum AppExitSubReasonCode {
      * The process was killed because its data or profiles were being cleared.
      */
     SUBREASON_APP_DATA_CLEARED = 55;
+
+    /**
+     * The process was killed because its storage session was being reset.
+     */
+    SUBREASON_STORAGE_SESSION_RESET = 56;
 }
 
 /**
