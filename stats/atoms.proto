@@ -21012,6 +21012,10 @@ message MediaNetworkInfoChanged {
     // time in milliseconds.
     // It is in absolute time (e.g. always ticks even if the playback is paused).
     optional int64 time_since_playback_created_millis = 3;
+
+    // Since Android 26Q4.
+    // UID of the app that is reporting the network info changed event.
+    optional int32 uid = 4 [(is_uid) = true];
 }
 
 message MediaPlaybackStateChanged {
@@ -21024,6 +21028,10 @@ message MediaPlaybackStateChanged {
     // milliseconds.
     // It is in absolute time (e.g. always ticks even if the playback is paused).
     optional int64 time_since_playback_created_millis = 3;
+
+    // Since Android 26Q4.
+    // UID of the app that is reporting the state changed event.
+    optional int32 uid = 4 [(is_uid) = true];
 }
 
 message MediaPlaybackErrorReported {
@@ -21039,6 +21047,10 @@ message MediaPlaybackErrorReported {
     // When the error occurred relative to playback creation time in millisecond.
     // It is in absolute time (e.g. always ticks even if the playback is paused).
     optional int64 time_since_playback_created_millis = 5;
+
+    // Since Android 26Q4.
+    // UID of the app that is reporting the error reported event.
+    optional int32 uid = 6 [(is_uid) = true];
 }
 
 message MediaPlaybackTrackChanged {
@@ -21080,6 +21092,10 @@ message MediaPlaybackTrackChanged {
     optional int32 height = 15;
     //  Video frame rate in frames per second.
     optional float video_frame_rate = 16;
+
+    // Since Android 26Q4.
+    // UID of the app that is reporting the track changed event.
+    optional int32 uid = 17 [(is_uid) = true];
 }
 
 message Experiments {
