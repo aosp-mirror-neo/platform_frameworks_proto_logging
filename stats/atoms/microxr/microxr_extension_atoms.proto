@@ -189,6 +189,9 @@ message MicroXrPhotoCaptured {
   // Total User Perceived Latency
   // Time from capture issued until the first frame is acquired
   optional int32 shot_latency_ms = 14 [(unit) = UNIT_MILLISECONDS];
+
+  // Status of the photo capture.
+  optional PhotoCaptureStatus photo_capture_status = 15;
 }
 
 
