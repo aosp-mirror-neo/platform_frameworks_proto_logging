@@ -147,6 +147,7 @@ enum SensorTypeEnum {
     SENSOR_FP_HOME_BUTTON = 5;
     SENSOR_FACE_RGB = 6;
     SENSOR_FACE_IR = 7;
+    SENSOR_FP_STANDALONE = 8;
 }
 
 enum EnrollmentSourceEnum {
