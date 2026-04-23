@@ -2789,7 +2789,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2214
+// Next ID: 2215
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6417,6 +6417,11 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     BATTERY_ADVANCED_INFO_SETTINGS = 2213;
+
+    // OPEN: Settings > System > Contextual Cursor
+    // CATEGORY: SETTINGS
+    // OS: W
+    CONTEXTUAL_CURSOR_SETTINGS = 2214;
 }
 
 // Battery Saver schedule types.
