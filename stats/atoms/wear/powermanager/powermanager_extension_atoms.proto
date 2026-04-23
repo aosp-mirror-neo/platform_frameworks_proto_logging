@@ -21,4 +21,7 @@ extend Atom {
  * Estimated Logging Rate:
  *   Avg: 150 per device per day
  */
-message WearScreenOnRequestIssued {}
+message WearScreenOnRequestIssued {
+  // Unused field, added to prevent this atom from being dropped by statsd.
+  optional bool unused_field = 1;
+}
