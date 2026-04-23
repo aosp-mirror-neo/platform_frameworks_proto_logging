@@ -32,6 +32,37 @@ extend Atom {
       [(module_name) = "audio"];
   optional AudioDiscouragedApiUsageReported audio_discouraged_api_usage_reported = 1353
       [(module_name) = "audio"];
+  optional RingtoneRestoreReported ringtone_restore_reported = 1368
+      [(module_name) = "framework"];
+}
+
+/**
+ * Logs the result of a ringtone restore operation in RingtoneManager.
+ *
+ * From frameworks/base/media/java/android/media/RingtoneManager.java
+ */
+message RingtoneRestoreReported {
+  enum RestoreResult {
+      RESTORE_RESULT_UNKNOWN = 0;
+      RESTORE_RESULT_SUCCESS_UNCANONICALIZE = 1;
+      RESTORE_RESULT_SUCCESS_QUERY = 2;
+      RESTORE_RESULT_IDLE_NULL_INPUT = 3;
+      RESTORE_RESULT_FAIL_QUERY_NO_ITEM = 4;
+      RESTORE_RESULT_FAIL_QUERY_MULTIPLE_ITEMS = 5;
+      RESTORE_RESULT_FAIL_CANONICALIZE = 6;
+  }
+  optional RestoreResult result = 1;
+
+  enum RingtoneType {
+      RINGTONE_TYPE_UNKNOWN = 0;
+      RINGTONE_TYPE_RINGTONE = 1;
+      RINGTONE_TYPE_NOTIFICATION = 2;
+      RINGTONE_TYPE_ALARM = 3;
+  }
+  optional RingtoneType ringtone_type = 2;
+
+  // The number of items found when failing with FAIL_QUERY_MULTIPLE_ITEMS.
+  optional int32 multiple_results_count = 3;
 }
 
 /*

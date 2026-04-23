@@ -2108,6 +2108,7 @@ message Atom {
     extensions 1365; // Camera1AccessReported camera1_access_reported
     extensions 1366; // HalfAnrOccurred half_anr_occurred
     extensions 1367; // NfcTransceiveSelectAidReported nfc_transceive_select_aid_reported
+    extensions 1368; // RingtoneRestoreReported ringtone_restore_reported
     extensions 1369; // MicroXrAudioAlertTriggeredLatency micro_xr_audio_alert_triggered_latency
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
