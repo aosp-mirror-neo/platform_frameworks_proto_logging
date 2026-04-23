@@ -3754,6 +3754,10 @@ message ScheduledJobStateChanged {
     optional BackOffPolicyType back_off_policy_type  = 55;
     // Is back off policy restriction applied due to abandoned job.
     optional bool is_back_off_policy_restriction_applied = 56;
+
+    // Parallel arrays for pending reasons and their cumulative durations respectively.
+    repeated android.app.job.PendingJobReasonEnum pending_job_reasons = 57;
+    repeated int64 pending_job_reasons_durations_ms = 58[(unit) = UNIT_MILLISECONDS];
 }
 
 /**
