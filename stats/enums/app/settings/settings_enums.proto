@@ -6422,6 +6422,16 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: W
     CONTEXTUAL_CURSOR_SETTINGS = 2214;
+
+    // Action: Settings > Battery > Battery usage > Periodic Job load slot database
+    // CATEGORY: SETTINGS
+    // OS: C
+    ACTION_BATTERY_USAGE_PERIODIC_JOB_LOAD_SLOTS_DB = 2215;
+
+    // Action: Settings > Battery > Battery usage > Periodic Job re-calculate
+    // CATEGORY: SETTINGS
+    // OS: C
+    ACTION_BATTERY_USAGE_PERIODIC_JOB_RECALCULATE_SLOTS = 2216;
 }
 
 // Battery Saver schedule types.
