@@ -317,3 +317,14 @@ enum HighlightQueryType {
   HIGHLIGHT_QUERY_ALBUM = 2;
 }
 
+/*
+ Different aspect ratios for photopicker thumbnails
+ */
+enum ThumbnailAspectRatio {
+  THUMBNAIL_ASPECT_RATIO_UNKNOWN = 0;
+  THUMBNAIL_ASPECT_RATIO_UNSET = 1;
+  THUMBNAIL_ASPECT_RATIO_SQUARE_1_1 = 2;
+  THUMBNAIL_ASPECT_RATIO_PORTRAIT_9_16 = 3;
+}
+
+
