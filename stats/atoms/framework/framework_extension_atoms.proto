@@ -182,6 +182,7 @@ extend Atom {
       [(module_name) = "framework"];
   optional NativeSubspeciesZygoteForked native_subspecies_zygote_forked = 1356
       [(module_name) = "framework"];
+  optional HalfAnrOccurred half_anr_occurred = 1366 [(module_name) = "framework"];
 }
 
 /**
@@ -2243,4 +2244,10 @@ message AnrWarningApiReported {
   optional NotifyResult notify_result = 5;
   // System generated anr id
   optional int32 anr_id = 6;
+}
+
+message HalfAnrOccurred {
+    optional int32 pid = 1;
+    optional int32 uid = 2 [(is_uid) = true];
+    optional int64 remaining_timeout_ms = 3 [(unit) = UNIT_MILLISECONDS];
 }

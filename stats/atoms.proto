@@ -2106,6 +2106,7 @@ message Atom {
     extensions 1363; // HealthConnectUdiStatsReported health_connect_udi_stats_reported
     extensions 1364; // PhotopickerSelectionParamsReported photopicker_selection_params_reported
     extensions 1365; // Camera1AccessReported camera1_access_reported
+    extensions 1366; // HalfAnrOccurred half_anr_occurred
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
@@ -26589,3 +26590,4 @@ message UnsafeIntentEventReported {
 message WsFavouriteWatchFaceListSnapshot {
   repeated string watch_face_component_name = 1;
 }
+
