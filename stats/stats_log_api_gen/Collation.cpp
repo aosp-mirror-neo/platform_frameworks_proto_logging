@@ -460,7 +460,7 @@ int collate_atom(const Descriptor& atom, AtomDecl& atomDecl, vector<java_type_t>
             errorCount++;
             continue;
         } else if (javaType == JAVA_TYPE_OBJECT) {
-            // Allow attribution chain, but only at position 1.
+            // Allow attribution chain - reject other messages.
             print_error(field, "Message type not allowed for field without mode_bytes: %s\n",
                         std::string(field.name()).c_str());
             errorCount++;
@@ -484,22 +484,6 @@ int collate_atom(const Descriptor& atom, AtomDecl& atomDecl, vector<java_type_t>
                         atomDecl.message.c_str(), std::string(field.name()).c_str());
             errorCount++;
             continue;
-        }
-    }
-
-    // Check that if there's an attribution chain, it's at position 1.
-    for (map<int, const FieldDescriptor*>::const_iterator it = fields.begin(); it != fields.end();
-         it++) {
-        const int number = it->first;
-        if (number != 1) {
-            const FieldDescriptor& field = *it->second;
-            const java_type_t javaType = java_type(field, isUintAllowed);
-            if (javaType == JAVA_TYPE_ATTRIBUTION_CHAIN) {
-                print_error(field,
-                            "AttributionChain fields must have field id 1, in message: '%s'\n",
-                            std::string(atom.name()).c_str());
-                errorCount++;
-            }
         }
     }
 

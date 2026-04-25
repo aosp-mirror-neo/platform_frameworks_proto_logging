@@ -106,7 +106,7 @@ protected:
             mBadTypesEvent = BadTypesEvent::descriptor();
             mBadSkippedFieldSingle = BadSkippedFieldSingle::descriptor();
             mBadSkippedFieldMultiple = BadSkippedFieldMultiple::descriptor();
-            mBadAttributionNodePosition = BadAttributionNodePosition::descriptor();
+            mAttributionNodeCustomPosition = AttributionNodeCustomPosition::descriptor();
             mBadStateAtoms = BadStateAtoms::descriptor();
             mGoodStateAtoms = GoodStateAtoms::descriptor();
             mBadUidAtoms = BadUidAtoms::descriptor();
@@ -133,8 +133,8 @@ protected:
                     mFileDescriptor->FindMessageTypeByName("BadSkippedFieldSingle");
             mBadSkippedFieldMultiple =
                     mFileDescriptor->FindMessageTypeByName("BadSkippedFieldMultiple");
-            mBadAttributionNodePosition =
-                    mFileDescriptor->FindMessageTypeByName("BadAttributionNodePosition");
+            mAttributionNodeCustomPosition =
+                    mFileDescriptor->FindMessageTypeByName("AttributionNodeCustomPosition");
             mBadStateAtoms = mFileDescriptor->FindMessageTypeByName("BadStateAtoms");
             mGoodStateAtoms = mFileDescriptor->FindMessageTypeByName("GoodStateAtoms");
             mBadUidAtoms = mFileDescriptor->FindMessageTypeByName("BadUidAtoms");
@@ -168,7 +168,7 @@ protected:
     const Descriptor* mBadTypesEvent;
     const Descriptor* mBadSkippedFieldSingle;
     const Descriptor* mBadSkippedFieldMultiple;
-    const Descriptor* mBadAttributionNodePosition;
+    const Descriptor* mAttributionNodeCustomPosition;
     const Descriptor* mBadStateAtoms;
     const Descriptor* mGoodStateAtoms;
     const Descriptor* mBadUidAtoms;
@@ -310,13 +310,14 @@ TEST_P(CollationTest, FailOnSkippedFieldsMultiple) {
 
 /**
  * Test that atoms that have an attribution chain not in the first position are
- * rejected.
+ * supported.
  */
-TEST_P(CollationTest, FailBadAttributionNodePosition) {
+TEST_P(CollationTest, PassAttributionNodeCustomPosition) {
     Atoms atoms;
-    const int errorCount = collate_atoms(*mBadAttributionNodePosition, DEFAULT_MODULE_NAME, atoms);
+    const int errorCount =
+            collate_atoms(*mAttributionNodeCustomPosition, DEFAULT_MODULE_NAME, atoms);
 
-    EXPECT_EQ(1, errorCount);
+    EXPECT_EQ(0, errorCount);
 }
 
 TEST_P(CollationTest, FailOnBadStateAtomOptions) {

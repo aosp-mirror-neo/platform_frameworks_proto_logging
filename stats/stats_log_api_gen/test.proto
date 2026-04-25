@@ -129,13 +129,13 @@ message BadSkippedFieldMultiple {
     }
 }
 
-message BadAttributionNodePositionAtom {
+message AttributionNodeCustomPositionAtom {
   optional int32 field1 = 1;
   repeated android.os.statsd.AttributionNode attribution = 2;
 }
 
-message BadAttributionNodePosition {
-  oneof pushed { BadAttributionNodePositionAtom bad = 1; }
+message AttributionNodeCustomPosition {
+  oneof pushed { AttributionNodeCustomPositionAtom field1 = 1; }
 }
 
 message GoodEventWithBinaryFieldAtom {
