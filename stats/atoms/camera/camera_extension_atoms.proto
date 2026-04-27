@@ -28,6 +28,34 @@ extend Atom {
   optional CameraFeatureCombinationQueryEvent
       camera_feature_combination_query_event = 900
       [(module_name) = "framework"];
+
+  optional Camera1AccessReported
+      camera1_access_reported = 1365
+      [(module_name) = "framework"];
+}
+
+/**
+ * Information about camera1 API usage.
+ * Logged from:
+ *   frameworks/base/core/java/android/hardware/Camera.java
+ */
+message Camera1AccessReported {
+    // UID of the client app
+    optional int32 client_uid = 1 [(is_uid) = true];
+
+    // Trigger type
+    enum Trigger {
+        UNKNOWN = 0;
+        GET_NUMBER_OF_CAMERAS = 1;
+        OPEN = 2;
+    }
+    optional Trigger trigger = 2;
+
+    // Camera ID (if trigger is OPEN)
+    optional int32 camera_id = 3;
+
+    // Target SDK of the app
+    optional int32 target_sdk_version = 4;
 }
 
 /**
