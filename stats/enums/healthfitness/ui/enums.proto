@@ -498,7 +498,12 @@ enum ElementId {
     MATCHMAKING_SCREEN_FOOTER_LINK = 343;
     MATCHMAKING_DEVICE_PREFERENCE = 344;
 
-    // Next available: 345;
+    // Native distance and calories
+    NATIVE_DISTANCE_AND_CALORIES_BANNER = 345;
+    NATIVE_DISTANCE_AND_CALORIES_DISMISS_BUTTON = 346;
+    NATIVE_DISTANCE_AND_CALORIES_BANNER_REVIEW_BUTTON = 347;
+
+    // Next available: 348;
 }
 
 enum PageId {
