@@ -28,6 +28,8 @@
  extend Atom {
    optional UsbUserspaceAoaEnabled usb_userspace_aoa_enabled = 1211
        [(module_name) = "framework"];
+   optional UsbAccessoryHandshakeReported usb_accessory_handshake_reported = 1379
+       [(module_name) = "framework"];
  }
 
  // Atom to report the Userspace AOA implementation state.
@@ -67,3 +69,30 @@
    // is set to true, which means developer has disabled the userspace aoa feature.
    optional bool disabled_by_developer = 6;
  }
+
+  // Atom to report the outcome and diagnostic details of the USB Android Open
+  // Accessory (AOA) protocol handshake lifecycle. This metric tracks connection
+  // success rates, latency, and specific protocol failures.
+  // Logged once per USB accessory handshake attempt from UsbDeviceManager.java.
+  message UsbAccessoryHandshakeReported {
+      // Overall execution result of the accessory handshake sequence (e.g.,
+      // success, specific string timeouts, disconnection, or granular native errors).
+      optional android.os.usb.HandshakeResult result = 1;
+
+      // Bitmask representing which specific accessory metadata strings were
+      // successfully sent by the connected host during initialization.
+      // Bits 0-5 correspond directly to standard AOA string indices:
+      // (0: Manufacturer, 1: Model, 2: Description, 3: Version, 4: URI, 5: Serial).
+      optional int32 accessory_strings_mask = 2;
+
+      // Total elapsed time in milliseconds from initial connection detection
+      // to the conclusion of the handshake attempt.
+      optional int64 duration_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+      // Indicates whether the handshake sequence was routed through the
+      // optimized Userspace AOA implementation (true) or legacy kernel driver (false).
+      optional bool is_userspace = 4;
+
+      // Evaluated external hardware client type that initiated the AOA connection.
+      optional android.os.usb.AoaInitiatorType initiator_type = 5;
+  }
