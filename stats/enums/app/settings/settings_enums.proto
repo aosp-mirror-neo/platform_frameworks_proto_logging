@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2155
+// Next ID: 2218
 enum Action {
 
     // Reserved for biometrics
@@ -6432,6 +6432,9 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     ACTION_BATTERY_USAGE_PERIODIC_JOB_RECALCULATE_SLOTS = 2216;
+
+    // OPEN Settings > Bluetooth > Select Device > Pair Device Confirmation
+    DIALOG_BLUETOOTH_DEVICE_TYPE = 2217;
 }
 
 // Battery Saver schedule types.
