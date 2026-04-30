@@ -153,7 +153,7 @@ enum IconType {
 /**
  * Enum to represent the reason why a notification was skipped while processing
  * (alerting or displaying).
- * Next ID: 19
+ * Next ID: 21
  */
 enum SkippedReason {
   SKIPPED_REASON_UNKNOWN = 0;
@@ -165,7 +165,11 @@ enum SkippedReason {
   SKIPPED_ALERT_REASON_FILTERED_BY_BACKEND_FILTER = 3;
   // The notification was filtered due to being hidden.
   SKIPPED_ALERT_REASON_HIDDEN = 4;
-    // The HUN was queued because an alert was already shown.
+  // The notification did not alert because the device's ringer and vibration were off.
+  SKIPPED_ALERT_REASON_DEVICE_RINGER_AND_VIBRATION_OFF = 19;
+  // The notification did not alert because the notification could not vibrate or ring.
+  SKIPPED_ALERT_REASON_NOTIFICATION_UNABLE_TO_VIBRATE_RING = 20;
+  // The HUN was queued because an alert was already shown.
   SKIPPED_ALERT_REASON_HUN_ALERTER_ITEM_QUEUED = 18;
   // No notification was found in the queue to display.
   SKIPPED_DISPLAY_REASON_NOTIFICATION_NOT_FOUND = 5;
