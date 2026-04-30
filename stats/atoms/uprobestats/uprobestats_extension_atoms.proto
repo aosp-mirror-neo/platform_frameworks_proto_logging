@@ -65,6 +65,8 @@ extend Atom {
   optional TakeScreenshotByAccessibilityServiceReported
       take_screenshot_by_accessibility_service_reported = 1360
       [(module_name) = "uprobestats"];
+  optional NfcTransceiveSelectAidReported nfc_transceive_select_aid_reported = 1367
+      [(module_name) = "uprobestats"];
 }
 
 /* Test atom, specifically for UprobeStats tests, not logged anywhere */
@@ -487,4 +489,22 @@ message TakeScreenshotByAccessibilityServiceReported {
   optional ScreenshotAction action = 2;
   // Timestamp of the transaction in nanoseconds.
   optional int64 ktime_ns = 3;
+}
+
+/**
+ * Logged by UprobeStats on an NFC transceive `SELECT AID` protocol message.
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day (highly dependent on user NFC usage)
+ */
+message NfcTransceiveSelectAidReported {
+    optional int32 uid = 1 [(is_uid) = true];
+    // AID passed in the `SELECT AID` protocol message - the application identifier
+    // that was selected for communication with the NFC device. There is a
+    // well-known set of AIDs for payment related operations, though there may be some custom
+    // AIDs that are not in the well-known set.
+    optional string aid = 2;
 }
