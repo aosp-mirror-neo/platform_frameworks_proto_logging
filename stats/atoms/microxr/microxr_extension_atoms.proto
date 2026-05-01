@@ -728,7 +728,7 @@ message MicroXrApCalibrationHealthReported {
   }
   optional HealthStatus overall_health_status = 3;
 
-  // --- Detailed Failed Checks ---
+  // --- Detailed Checks ---
   // Enum representing the different calibration checks performed.
   enum CalibrationCheckId {
     CHECK_ID_UNKNOWN = 0;
@@ -737,7 +737,14 @@ message MicroXrApCalibrationHealthReported {
     CHECK_ID_TRACKING_CAMERAS_COUNT = 3;   // Corresponds to "Tracking Cameras" check
     CHECK_ID_CAMERA_DISTORTION_MODELS = 4; // Corresponds to "Camera Distortion Models" check
     CHECK_ID_EXTRINSIC_DEVIATIONS = 5;     // Corresponds to "Extrinsic Deviation Check"
+    CHECK_ID_MAGNETOMETER = 6;             // Corresponds to "Magnetometer" check
+    CHECK_ID_DEFAULT_BUILD_RECORD_PATHS = 7; // Corresponds to "Default Build Record Paths" check
   }
+
   // List of specific checks that reported a non-PASS status (FAIL, PARTIAL, MISSING, UNKNOWN).
   repeated CalibrationCheckId failed_check_ids = 4;
+
+  // List of specific checks that reported a PASS status.
+  repeated CalibrationCheckId passed_check_ids = 5;
 }
+
