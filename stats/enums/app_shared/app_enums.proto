@@ -262,6 +262,11 @@ enum AppExitReasonCode {
      * {@link #REASON_USER_REQUESTED} was used to indicate that an app was updated.
      */
     REASON_PACKAGE_UPDATED = 16;
+
+    /**
+     * Application process was killed because it exceeded the system memory limits.
+     */
+    REASON_MEMORY_LIMITER = 17;
 }
 
 /**
