@@ -25,15 +25,16 @@ enum NpuModelSize {
   SIZE_BETWEEN_ONE_GB_AND_TWO_GB = 2;
   SIZE_GREATER_THAN_TWO_G = 3;
 }
-// LINT.ThenChange(packages/modules/NpuManager/framework/java/android/npumanager/NpuManager.java)
+// LINT.ThenChange(//packages/modules/NpuManager/framework/java/android/npumanager/NpuManager.java)
 
 // LINT.IfChange
 enum NpuModelPriority {
   PRIORITY_UNKNOWN = 0;
   PRIORITY_NORMAL = 1;
   PRIORITY_BACKGROUND = 2;
+  PRIORITY_OPPORTUNISTIC = 3;
 }
-// LINT.ThenChange(packages/modules/NpuManager/framework/java/android/npumanager/NpuManager.java)
+// LINT.ThenChange(//packages/modules/NpuManager/framework/java/android/npumanager/NpuManager.java)
 
 // LINT.IfChange
 enum NpuModelLoadStatus {
@@ -42,7 +43,7 @@ enum NpuModelLoadStatus {
   STATUS_WAIT_FOR_UNLOAD = 2;
   STATUS_NOT_PRIORITIZED = 3;
 }
-// LINT.ThenChange(packages/modules/NpuManager/framework/java/android/npumanager/NpuManager.java)
+// LINT.ThenChange(//packages/modules/NpuManager/framework/java/android/npumanager/NpuManager.java)
 
 enum NpuModelLoadState {
   STATE_UNSPECIFIED = 0;
