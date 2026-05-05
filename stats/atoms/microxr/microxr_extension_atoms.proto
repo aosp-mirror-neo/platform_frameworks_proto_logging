@@ -125,6 +125,8 @@ enum PhotoOrVideoStatus {
   PHOTO_OR_VIDEO_STATUS_FAILED_THWART_CHECK = 4;
   // Capture was disabled to mitigate a thermal problem.
   PHOTO_OR_VIDEO_STATUS_FAILED_THERMAL = 5;
+  // Capture was aborted or cancelled.
+  PHOTO_OR_VIDEO_STATUS_ABORTED = 6;
 }
 
 /**
@@ -191,7 +193,7 @@ message MicroXrPhotoCaptured {
   optional int32 shot_latency_ms = 14 [(unit) = UNIT_MILLISECONDS];
 
   // Status of the photo capture.
-  optional PhotoCaptureStatus photo_capture_status = 15;
+  reserved 15;
 }
 
 

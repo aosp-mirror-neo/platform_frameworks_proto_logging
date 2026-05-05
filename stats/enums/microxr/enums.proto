@@ -83,13 +83,3 @@ enum CaptureMode {
     // HDR capture flow (also referred to as Darklight).
     CAPTURE_MODE_HDR= 2;
   }
-
-/**
-* Status of a MicroXr Photo Capture.
-*/
-enum PhotoCaptureStatus {
-    PHOTO_CAPTURE_STATUS_UNKNOWN = 0;
-    PHOTO_CAPTURE_STATUS_SUCCESS = 1;
-    PHOTO_CAPTURE_STATUS_ABORTED = 2;
-    PHOTO_CAPTURE_STATUS_FAILURE = 3;
-}
