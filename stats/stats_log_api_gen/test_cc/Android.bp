@@ -45,12 +45,12 @@ cc_test {
         "-Wno-deprecated-declarations",
     ],
     shared_libs: [
-        "android.frameworks.stats-V2-ndk",
         "android.os.statsbootstrap_aidl-cpp",
         "libprotobuf-cpp-full",
         "libstatsbootstrap",
     ],
     static_libs: [
+        "android.frameworks.stats-V2-ndk",
         "libgmock",
         "libstatslog_bootstrap_test",
         "libstatslog_cts",
