@@ -38,6 +38,8 @@ extend Atom {
   optional MicroXrOtaReported micro_xr_ota_reported = 1299 [(module_name) = "microxr"];
   optional MicroXrInputLatency micro_xr_input_latency = 1361
       [(module_name) = "microxr"];
+  optional MicroXrAudioAlertTriggeredLatency micro_xr_audio_alert_triggered_latency = 1369
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -750,3 +752,22 @@ message MicroXrApCalibrationHealthReported {
   repeated CalibrationCheckId passed_check_ids = 5;
 }
 
+/**
+ * Logged when an audio alert is triggered.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrAudioAlertTriggeredLatency {
+  // The id of audio alert that was triggered.
+  optional int32 sound_id = 1;
+
+  // The trigger type of the audio alert.
+  optional android.os.statsd.microxr.AudioAlertTriggerType trigger_type = 2;
+
+  // The timestamp of the audio alert event in milliseconds.
+  optional int64 timestamp_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+  // The latency between the audio alert trigger and the audio alert event in milliseconds.
+  optional int64 latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
+}

@@ -83,3 +83,13 @@ enum CaptureMode {
     // HDR capture flow (also referred to as Darklight).
     CAPTURE_MODE_HDR= 2;
   }
+
+/**
+ * The trigger type of an audio alert.
+ */
+enum AudioAlertTriggerType {
+  AUDIO_ALERT_TRIGGER_TYPE_UNKNOWN = 0;
+  AUDIO_ALERT_TRIGGER_TYPE_SOUND_POOL = 1;
+  AUDIO_ALERT_TRIGGER_TYPE_EARCON = 2;
+  AUDIO_ALERT_TRIGGER_TYPE_VOICE_ALERT = 3;
+}
