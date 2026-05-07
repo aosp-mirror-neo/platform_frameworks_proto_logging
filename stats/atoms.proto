@@ -2179,6 +2179,7 @@ message Atom {
     extensions 1437; // PhotopickerQueryLatencyReported photopicker_query_latency_reported
     extensions 1438; // PhotopickerSyncLatencyReported photopicker_sync_latency_reported
     extensions 1439; // PhotopickerThumbnailLatencyReported photopicker_thumbnail_latency_reported
+    extensions 1440; // AisealReady aiseal_ready (aiseal/aiseal_extension_atoms.proto)
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
