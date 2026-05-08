@@ -1978,6 +1978,17 @@ message AppUsageQueryEventStats {
   optional int32 event_count = 2;
   // The duration between the `beginTime` and `endTime` parameters in milliseconds.
   optional int64 time_span_millis = 3;
+
+  enum IntervalType {
+        UNSPECIFIED = 0;
+        FIRST_QUERY = 1;
+        CONTINUOUS = 2;
+        OVERLAP = 3;
+    }
+    // The relationship between this query and the previous one from the same UID.
+    optional IntervalType interval_type = 4;
+    // The duration gap (in ms) of the query usage stats APIs.
+    optional int64 gap_duration_millis = 5[(unit) = UNIT_MILLISECONDS];
 }
 
 /**
