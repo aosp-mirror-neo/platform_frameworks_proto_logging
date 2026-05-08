@@ -14943,7 +14943,7 @@ message AppSearchPutDocumentStatsReported {
 /**
  * Logs detailed stats for AppSearch Initialize
  *
- * Next tag: 31
+ * Next tag: 32
  */
 message AppSearchInitializeStatsReported {
     // The sampling interval for this specific type of stats
@@ -15047,6 +15047,9 @@ message AppSearchInitializeStatsReported {
 
     // The number of times that we called icing.
     optional int32 num_icing_calls = 30;
+
+    // Byte size of the stored schema proto.
+    optional int64 native_schema_proto_byte_size = 31;
 }
 
 /**
