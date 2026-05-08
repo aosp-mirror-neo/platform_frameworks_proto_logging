@@ -93,3 +93,12 @@ enum AudioAlertTriggerType {
   AUDIO_ALERT_TRIGGER_TYPE_EARCON = 2;
   AUDIO_ALERT_TRIGGER_TYPE_VOICE_ALERT = 3;
 }
+
+/**
+ * Status of a MicroXr Audio Focus Request.
+ */
+enum AudioFocusRequestStatus {
+  AUDIO_FOCUS_REQUEST_STATUS_UNKNOWN = 0;
+  AUDIO_FOCUS_REQUEST_STATUS_SUCCESS = 1;
+  AUDIO_FOCUS_REQUEST_STATUS_FAILURE_TIMEOUT = 2;
+}

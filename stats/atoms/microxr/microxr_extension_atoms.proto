@@ -40,6 +40,8 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrAudioAlertTriggeredLatency micro_xr_audio_alert_triggered_latency = 1369
       [(module_name) = "microxr"];
+  optional MicroXrAudioFocusRequestLatencyReported
+      micro_xr_audio_focus_request_latency_reported = 1370 [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -770,4 +772,22 @@ message MicroXrAudioAlertTriggeredLatency {
 
   // The latency between the audio alert trigger and the audio alert event in milliseconds.
   optional int64 latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when an audio focus request completes to report its status and latency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per device per day.
+ */
+message MicroXrAudioFocusRequestLatencyReported {
+  // The status of the audio focus request.
+  optional AudioFocusRequestStatus status = 1;
+
+  // Elapsed realtime timestamp when the audio focus request started, in
+  // milliseconds.
+  optional int64 request_start_elapsed_time_ms = 2 [(unit) = UNIT_MILLISECONDS];
+
+  // The latency of the audio focus request in milliseconds.
+  optional int32 latency_ms = 3 [(unit) = UNIT_MILLISECONDS];
 }
