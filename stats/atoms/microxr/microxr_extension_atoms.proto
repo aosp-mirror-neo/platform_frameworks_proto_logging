@@ -42,6 +42,8 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrAudioFocusRequestLatencyReported
       micro_xr_audio_focus_request_latency_reported = 1370 [(module_name) = "microxr"];
+  optional MicroXrPhoneMetadataReported micro_xr_phone_metadata_reported = 1371
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -790,4 +792,14 @@ message MicroXrAudioFocusRequestLatencyReported {
 
   // The latency of the audio focus request in milliseconds.
   optional int32 latency_ms = 3 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when the phone metadata is reported.
+ *
+ * Estimated Logging Rate:
+ *   Once or twice per day per device.
+ */
+message MicroXrPhoneMetadataReported {
+  optional android.os.statsd.microxr.CompanionDevice companion_device = 1;
 }
