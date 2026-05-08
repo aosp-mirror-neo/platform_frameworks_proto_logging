@@ -12678,6 +12678,15 @@ message ProcessStartTime {
 
     // The zygote from which the process was spawned.
     optional HostingZygote hosting_zygote = 17;
+
+    enum HostingZygoteVariant {
+        HOSTING_ZYGOTE_VARIANT_UNKNOWN = 0;
+        HOSTING_ZYGOTE_VARIANT_LEGACY = 1;
+        HOSTING_ZYGOTE_VARIANT_NATIVE = 2;
+    }
+
+    // Whether the process was spawned from the native or legacy zygote variant.
+    optional HostingZygoteVariant hosting_zygote_variant = 18;
 }
 
 /**
