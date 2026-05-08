@@ -584,6 +584,12 @@ message WifiIsUnusableReported {
       TYPE_FIRMWARE_ALERT = 4;
       // IP Manager lost reachability to network neighbors
       TYPE_IP_REACHABILITY_LOST = 5;
+      // There is a data stall from tx failures when VOIP is on
+      TYPE_DATA_STALL_BAD_TX_VOIP = 6;
+      // There is a data stall from rx failures when VOIP is on
+      TYPE_DATA_STALL_TX_WITHOUT_RX_VOIP = 7;
+      // There is a data stall from both tx and rx failures when VOIP is on
+      TYPE_DATA_STALL_BOTH_VOIP = 8;
    }
    // Type of this report
    optional ReportType type = 1;
