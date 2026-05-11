@@ -44,6 +44,8 @@ extend Atom {
       micro_xr_audio_focus_request_latency_reported = 1370 [(module_name) = "microxr"];
   optional MicroXrPhoneMetadataReported micro_xr_phone_metadata_reported = 1371
       [(module_name) = "microxr"];
+  optional MicroXrThwartCheckReported micro_xr_thwart_check_reported = 1372
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -802,4 +804,25 @@ message MicroXrAudioFocusRequestLatencyReported {
  */
 message MicroXrPhoneMetadataReported {
   optional android.os.statsd.microxr.CompanionDevice companion_device = 1;
+}
+
+/**
+ * Logged after a thwart check is performed.
+ */
+message MicroXrThwartCheckReported {
+  // The status of the thwart check.
+  optional ThwartCheckStatus status = 1;
+  // The ambient light level in lux.
+  optional float als_lux = 2;
+  // The image brightness level.
+  optional int32 image_brightness = 3;
+  // The camera sensor sensitivity level. The sensitivity is the standard ISO
+  // sensitivity value, as defined in ISO 12232:2006.
+  optional int32 camera_sensitivity = 4;
+  // The camera exposure time in nanoseconds.
+  optional int64 camera_exposure_nanos = 5 [(unit) = UNIT_NANOSECONDS];
+  // The operation id of the thwart check.
+  optional int64 operation_id = 6;
+  // The model id of the thwart model.
+  optional int64 thwart_model_id = 7;
 }
