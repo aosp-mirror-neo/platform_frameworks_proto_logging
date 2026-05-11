@@ -536,6 +536,61 @@ enum AppExitSubReasonCode {
      * The process was killed because it had enqueued too many broadcasts.
      */
     SUBREASON_EXCESSIVE_ENQUEUED_BROADCASTS_COUNT = 49;
+
+    /**
+     * The process was killed because the storage volume it was on was being mounted.
+     */
+    SUBREASON_VOLUME_MOUNT = 50;
+
+    /**
+     * The process was killed because the storage volume it was on was being unmounted.
+     */
+    SUBREASON_VOLUME_UNMOUNT = 51;
+
+    /**
+     * The process was killed because its package was hidden.
+     */
+    SUBREASON_PACKAGE_HIDDEN = 52;
+
+    /**
+     * The process was killed because its package was deleted.
+     */
+    SUBREASON_PACKAGE_DELETED = 53;
+
+    /**
+     * The process was killed because its package was moved between storage volumes.
+     */
+    SUBREASON_PACKAGE_MOVED = 54;
+
+    /**
+     * The process was killed because its data or profiles were being cleared.
+     */
+    SUBREASON_APP_DATA_CLEARED = 55;
+
+    /**
+     * The process was killed because its storage session was being reset.
+     */
+    SUBREASON_STORAGE_SESSION_RESET = 56;
+
+    /**
+     * The process was killed because it failed to launch an activity twice.
+     */
+    SUBREASON_ACTIVITY_LAUNCH_FAILURE = 57;
+
+    /**
+     * The process was killed because its activity is being restarted.
+     */
+    SUBREASON_RESTART_ACTIVITY_PROCESS_TIMEOUT = 58;
+
+    /**
+     * The process was killed because it was launching activities too rapidly.
+     */
+    SUBREASON_RAPID_ACTIVITY_LAUNCH = 59;
+
+    /**
+     * The process was killed because it needed to be restarted due to a configuration change.
+     */
+    SUBREASON_CONFIG_RESET_RESTART = 60;
 }
 
 /**
