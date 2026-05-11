@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2218
+// Next ID: 2166
 enum Action {
 
     // Reserved for biometrics
@@ -2784,6 +2784,50 @@ enum Action {
     //         BatteryAdvancedInfoSettings > Main toggle
     // CATEGORY: SETTINGS
     ACTION_BATTERY_ADVANCED_INFO_SETTINGS = 2154;
+
+    // Custom tag to log the when battery usage chart is on hold.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_USAGE_CHART_ON_HOLD = 2155;
+
+    // Custom tag to log the start of the connection to the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_START_CONNECTION = 2156;
+
+    // Custom tag to log the successful connection to the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_CONNECTED = 2157;
+
+    // Custom tag to log the failed connection to the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_CONNECTION_FAILED = 2158;
+
+    // Custom tag to log the start of the pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_START_PRE_CHECK = 2159;
+
+    // Custom tag to log the successful pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PRE_CHECK_SUCCESS = 2160;
+
+    // Custom tag to log the updating pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PRE_CHECK_UPDATING = 2161;
+
+    // Custom tag to log the failed pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PRE_CHECK_FAILED = 2162;
+
+    // Custom tag to log the start of the request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_START_REQUEST = 2163;
+
+    // Custom tag to log the successful request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_REQUEST_SUCCESS = 2164;
+
+    // Custom tag to log the failed request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_REQUEST_FAILED = 2165;
 }
 
 /**
