@@ -2113,6 +2113,9 @@ message Atom {
     extensions 1370; // MicroXrAudioFocusRequestLatencyReported micro_xr_audio_focus_request_latency_reported
     extensions 1371; // MicroXrPhoneMetadataReported micro_xr_phone_metadata_reported
     extensions 1372; // MicroXrThwartCheckReported micro_xr_thwart_check_reported
+    extensions 1373; // MicroXrBtPairingReady micro_xr_bt_pairing_ready
+    extensions 1374; // MicroXrBtConnected micro_xr_bt_connected
+    extensions 1375; // MicroXrGlassesCoreConnected micro_xr_glasses_core_connected
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.

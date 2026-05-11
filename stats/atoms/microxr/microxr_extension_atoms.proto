@@ -46,6 +46,12 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrThwartCheckReported micro_xr_thwart_check_reported = 1372
       [(module_name) = "microxr"];
+  optional MicroXrBtPairingReady micro_xr_bt_pairing_ready = 1373
+      [(module_name) = "microxr"];
+  optional MicroXrBtConnected micro_xr_bt_connected = 1374
+      [(module_name) = "microxr"];
+  optional MicroXrGlassesCoreConnected micro_xr_glasses_core_connected = 1375
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -572,6 +578,39 @@ message MicroXrInputLatency {
 
   // Maximum time (microseconds) in InputRouter (InputRouter to input pipeline exit).
   optional int32 max_router_us = 8 [(unit) = UNIT_MICROSECONDS];
+}
+
+/**
+ * Logged when the device is ready for pairing to companion device via Bluetooth.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrBtPairingReady {
+  // Time taken for the device to be ready for pairing, in milliseconds.
+  optional int32 bt_pairing_ready_ms = 1 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when the device is connected to companion device via Bluetooth.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrBtConnected {
+  // Time taken for the device to be connected to companion device, in milliseconds.
+  optional int32 bt_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when the glasses core app is connected to the device.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrGlassesCoreConnected {
+  // Time taken for the glasses core app to be connected to the device, in milliseconds.
+  optional int32 glasses_core_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**
