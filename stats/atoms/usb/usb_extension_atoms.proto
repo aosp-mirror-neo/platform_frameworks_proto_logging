@@ -61,4 +61,9 @@
    // A value of 'true' indicates that the property 'DEVICE_UAOA_ENABLED_PROPERTY'
    // is set to true, enabling the feature for this device model.
    optional bool device_enabled_for_userspace_aoa = 5;
+
+   // Represents the state of the system property that can override the feature flag.
+   // A value of 'true' indicates that the 'persist.sys.usb.force_disable_userspace_aoa'
+   // is set to true, which means developer has disabled the userspace aoa feature.
+   optional bool disabled_by_developer = 6;
  }
