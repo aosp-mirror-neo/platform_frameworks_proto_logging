@@ -601,6 +601,8 @@ message MediaProjectionTargetChanged {
     TARGET_TYPE_APP_TASK = 2;
     // Capturing via an overlay.
     TARGET_TYPE_OVERLAY = 3;
+    // Capturing specific app content.
+    TARGET_TYPE_APP_CONTENT = 4;
   }
 
   // Windowing mode of the captured task, if the user chose to capture
