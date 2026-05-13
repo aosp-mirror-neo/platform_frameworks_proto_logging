@@ -739,6 +739,9 @@ message MicroXrMcuDonDoffTriggerReported {
 
   // Doff false positive count
   optional int64 doff_false_positive = 12;
+
+  // Doff trigger by a charging case event.
+  optional int64 doff_trigger_charging_case = 13;
 }
 
 
