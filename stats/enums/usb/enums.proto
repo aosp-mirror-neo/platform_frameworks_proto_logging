@@ -33,8 +33,7 @@ enum UserspaceAoaState {
 
 // Enum for the result of nativeOpenAccessoryControl().
 enum OpenAccessoryControlResult {
-    // Default value: nativeOpenAccessoryControl() was not called,
-    // typically because a preceding check failed.
+    // Default value
     UNSPECIFIED = 0;
     // nativeOpenAccessoryControl() failed to open FFS_ACCESSORY_EP0.
     OPEN_ACCESSORY_FAILED = 1;
@@ -46,4 +45,6 @@ enum OpenAccessoryControlResult {
     SELINUX_PERMISSION_FAILED = 4;
     // nativeOpenAccessoryControl() successfully opened Accessory Control.
     SUCCESS = 5;
+    // OpenAccessoryControl() was not called, typically because a preceding check failed.
+    NOT_CALLED = 6;
 }
