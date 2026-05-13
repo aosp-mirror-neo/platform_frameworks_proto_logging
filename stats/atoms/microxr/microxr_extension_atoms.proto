@@ -52,6 +52,8 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrGlassesCoreConnected micro_xr_glasses_core_connected = 1375
       [(module_name) = "microxr"];
+  optional MicroXrMediaPlaybackReported micro_xr_media_playback_reported = 1376
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -864,4 +866,15 @@ message MicroXrThwartCheckReported {
   optional int64 operation_id = 6;
   // The model id of the thwart model.
   optional int64 thwart_model_id = 7;
+}
+
+/**
+ * Logged when a media playback segment ends.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most.
+ */
+message MicroXrMediaPlaybackReported {
+  // Duration of the specific playback segment, in milliseconds.
+  optional int32 duration_ms = 1[(unit) = UNIT_MILLISECONDS];
 }
