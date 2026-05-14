@@ -16,6 +16,7 @@
 
 #include <aidl/android/frameworks/stats/VendorAtom.h>
 #include <frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.pb.h>
+#include <frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_extension_atoms.pb.h>
 #include <gtest/gtest.h>
 #include <test_vendor_atoms.h>
 
@@ -481,8 +482,12 @@ TEST(ApiGenVendorAtomTest, buildAtomWithTriggerResetAnnotationTest) {
     EXPECT_EQ(atom.atomAnnotations, std::nullopt);
 }
 
+TEST(ApiGenVendorAtomTest, VendorPulledAtomConstantsExist) {
+    EXPECT_EQ(VENDOR_PULLED_ATOM, stats_log_api_gen::Atom::kVendorPulledAtomFieldNumber);
+}
+
 TEST(ApiGenVendorAtomTest, VendorPulledExtensionsConstantsExist) {
-    EXPECT_EQ(VENDOR_PULLED_EXTENSION, 150001);
+    EXPECT_EQ(VENDOR_PULLED_EXTENSION, stats_log_api_gen::ext::kVendorPulledExtensionFieldNumber);
 }
 
 }  // namespace api_gen_vendor_tests

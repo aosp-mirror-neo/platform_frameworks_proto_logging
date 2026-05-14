@@ -472,7 +472,12 @@ public class VendorAtomCodeGenTest {
     }
 
     @Test
+    public void testVendorPulledAtomConstantsExists() throws Exception {
+        assertThat(VendorAtomsLog.VENDOR_PULLED_ATOM).isEqualTo(150001);
+    }
+
+    @Test
     public void testVendorPulledExtensionAtomConstantsExists() throws Exception {
-        assertThat(VendorAtomsLog.VENDOR_PULLED_EXTENSION).isEqualTo(150001);
+        assertThat(VendorAtomsLog.VENDOR_PULLED_EXTENSION).isEqualTo(150002);
     }
 }

@@ -16,6 +16,7 @@
 
 #include <aidl/android/frameworks/stats/VendorAtom.h>
 #include <frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.pb.h>
+#include <frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_extension_atoms.pb.h>
 #include <gtest/gtest.h>
 #include <test_vendor_atoms_typesafe.h>
 
@@ -47,7 +48,6 @@ static const char* kTestStringValue2 = "test_string2";
  * Tests native auto generated code for specific vendor atom contains proper enums
  */
 TEST(ApiGenVendorAtomTypesafeTest, AtomEnumFieldsValues) {
-
     // tests confirm scoped and non-scoped enum values access
     EXPECT_EQ(static_cast<int>(VendorAtom1::EnumType::TYPE_UNKNOWN), 0);
     EXPECT_EQ(static_cast<int>(VendorAtom1::EnumType::TYPE_1), 1);
@@ -629,7 +629,7 @@ TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomTest) {
 TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidIdTest) {
     VendorAtom4 atomData;
     VendorAtom atom = createVendorAtom(atomData);
-    atom.atomId = 999999; // Invalid ID
+    atom.atomId = 999999;  // Invalid ID
     std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
     EXPECT_FALSE(parsedAtomDataOpt.has_value());
 }
@@ -637,7 +637,7 @@ TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidIdTest) {
 TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidValueCountTest) {
     VendorAtom4 atomData;
     VendorAtom atom = createVendorAtom(atomData);
-    atom.values.pop_back(); // Remove one value
+    atom.values.pop_back();  // Remove one value
     std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
     EXPECT_FALSE(parsedAtomDataOpt.has_value());
 }
@@ -649,6 +649,15 @@ TEST(ApiGenVendorAtomTypesafeTest, fromVendorAtomInvalidValueTypeTest) {
     atom.values[0].set<VendorAtomValue::stringValue>("wrong type");
     std::optional<VendorAtom4> parsedAtomDataOpt = VendorAtom4::fromVendorAtom(atom);
     EXPECT_FALSE(parsedAtomDataOpt.has_value());
+}
+
+TEST(ApiGenVendorAtomTypesafeTest, VendorPulledAtomConstantsExist) {
+    EXPECT_EQ(VendorPulledAtom::kAtomId, stats_log_api_gen::Atom::kVendorPulledAtomFieldNumber);
+}
+
+TEST(ApiGenVendorAtomTypesafeTest, VendorPulledExtensionsConstantsExist) {
+    EXPECT_EQ(VendorPulledExtension::kAtomId,
+              stats_log_api_gen::ext::kVendorPulledExtensionFieldNumber);
 }
 
 }  // namespace api_gen_vendor_tests

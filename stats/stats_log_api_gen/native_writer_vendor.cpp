@@ -643,14 +643,9 @@ static int write_native_read_vendor_atom_method_typesafe(FILE* out, const AtomDe
 
 static int write_native_create_vendor_atom_methods_typesafe(FILE* out, const Atoms& atoms) {
     for (const auto& atomDecl : atoms.decls) {
-        if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
-            const int ret = write_native_vendor_method_body_typesafe(out, *atomDecl);
-            if (ret != 0) {
-                return ret;
-            }
-        } else {
-            fprintf(stderr, "[WARN] Vendor pulled atom - not supported. Vote up b/447079434\n");
-            return 1;
+        const int ret = write_native_vendor_method_body_typesafe(out, *atomDecl);
+        if (ret != 0) {
+            return ret;
         }
     }
 
@@ -759,13 +754,8 @@ int write_stats_log_header_vendor_typesafe(FILE* out, const Atoms& atoms,
     fprintf(out, "//\n");
 
     for (const auto& atomDecl : atoms.decls) {
-        if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
-            fprintf(out, "VendorAtom createVendorAtom(const %s& atom);\n",
-                    atomDecl->message.c_str());
-        } else {
-            fprintf(stderr, "[WARN] Vendor pulled atom - not supported. Vote up b/447079434\n");
-            return 1;
-        }
+        fprintf(out, "VendorAtom createVendorAtom(const %s& atom);\n",
+                atomDecl->message.c_str());
     }
 
     write_native_header_epilogue(out, cppNamespace);

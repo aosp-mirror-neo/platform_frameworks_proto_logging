@@ -82,8 +82,15 @@ message Atom {
     ];
   }
 
+  oneof pulled {
+    VendorPulledAtom vendor_pulled_atom = 150001 [
+      (android.os.statsd.module_name) = "test",
+      (android.os.statsd.module_name) = "test_typesafe"
+    ];
+  }
+
   // Pulled atom extensions.
-  extensions 150001;  // VendorPulledExtension pulled_extension
+  extensions 150002;  // VendorPulledExtension pulled_extension
 }
 
 message VendorAtom1 {
@@ -110,6 +117,11 @@ message VendorAtom1 {
   optional bool bool_value = 7;
   optional EnumType2 enum_field3 = 8;
   optional EnumType2 enum_field4 = 9;
+}
+
+message VendorPulledAtom {
+  optional string reverse_domain_name = 1;
+  optional int32 int_value = 2;
 }
 
 message VendorAtom2 {
