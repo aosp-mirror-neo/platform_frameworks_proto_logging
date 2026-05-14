@@ -1965,6 +1965,9 @@ message ZramWritebackEvent {
   optional int64 dma_buf_size_kb = 9 [(unit) = UNIT_KILOBYTES];
 
   optional int64 gpu_memory_size_kb = 10 [(unit) = UNIT_KILOBYTES];
+
+  // The number of uncompressed pages currently on zram disk.
+  optional int64 uncompressed_pages_on_zram_disk = 11;
 }
 
 /**
