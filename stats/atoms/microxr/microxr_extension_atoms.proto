@@ -790,6 +790,18 @@ message MicroXrApCalibrationHealthReported {
     CHECK_ID_EXTRINSIC_DEVIATIONS = 5;     // Corresponds to "Extrinsic Deviation Check"
     CHECK_ID_MAGNETOMETER = 6;             // Corresponds to "Magnetometer" check
     CHECK_ID_DEFAULT_BUILD_RECORD_PATHS = 7; // Corresponds to "Default Build Record Paths" check
+    CHECK_ID_DEVICE_PROFILE_LOCATION = 8;    // Corresponds to "Device Profile Location" check
+    CHECK_ID_DEVICE_PROFILE_PATH = 9;        // Corresponds to "Device Profile Path" check
+    CHECK_ID_DEVICE_CONFIGURATION_PATH = 10; // Corresponds to "Device Config Path" check
+    CHECK_ID_EYE_TRACKING_STATUS = 11;       // Corresponds to "Eye Tracking" check
+    CHECK_ID_CALIBRATED_EYE_TRACKING_CAMERAS = 12; // Corresponds to "Calibrated Eye Tracking Cameras" check
+    CHECK_ID_EXTRINSICS_AT_MULTI_IPD = 13;   // Corresponds to "Extrinsics @ Multi-IPD" check
+    CHECK_ID_LINEAR_ACTUATOR_POSITION = 14;  // Corresponds to "Linear Actuator Positions" check
+    CHECK_ID_DEPTH = 15;                     // Corresponds to "Depth" check
+    CHECK_ID_DISPLAY_PROFILE = 16;           // Corresponds to "Display Profile" check
+    CHECK_ID_DISPLAY_COLOR = 17;             // Corresponds to "Display Color" check
+    CHECK_ID_AUDIO = 18;                     // Corresponds to "Audio" check
+    CHECK_ID_DISTORTION = 19;                // Corresponds to "Distortion" table check
   }
 
   // List of specific checks that reported a non-PASS status (FAIL, PARTIAL, MISSING, UNKNOWN).
