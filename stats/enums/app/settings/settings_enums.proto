@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2166
+// Next ID: 2168
 enum Action {
 
     // Reserved for biometrics
@@ -2828,6 +2828,14 @@ enum Action {
     // Custom tag to log the failed request for the battery advanced info.
     // CATEGORY: SETTINGS
     ACTION_BATTERY_ADVANCED_INFO_REQUEST_FAILED = 2165;
+
+    // Custom tag to log the when battery advanced info is on hold.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_ON_HOLD = 2166;
+
+    // Custom tag to log the failed process request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PROCESS_REQUEST_FAILED = 2167;
 }
 
 /**
