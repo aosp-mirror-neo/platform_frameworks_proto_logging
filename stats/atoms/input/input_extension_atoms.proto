@@ -90,6 +90,11 @@ message SlowInputEventReported {
     // Since the last time this atom was reported, how many slow events did not get reported
     // due to rate limiting?
     optional int32 num_skipped_slow_events_since_last_report = 10;
+    // Source(s) of the input device
+    repeated android.input.InputDeviceUsageType sources = 11;
+    // Type of Input Event: can be either a Key Event (Up and Down), or some specific Motion Event
+    // action type (Down/Move/Up/...)
+    optional android.input.InputEventType input_event_type = 12;
 }
 
 // Keyboard layout configured when the device is connected
