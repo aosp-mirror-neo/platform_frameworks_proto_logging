@@ -9633,7 +9633,7 @@ message ProcessMemoryHighWaterMark {
  * Pulled from StatsCompanionService for all managed processes (from ActivityManagerService)
  * and for selected native processes.
  *
- * Next tag: 15
+ * Next tag: 16
  */
 message ProcessMemorySnapshot {
     // The uid if available. -1 means not available.
@@ -9690,6 +9690,10 @@ message ProcessMemorySnapshot {
 
     // Sum of all DMA buffer sizes referenced by a process.
     optional int32 dmabuf_rss_kilobytes = 14;
+
+    // The process state of the process.
+    // See android.app.ProcessStateEnum.
+    optional android.app.ProcessStateEnum process_state = 15;
 }
 
 /*
