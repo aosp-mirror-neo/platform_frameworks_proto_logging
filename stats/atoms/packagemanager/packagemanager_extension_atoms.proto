@@ -589,6 +589,27 @@ message InitAppScanReported {
 
   // The name of the package being scanned.
   optional string package_name = 6;
+
+  // Fs-verity fast-track verification status.
+  enum FastTrackStatus {
+    // It is required that the first enum value is 0.
+    FAST_TRACK_STATUS_UNSPECIFIED = 0;
+
+    // Fast-track verification succeeded.
+    FAST_TRACK_STATUS_SUCCESS = 1;
+
+    // Fast-track verification failed due to missing .fsv_meta sidecar file.
+    FAST_TRACK_STATUS_FAILURE_MISSING_SIDECAR = 2;
+
+    // Fast-track verification failed due to fs-verity digest mismatch.
+    FAST_TRACK_STATUS_FAILURE_DIGEST_MISMATCH = 3;
+
+    // Fast-track verification failed due to failure to get fs-verity digest.
+    FAST_TRACK_STATUS_FAILURE_READ_ERROR = 4;
+  }
+
+  // The outcome of the fs-verity fast-track verification process.
+  optional FastTrackStatus fast_track_status = 7;
 }
 
 
