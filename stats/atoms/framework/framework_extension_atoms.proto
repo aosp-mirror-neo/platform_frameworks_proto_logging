@@ -183,6 +183,8 @@ extend Atom {
   optional NativeSubspeciesZygoteForked native_subspecies_zygote_forked = 1356
       [(module_name) = "framework"];
   optional HalfAnrOccurred half_anr_occurred = 1366 [(module_name) = "framework"];
+  optional PendingBroadcastUpdated pending_broadcast_updated = 1377
+      [(module_name) = "framework"];
 }
 
 /**
@@ -2265,4 +2267,29 @@ message HalfAnrOccurred {
     optional int32 pid = 1;
     optional int32 uid = 2 [(is_uid) = true];
     optional int64 remaining_timeout_ms = 3 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs when pending broadcast for a sender is updated. This is used to track
+ * the number of pending broadcasts per sender.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/am/BroadcastHistory.java
+ */
+message PendingBroadcastUpdated {
+  /*
+   * The uid of the sender of the broadcast.
+   *
+   * The package name is not logged here and Pulse should use its permission to
+   * get package name from the UID.
+   *
+   * For any metric that uses this atom, the package name is already made
+   * available in metrics.
+   */
+  optional int32 sender_uid = 1 [(is_uid) = true];
+  // The process state of the sender of the broadcast.
+  optional android.app.ProcessStateEnum sender_process_state = 2
+      [(state_field_option).exclusive_state = true];
+  // The number of pending broadcasts for the sender at the time of logging.
+  optional int64 pending_broadcast_count = 3;
 }
