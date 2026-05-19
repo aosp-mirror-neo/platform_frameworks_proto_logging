@@ -2291,8 +2291,7 @@ message PendingBroadcastUpdated {
    */
   optional int32 sender_uid = 1 [(is_uid) = true];
   // The process state of the sender of the broadcast.
-  optional android.app.ProcessStateEnum sender_process_state = 2
-      [(state_field_option).exclusive_state = true];
+  optional android.app.ProcessStateEnum sender_process_state = 2;
   // The number of pending broadcasts for the sender at the time of logging.
   optional int64 pending_broadcast_count = 3;
 }
