@@ -60,4 +60,12 @@ message ImeRequestFinished {
 
   // Whether this request was created directly from user interaction.
   optional bool from_user = 8;
+
+  // The ID of the user that started the request.
+  // Important when tracking concurrent multi-user IME sessions.
+  optional int32 user_id = 9;
+
+  // The ID of the display where the IME would show.
+  // Important when tracking concurrent multi-user IME sessions.
+  optional int32 display_id = 10;
 }
