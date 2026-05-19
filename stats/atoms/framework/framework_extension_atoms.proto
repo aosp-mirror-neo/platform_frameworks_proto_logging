@@ -185,6 +185,8 @@ extend Atom {
   optional HalfAnrOccurred half_anr_occurred = 1366 [(module_name) = "framework"];
   optional PendingBroadcastUpdated pending_broadcast_updated = 1377
       [(module_name) = "framework"];
+  optional BinderStatsMetadataReported binder_stats_metadata_reported = 1378
+      [(module_name) = "framework"];
 }
 
 /**
@@ -2294,4 +2296,24 @@ message PendingBroadcastUpdated {
   optional android.app.ProcessStateEnum sender_process_state = 2;
   // The number of pending broadcasts for the sender at the time of logging.
   optional int64 pending_broadcast_count = 3;
+}
+
+/**
+ * Logs metadata about binder stats reporting, including dropped stats counts.
+ *
+ * Logged from:
+ *   frameworks/base/services/core/java/com/android/server/stats/binder/BinderStatsConsumerService.java
+ */
+message BinderStatsMetadataReported {
+    optional int32 seen_calls = 1;
+    optional int32 successful_reported_calls = 2;
+    optional int32 dropped_for_libbinder_queue_full = 3;
+    optional int32 dropped_for_libbinder_buffer_full = 4;
+    optional int32 dropped_for_libbinder_delayed_stat = 5;
+    optional int32 dropped_for_libbinder_integer_overflow = 6;
+    optional int32 dropped_for_libbinder_service_not_found = 7;
+    optional int32 dropped_for_service_invalid_data = 8;
+    optional int32 dropped_for_service_per_min_buffer_full = 9;
+    optional int32 dropped_for_libbinder_jvm_error = 10;
+    optional int32 dropped_for_libbinder_reporting_failed = 11;
 }
