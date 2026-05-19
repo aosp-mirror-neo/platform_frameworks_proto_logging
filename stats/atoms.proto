@@ -2088,7 +2088,7 @@ message Atom {
     extensions 1345; // MessageUpgradeResolved message_upgrade_resolved
     extensions 1346; // MessageUpgradeIntentCached message_upgrade_intent_cached
     extensions 1347; // VcnRecoveryIkeMobilityUpdated vcn_recovery_ike_mobility_updated
-    extensions 1348; // MessagingReadRestrictionReported messaging_read_restriction_reported
+    reserved 1348;   // MessagingReadRestrictionReported was removed
     extensions 1349; // LocationMlsViolationObserved location_mls_violation_observed
     extensions 1350; // StoredMessageSendRequested stored_message_send_requested
     extensions 1351; // MessagingDbOperationStats messaging_db_operation_stats
@@ -2144,7 +2144,7 @@ message Atom {
     // ID Range: 300,000 - 349,999
 
     // Pulled events will start at field 10000.
-    // Next: 10273
+    // Next: 10274
     oneof pulled {
       WifiBytesTransfer wifi_bytes_transfer = 10000
           [(module_name) = "framework"];
@@ -2548,6 +2548,7 @@ message Atom {
     extensions 10270; // Keystore2OperationLatency keystore2_operation_latency
     extensions 10271; // Keystore2KeyOperationStreamingStats keystore2_key_operation_streaming_stats
     extensions 10272; // SlabInfo slab_info
+    extensions 10273; // MessagingReadRestrictionInfo messaging_read_restriction_info
     extensions 99999; // Atom99999 atom_99999
 
     // }}} End pulled Android platform extension atoms.
