@@ -48,8 +48,7 @@ extend Atom {
     [(module_name) = "telephony"];
   optional MessageUpgradeIntentCached message_upgrade_intent_cached = 1346
     [(module_name) = "telephony"];
-  optional MessagingReadRestrictionReported messaging_read_restriction_reported
-       = 1348 [(module_name) = "telephony"];
+  // 1348 reserved - MessagingReadRestrictionReported was removed.
   optional StoredMessageSendRequested stored_message_send_requested = 1350
     [(module_name) = "telephony"];
   // 10208 is reserved due to removing the old atom.
@@ -57,6 +56,8 @@ extend Atom {
       [(module_name) = "telephony"];
   optional MessagingDbLockContentionStats messaging_db_lock_contention_stats = 1352
       [(module_name) = "telephony"];
+  optional MessagingReadRestrictionInfo messaging_read_restriction_info
+       = 10273 [(module_name) = "telephony"];
 }
 
 message CarrierPrivilegesReported {
@@ -420,7 +421,7 @@ message MessageUpgradeIntentCached {
  * Estimated Logging Rate:
  * Peak: 8 (2 message types * 4 event types) events per day per uid per device.
  */
-message MessagingReadRestrictionReported {
+message MessagingReadRestrictionInfo {
     // The UID of the app package that is querying the database.
     optional int32 caller_uid = 1 [(is_uid) = true];
     // The content provider that reported the event.
