@@ -14968,7 +14968,7 @@ message AppSearchPutDocumentStatsReported {
 /**
  * Logs detailed stats for AppSearch Initialize
  *
- * Next tag: 32
+ * Next tag: 39
  */
 message AppSearchInitializeStatsReported {
     // The sampling interval for this specific type of stats
@@ -15046,23 +15046,25 @@ message AppSearchInitializeStatsReported {
     // types AppSearchEnabledFeatures.
     optional int64 enabled_features = 21;
 
-    //Number of consecutive initialization failures that immediately preceded this initialization.
-    optional int32  native_num_previous_init_failures = 22;
+    // Number of consecutive initialization failures that immediately preceded this initialization.
+    optional int32 native_num_previous_init_failures = 22;
 
     // Restoration cause of integer index.
-    optional int32  native_integer_index_restoration_cause = 23;
+    optional int32 native_integer_index_restoration_cause = 23;
 
     // Restoration cause of qualified id join index.
-    optional int32  native_qualified_id_join_index_restoration_cause = 24;
+    optional int32 native_qualified_id_join_index_restoration_cause = 24;
 
     // Restoration cause of embedding index.
-    optional int32  native_embedding_index_restoration_cause = 25;
+    optional int32 native_embedding_index_restoration_cause = 25;
 
     // ICU data initialization status code
-    optional int32  native_initialize_icu_data_status_code = 26;
+    // Needs to be sync with AppSearchResult#ResultCode in
+    // frameworks/base/apex/appsearch/framework/java/android/app/appsearch/AppSearchResult.java
+    optional int32 native_initialize_icu_data_status_code = 26;
 
     // Number of documents that failed to be reindexed during index restoration.
-    optional int32  native_num_failed_reindexed_documents = 27;
+    optional int32 native_num_failed_reindexed_documents = 27;
 
     // The time passed while waiting to acquire the lock during Java function calls
     optional int32 java_lock_acquisition_latency_millis = 28;
@@ -15075,6 +15077,40 @@ message AppSearchInitializeStatsReported {
 
     // Byte size of the stored schema proto.
     optional int64 native_schema_proto_byte_size = 31;
+
+    // The stage code indicating which stage initialization failed at.
+    // Needs to be sync with InitializeStatsProto.FailureStage.Code in
+    // google3/third_party/icing/proto/logging.proto
+    optional int32 native_failure_stage_code = 32;
+
+    // The status code of the ICU language segmenter creation.
+    // Needs to be sync with AppSearchResult#ResultCode in
+    // frameworks/base/apex/appsearch/framework/java/android/app/appsearch/AppSearchResult.java
+    optional int32 native_icu_segmenter_creation_status_code = 33;
+
+    // The status code of the ICU normalizer creation.
+    // Needs to be sync with AppSearchResult#ResultCode in
+    // frameworks/base/apex/appsearch/framework/java/android/app/appsearch/AppSearchResult.java
+    optional int32 native_icu_normalizer_creation_status_code = 34;
+
+    // Database stableness log: the type of last PersistToDisk call.
+    // Needs to be sync with PersistType.Code in google3/third_party/icing/proto/persist.proto
+    optional int32 native_last_persist_type = 35;
+
+    // Database stableness log: a list of native API call types that were made after the last
+    // FULL persistToDisk call.
+    // Needs to be sync with IcingApiCallType.Code in google3/third_party/icing/proto/logging.proto
+    repeated int32 native_after_last_persist_full_call_types = 36;
+
+    // Database stableness log: a list of native API call types that were made after the last
+    // RECOVERY_PROOF persistToDisk call.
+    // Needs to be sync with IcingApiCallType.Code in google3/third_party/icing/proto/logging.proto
+    repeated int32 native_after_last_persist_recovery_proof_call_types = 37;
+
+    // Database stableness log: a list of native API call types that were made after the last
+    // LITE persistToDisk call.
+    // Needs to be sync with IcingApiCallType.Code in google3/third_party/icing/proto/logging.proto
+    repeated int32 native_after_last_persist_lite_call_types = 38;
 }
 
 /**
