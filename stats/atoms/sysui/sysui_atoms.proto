@@ -707,6 +707,7 @@ message MediaOutputOpInteractionReported {
         UNMUTE = 4;
         STOP_SHARING = 5;
         CONTRACTION = 6;
+        TRANSFER_PLAYBACK = 7;
     }
 
     // Type of interaction.
