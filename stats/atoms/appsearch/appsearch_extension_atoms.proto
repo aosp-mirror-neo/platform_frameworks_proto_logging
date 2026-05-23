@@ -76,7 +76,7 @@ enum AppSearchEnabledFeatures {
  * stats pushed from:
  *   frameworks/base/apex/appsearch/service/java/com/android/server/appsearch/AppSearchManagerService.java
  *
- * Next tag: 45
+ * Next tag: 46
  */
 message AppSearchSetSchemaStatsReported {
     // The sampling interval for this specific type of stats
@@ -221,6 +221,9 @@ message AppSearchSetSchemaStatsReported {
 
     // The number of times that we called icing.
     optional int32 num_icing_calls = 44;
+
+    // The byte size of the stored schema proto.
+    optional int64 nativeSchemaProtoByteSize = 45;
 }
 
 /**
