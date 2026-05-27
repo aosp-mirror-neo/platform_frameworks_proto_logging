@@ -708,6 +708,7 @@ message MediaOutputOpInteractionReported {
         STOP_SHARING = 5;
         CONTRACTION = 6;
         TRANSFER_PLAYBACK = 7;
+        TAP_METADATA = 8;
     }
 
     // Type of interaction.
