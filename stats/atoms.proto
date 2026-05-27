@@ -2119,6 +2119,7 @@ message Atom {
     extensions 1376; // MicroXrMediaPlaybackReported micro_xr_media_playback_reported
     extensions 1377; // PendingBroadcastUpdated pending_broadcast_updated
     extensions 1378; // BinderStatsMetadataReported binder_stats_metadata_reported
+    extensions 1379; // UsbAccessoryHandshakeReported usb_accessory_handshake_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
