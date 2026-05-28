@@ -59,6 +59,7 @@ message WearKeyguardLockStateChanged {
     LOCK_REASON_KEYGUARD_ENTRY_BLOCKED = 11;
     LOCK_REASON_KEYGUARD_ENTRY_UNBLOCKED = 12;
     LOCK_REASON_UNLOCK_SYS_READY = 13;
+    LOCK_REASON_TRUST_CHANGED = 14;
   }
 
   // The reason for the lock state change
