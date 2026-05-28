@@ -293,6 +293,10 @@ enum SessionDataType {
 enum NativeTrackingDataType {
   NATIVE_TRACKING_DATA_TYPE_UNSPECIFIED = 0;
   NATIVE_TRACKING_DATA_TYPE_STEPS = 1;
+  // Native distance tracking.
+  NATIVE_TRACKING_DATA_TYPE_DISTANCE = 2;
+  // Native active calories burned tracking.
+  NATIVE_TRACKING_DATA_TYPE_ACTIVE_CALORIES_BURNED = 3;
 }
 
 // Errors encountered during tracker execution will be mapped to one of these.

@@ -611,6 +611,19 @@ message HealthConnectNativeTrackingStatsReported {
 
   // Number of packages writing steps data.
   optional int32 steps_writers_count = 7;
+
+  // Number of packages reading distance data.
+  optional int32 distance_readers_count = 8;
+
+  // Number of packages writing distance data.
+  optional int32 distance_writers_count = 9;
+
+  // Number of packages reading active calories burned data.
+  optional int32 calories_readers_count = 10;
+
+  // Number of packages writing active calories burned data.
+  optional int32 calories_writers_count = 11;
+
 }
 
 /**
