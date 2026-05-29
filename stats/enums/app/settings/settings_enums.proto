@@ -6530,6 +6530,11 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     PERSONAL_CONTEXT = 2221;
+
+    // OPEN: Settings > Accessibility > Color filter
+    // CATEGORY: SETTINGS
+    // OS: D
+    ACCESSIBILITY_COLOR_FILTER_SETTINGS = 2222;
 }
 
 // Battery Saver schedule types.
