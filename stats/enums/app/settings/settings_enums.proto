@@ -6496,6 +6496,11 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: CQPR2
     APP_LOCK_SETTINGS = 2219;
+
+    // OPEN: Settings > Notifications > Status bar.
+    // CATEGORY: SETTINGS
+    // OS: C
+    STATUS_BAR_SETTINGS = 2220;
 }
 
 // Battery Saver schedule types.
