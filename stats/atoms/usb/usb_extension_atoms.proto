@@ -30,6 +30,8 @@
        [(module_name) = "framework"];
    optional UsbAccessoryHandshakeReported usb_accessory_handshake_reported = 1379
        [(module_name) = "framework"];
+   optional UsbAccessoryOpened usb_accessory_opened = 1380
+       [(module_name) = "framework"];
  }
 
  // Atom to report the Userspace AOA implementation state.
@@ -95,4 +97,20 @@
 
       // Evaluated external hardware client type that initiated the AOA connection.
       optional android.os.usb.AoaInitiatorType initiator_type = 5;
+  }
+
+  // Reports the outcome and context of an app attempting to open a USB accessory.
+  // Logged from UsbDeviceManager.java.
+  message UsbAccessoryOpened {
+      // The UID of the app opening the accessory.
+      optional int32 uid = 1 [(is_uid) = true];
+
+      // Whether the userspace AOA was enabled for this session.
+      optional bool is_userspace_aoa_enabled = 2;
+
+      // The specific AOA API method used.
+      optional android.os.usb.AccessoryApiType api_type = 3;
+
+      // The outcome of the open attempt.
+      optional android.os.usb.AccessoryOpenResult open_result = 4;
   }

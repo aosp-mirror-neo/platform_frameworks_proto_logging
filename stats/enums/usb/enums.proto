@@ -74,3 +74,28 @@ enum AoaInitiatorType {
     AOA_INITIATOR_BACKUP_RESTORE = 3;
     AOA_INITIATOR_OTHER = 4;
 }
+
+// Enum for the specific API method used to open the accessory.
+enum AccessoryApiType {
+    ACCESSORY_API_TYPE_UNSPECIFIED = 0;
+    // openAccessory()
+    ACCESSORY_API_TYPE_OPEN_ACCESSORY = 1;
+    // openAccessoryForInputStream()
+    ACCESSORY_API_TYPE_OPEN_ACCESSORY_INPUT_STREAM = 2;
+    // openAccessoryForOutputStream()
+    ACCESSORY_API_TYPE_OPEN_ACCESSORY_OUTPUT_STREAM = 3;
+}
+
+// Enum for the outcome of the application openAccessory call.
+enum AccessoryOpenResult {
+    ACCESSORY_OPEN_RESULT_UNSPECIFIED = 0;
+    ACCESSORY_OPEN_RESULT_SUCCESS = 1;
+    // No accessory attached
+    ACCESSORY_OPEN_RESULT_ERROR_NO_ACCESSORY = 2;
+    // Accessory doesn't match current
+    ACCESSORY_OPEN_RESULT_ERROR_ACCESSORY_MISMATCH = 3;
+    // User denied permission
+    ACCESSORY_OPEN_RESULT_ERROR_PERMISSION_DENIED = 4;
+    // Kernel/daemon failed to open
+    ACCESSORY_OPEN_RESULT_ERROR_NATIVE_FAILURE = 5;
+}
