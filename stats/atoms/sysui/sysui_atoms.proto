@@ -709,6 +709,8 @@ message MediaOutputOpInteractionReported {
         CONTRACTION = 6;
         TRANSFER_PLAYBACK = 7;
         TAP_METADATA = 8;
+        CONNECT_NEW_DEVICE = 9;
+        SHARE_AUDIO = 10;
     }
 
     // Type of interaction.
