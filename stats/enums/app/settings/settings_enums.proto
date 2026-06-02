@@ -2841,7 +2841,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2219
+// Next ID: 2220
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6485,12 +6485,17 @@ enum PageId {
     // OS: C
     ACTION_BATTERY_USAGE_PERIODIC_JOB_RECALCULATE_SLOTS = 2216;
 
-    // OPEN Settings > Bluetooth > Select Device > Pair Device Confirmation
+    // OPEN: Settings > Bluetooth > Select Device > Pair Device Confirmation
     DIALOG_BLUETOOTH_DEVICE_TYPE = 2217;
 
-    // Settings > Parental controls > App limits > App limit editor
+    // OPEN: Settings > Parental controls > App limits > App limit editor
     // CATEGORY: SETTINGS
     SUPERVISION_APP_LIMIT_EDITOR = 2218;
+
+    // OPEN: Settings > Security & Privacy > Privacy > App Lock
+    // CATEGORY: SETTINGS
+    // OS: CQPR2
+    APP_LOCK_SETTINGS = 2219;
 }
 
 // Battery Saver schedule types.
