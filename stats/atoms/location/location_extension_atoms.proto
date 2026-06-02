@@ -185,4 +185,6 @@ message LocationMlsViolationObserved {
   optional bool in_grace_period = 14;
   // Whether the device is in emergency mode.
   optional bool is_in_emergency = 15;
+  // Whether MLS is enabled
+  optional bool is_mls_enabled = 16;
 }
