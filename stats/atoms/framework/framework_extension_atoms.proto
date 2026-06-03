@@ -1750,18 +1750,6 @@ message BinderCallsReported {
     // This is a dimension used to aggregate the stats along with the
     // client_uid, server_uid, aidl_interface, aidl_method.
     optional bool blocking_main_thread = 16;
-
-    enum ProcessState {
-      PROCESS_STATE_UNSPECIFIED = 0;
-      PERSISTENT = 1;
-      FOREGROUND = 2;
-      BACKGROUND = 3;
-      CACHED = 4;
-    }
-    // The process state of the client when making the call.
-    // Also used as a dimension along with client_uid, server_uid,
-    // aidl_interface, aidl_method and blocking_main_thread.
-    optional ProcessState client_process_state = 17;
 }
 
 /**
