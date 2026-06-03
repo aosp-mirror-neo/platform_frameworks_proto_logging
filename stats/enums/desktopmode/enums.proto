@@ -61,6 +61,7 @@ enum ExitReason {
   ENTER_PIP = 14;
   ENTER_BUBBLE = 15;
   CLIENT_REQUEST_ENTER_FULLSCREEN = 16; // The activity requested to exit fullscreen.
+  ENTER_SPLIT = 17;
 }
 
 // The reason a task was focused
