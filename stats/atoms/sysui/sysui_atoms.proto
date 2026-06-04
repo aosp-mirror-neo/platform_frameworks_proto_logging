@@ -711,6 +711,7 @@ message MediaOutputOpInteractionReported {
         TAP_METADATA = 8;
         CONNECT_NEW_DEVICE = 9;
         SHARE_AUDIO = 10;
+        RESOLVE_MISSING_PERMISSIONS = 11;
     }
 
     // Type of interaction.
