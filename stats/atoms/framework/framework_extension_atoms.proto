@@ -2300,6 +2300,10 @@ message PendingBroadcastUpdated {
   optional android.app.ProcessStateEnum sender_process_state = 2;
   // The number of pending broadcasts for the sender at the time of logging.
   optional int64 pending_broadcast_count = 3;
+  // The PID of the process that sent the broadcast.
+  optional int32 sender_pid = 4;
+  // The name of the process that sent the broadcast.
+  optional string sender_process_name = 5;
 }
 
 /**
