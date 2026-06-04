@@ -2122,6 +2122,7 @@ message Atom {
     extensions 1380; // UsbAccessoryOpened usb_accessory_opened
     extensions 1381; // OnsPreferredSubSwitch ons_preferred_sub_switch
     extensions 1382; // OnsUpdateAvailableNetworksComplete ons_update_available_networks_complete
+    extensions 1383; // AnomalyStatsReported anomaly_stats_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.

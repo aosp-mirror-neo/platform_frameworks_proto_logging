@@ -20,6 +20,7 @@ package android.os.statsd.anomalystats;
 
 import "frameworks/proto_logging/stats/atom_field_options.proto";
 import "frameworks/proto_logging/stats/atoms.proto";
+import "frameworks/proto_logging/stats/enums/app_shared/app_enums.proto";
 
 option java_package = "com.android.os.anomalystats";
 option java_multiple_files = true;
@@ -27,11 +28,12 @@ option java_multiple_files = true;
 extend Atom {
   optional AnomalyStatsBinderSpam anomaly_stats_binder_spam = 1286
       [(module_name) = "anomalystats"];
+  optional AnomalyStatsReported anomaly_stats_reported = 1383
+      [(module_name) = "anomalystats"];
 }
 
 /**
- * This atom is used to log when an anomaly is detected by the
- * AnomalyStatsHandler.
+ * This atom is used to log when a Binder Spam specific anomaly is detected.
  *
  * This atom differs from the existing BinderSpamReported atom in that it is
  * logged at fine-grained (per-binder interface and method) level
@@ -50,4 +52,25 @@ message AnomalyStatsBinderSpam {
   optional string binder_method = 3;
   optional int32 call_count = 4;
   optional int64 timespan_ms = 5;
+}
+
+/**
+ * This atom is used to log when an anomaly is detected by the Pulse
+ * anomaly detector.
+ *
+ * Logged from:
+ *   packages/modules/Profiling/anomaly-detector/service/java/com/android/os/profiling/anomaly/core/AnomalyDetector.java
+ *
+ * Estimated Logging Rate:
+ *   Only when an anomaly (rule violation) occurs.
+**/
+// Next ID: 5
+message AnomalyStatsReported {
+  optional int32 uid = 1 [(is_uid) = true];
+  optional int64 rule_id = 2;
+  optional android.app.ProcessStateEnum process_state = 3;
+
+  // The process_name field will only populated when if it is different from the
+  // package name of the uid. Otherwise, it will be empty.
+  optional string process_name = 4;
 }
