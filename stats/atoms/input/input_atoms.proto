@@ -80,54 +80,6 @@ message TouchEventReported {
 }
 
 /**
- * Logs slow input events.
- * The reports are rate-limited via a configurable server flag.
- *
- * Logged from:
- *   frameworks/native/services/inputflinger
- */
-message SlowInputEventReported {
-    /**
-     * This is logged when a slow input event occurs. The threshold for what is considered a slow
-     * event is applied to the 'end_to_end' latency number, and is configurable via a server flag.
-     *
-     * The goal of this data is to identify the bottlenecks in processing of input events.
-     * All of the *_micros fields below are durations. The start and end points for each value
-     * are described in the comments.
-     */
-    // Whether or not this is a DOWN event. If false, this is a MOVE event
-    optional bool is_down = 1;
-    // Start: the input event was created (touch events: the touch interrupt received in the driver)
-    // End: the event was read in userspace (in EventHub)
-    optional int32 event_to_read_micros = 2;
-    // Start: the event was read in EventHub
-    // End: the event was send to the app via the InputChannel (written to the socket)
-    optional int32 read_to_deliver_micros = 3;
-    // Start: the input event was sent to the app
-    // End: the app consumed the input event
-    optional int32 deliver_to_consume_micros = 4;
-    // Start: the app consumed the event
-    // End: the app's 'finishInputEvent' call was received in inputflinger
-    // The end point can also be called "the app finished processing input event"
-    optional int32 consume_to_finish_micros = 5;
-    // Start: the app consumed the input event
-    // End: the app produced a buffer
-    optional int32 consume_to_gpu_complete_micros = 6;
-    // Start: the app produced a buffer
-    // End: the frame was shown on the display
-    optional int32 gpu_complete_to_present_micros = 7;
-    // The end-to-end touch latency
-    // Start: the input event was created (touch events: the touch interrupt received in the driver)
-    // End: the frame was presented on the display
-    optional int32 end_to_end_micros = 8;
-    // Since the last time this atom was reported, how many total events occurred?
-    optional int32 num_events_since_last_report = 9;
-    // Since the last time this atom was reported, how many slow events did not get reported
-    // due to rate limiting?
-    optional int32 num_skipped_slow_events_since_last_report = 10;
-}
-
-/**
  * Logs gesture classification and timing information for touch events.
  *
  * Logged from:

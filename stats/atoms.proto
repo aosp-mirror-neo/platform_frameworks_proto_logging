@@ -881,8 +881,6 @@ message Atom {
         NetworkIpReachabilityMonitorReported
             network_ip_reachability_monitor_reported = 374
             [(module_name) = "network_stack"];
-        input.SlowInputEventReported slow_input_event_reported = 375
-            [(module_name) = "input"];
         ANROccurredProcessingStarted anr_occurred_processing_started = 376
             [(module_name) = "framework"];
         AppSearchRemoveStatsReported app_search_remove_stats_reported = 377
@@ -1320,6 +1318,7 @@ message Atom {
     // ID Range: 2 - 9999 {{{
     extensions 332; // ArtDatumReported art_datum_reported
     extensions 366; // OdrefreshReported odrefresh_reported
+    extensions 375; // SlowInputEventReported slow_input_event_reported
     extensions 385; // AppSearchSetSchemaStatsReported app_search_set_schema_stats_reported
     extensions 435; // AdServicesApiCalled ad_services_api_called
     extensions 436; // AdServicesMeasurementReportsUploaded ad_services_mesurement_reports_uploaded
