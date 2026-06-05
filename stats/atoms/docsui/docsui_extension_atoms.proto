@@ -29,6 +29,8 @@ extend Atom {
       [(module_name) = "docsui"];
   optional DocsUiSummaryProviderStateReported docs_ui_summary_provider_state_reported = 1390
       [(module_name) = "docsui"];
+  optional DocsUiFileOpenReported docs_ui_file_open_reported = 1393
+      [(module_name) = "docsui"];
 }
 
 /**
@@ -63,4 +65,17 @@ message DocsUiAiConsentStatusReported {
  */
 message DocsUiSummaryProviderStateReported {
   optional android.stats.docsui.SummaryProviderState state = 1;
+}
+
+/**
+ * Logs statistics about files opened by the user. Called whenever the user
+ * opens a file, sampled at 1%.
+ *
+ * Logged from:
+ *     package/app/DocumentsUI/src/com/android/documentsui/Metrics.java
+ */
+message DocsUiFileOpenReported {
+  optional android.stats.docsui.Root opened_from = 1;
+  optional android.stats.docsui.MimeType mime_type = 2;
+  optional android.stats.docsui.SearchResultType search_result_type = 3;
 }

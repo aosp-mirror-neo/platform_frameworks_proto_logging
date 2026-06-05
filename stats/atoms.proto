@@ -2132,6 +2132,7 @@ message Atom {
     extensions 1390; // DocsUiSummaryProviderStateReported docs_ui_summary_provider_state_reported
     extensions 1391; // NativeRelroReservationReported native_relro_reservation_reported
     extensions 1392; // AppLockEnabledStateChanged app_lock_enabled_state_changed
+    extensions 1393; // DocsUiFileOpenReported docs_ui_file_open_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
