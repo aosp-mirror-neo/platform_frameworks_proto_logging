@@ -134,6 +134,14 @@ enum ConfigUpdateResult {
   CONFIG_UPDATE_RESULT_DEVICE_DATA_INVALID_COUNTRY_CODE = 9;
   CONFIG_UPDATE_RESULT_DEVICE_DATA_INVALID_S2_CELL_FILE = 10;
   CONFIG_UPDATE_RESULT_IO_ERROR = 11;
+  CONFIG_UPDATE_RESULT_INVALID_SATELLITE_ACCESS_CONFIG_FILE = 12;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_MAX_ALLOWED_DATA_MODE = 13;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_CONNECT_TYPE_PER_PLMN = 14;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_CONNECT_TYPE = 15;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_DATA_SUPPORT_MODE = 16;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_ENTITLEMENT_URL = 17;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_HANDOVER_TYPE = 18;
+  CONFIG_UPDATE_RESULT_CARRIER_DATA_INVALID_CONNECT_HYSTERESIS = 19;
 }
 
 // Satellite access control type
@@ -174,4 +182,79 @@ enum SatelliteEntitlementServicePolicy {
   SATELLITE_ENTITLEMENT_SERVICE_POLICY_CONSTRAINED = 2;
   // Satellite service policy entitlement is unconstrained
   SATELLITE_ENTITLEMENT_SERVICE_POLICY_SUPPORT_ALL = 3;
+}
+
+enum SatelliteGlobalConnectType {
+  // Global connect type for subscriber is Unknown
+  SATELLITE_GLOBAL_CONNECT_TYPE_UNKNOWN = 0;
+  // Global connect type for subscriber is Automatic
+  SATELLITE_GLOBAL_CONNECT_TYPE_AUTOMATIC = 1;
+  // Global connect type for subscriber is Manual
+  SATELLITE_GLOBAL_CONNECT_TYPE_MANUAL = 2;
+  // Global connect type for subscriber is Hybrid
+  SATELLITE_GLOBAL_CONNECT_TYPE_HYBRID = 3;
+}
+
+enum SatelliteSessionConnectType {
+  // Session connect type for subscriber is Unknown
+  SATELLITE_SESSION_CONNECT_TYPE_UNKNOWN = 0;
+  // Session connect type for subscriber is Automatic
+  SATELLITE_SESSION_CONNECT_TYPE_AUTOMATIC = 1;
+  // Session connect type for subscriber is Manual
+  SATELLITE_SESSION_CONNECT_TYPE_MANUAL = 2;
+}
+
+enum SatelliteEntitlementQueryTrigger {
+  // Entitlement refresh trigger event is unknown
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_UNKNOWN = 0;
+  // Entitlement refresh triggered on boot up
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_BOOTUP = 1;
+  // Entitlement refresh triggered on daily timer
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_REFRESH_TIMER = 2;
+  // Entitlement refresh triggered on internet status change
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_INTERNET_CONNECTED = 3;
+  // Entitlement refresh triggered on carrier config
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_CARRIER_CONFIG_CHANGED = 4;
+  // Entitlement refresh triggered on FCM tickle
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_FCM_TICKLE = 5;
+  // Entitlement refresh triggered on SIM refresh
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_SIM_REFRESH = 6;
+  // Entitlement refresh triggered on toggling airplane mode
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_AIRPLANE_MODE_TOGGLE = 7;
+  // Retry entitlement query
+  SATELLITE_ENTITLEMENT_QUERY_TRIGGER_RETRY = 8;
+}
+
+// Defines the source or reason for satellite service eligibility.
+enum SatelliteEligibilitySource {
+  // Unknown or unspecified eligibility source.
+  SATELLITE_ELIGIBILITY_SOURCE_UNKNOWN = 0;
+  // Service is available because the device/subscription is entitled.
+  SATELLITE_ELIGIBILITY_SOURCE_ENTITLEMENT = 1;
+  // Service is available based on a carrier configuration.
+  SATELLITE_ELIGIBILITY_SOURCE_CARRIER_CONFIG = 2;
+}
+
+// Defines the source of emergency number used in emergency call handover intent
+enum EmergencyNumberSource {
+  // Emergency number source is unknown
+  EMERGENCY_NUMBER_SOURCE_UNKNOWN = 0;
+  // Emergency number source is the number manually dialed by user
+  EMERGENCY_NUMBER_SOURCE_USER_DIALED = 1;
+  // Emergency number source is the redirection number provided by carrier
+  EMERGENCY_NUMBER_SOURCE_CARRIER_REDIRECTION = 2;
+}
+
+enum SatelliteMessageTrigger {
+  // Trigger is unknown
+  SATELLITE_MESSAGE_TRIGGER_UNKNOWN = 0;
+  // User explicitly opened the messaging application to send satellite messages
+  SATELLITE_MESSAGE_TRIGGER_DIRECT_MESSAGES_UI = 1;
+  // User attempted non-emergency call and opted to use satellite messaging
+  SATELLITE_MESSAGE_TRIGGER_NON_EMERGENCY_DIALER_DIALOG = 2;
+  // User attempted emergency call and transistioned to satellite messaging by
+  // clicking user satellite messaging button in Dialer.
+  SATELLITE_MESSAGE_TRIGGER_EMERGENCY_DIALER_BUTTON = 3;
+  // User accessed satellite messaging by using satellite system notification
+  SATELLITE_MESSAGE_TRIGGER_SYSTEM_NOTIFICATION = 4;
 }

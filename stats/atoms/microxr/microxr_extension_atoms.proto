@@ -20,21 +20,876 @@ package android.os.statsd.microxr;
 
 import "frameworks/proto_logging/stats/atoms.proto";
 import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/enums/microxr/enums.proto";
 
 option java_package = "com.android.os.statsd.microxr";
 option java_multiple_files = true;
 
 extend Atom {
-  // Pushed Atom
-  optional MicroXRDeviceBootCompleteReported microxr_device_boot_complete_reported = 901
-  [(module) = "microxr"];
+  // Pushed atoms (platform).
+  optional MicroXrDeviceBootCompleteReported
+      micro_xr_device_boot_complete_reported = 901 [(module_name) = "microxr"];
+  optional MicroXrDonDoffStateChanged micro_xr_don_doff_state_changed = 1182
+      [(module_name) = "microxr"];
+  optional MicroXrPhotoCaptured micro_xr_photo_captured = 1196
+      [(module_name) = "microxr"];
+  optional MicroXrVideoCaptured micro_xr_video_captured = 1197
+      [(module_name) = "microxr"];
+  optional MicroXrOtaReported micro_xr_ota_reported = 1299 [(module_name) = "microxr"];
+  optional MicroXrInputLatency micro_xr_input_latency = 1361
+      [(module_name) = "microxr"];
+  optional MicroXrAudioAlertTriggeredLatency micro_xr_audio_alert_triggered_latency = 1369
+      [(module_name) = "microxr"];
+  optional MicroXrAudioFocusRequestLatencyReported
+      micro_xr_audio_focus_request_latency_reported = 1370 [(module_name) = "microxr"];
+  optional MicroXrPhoneMetadataReported micro_xr_phone_metadata_reported = 1371
+      [(module_name) = "microxr"];
+  optional MicroXrThwartCheckReported micro_xr_thwart_check_reported = 1372
+      [(module_name) = "microxr"];
+  optional MicroXrBtPairingReady micro_xr_bt_pairing_ready = 1373
+      [(module_name) = "microxr"];
+  optional MicroXrBtConnected micro_xr_bt_connected = 1374
+      [(module_name) = "microxr"];
+  optional MicroXrGlassesCoreConnected micro_xr_glasses_core_connected = 1375
+      [(module_name) = "microxr"];
+  optional MicroXrMediaPlaybackReported micro_xr_media_playback_reported = 1376
+      [(module_name) = "microxr"];
+
+  // Pushed atoms (generic vendor extensions).
+  optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
+      [(module_name) = "microxr-vendor"];
+  optional MicroXrAudioPlaybackCompleted micro_xr_audio_playback_completed =
+      300002 [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuCrashOccurred micro_xr_mcu_crash_occurred = 300000
+      [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuPowerDeepSleepInfo micro_xr_mcu_power_deep_sleep_info =
+      300003 [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuBootTimeReported micro_xr_mcu_boot_time_reported = 300004
+      [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuMemorySnapshotReported
+      micro_xr_mcu_memory_snapshot_reported = 300005
+      [(module_name) = "microxr-vendor"];
+  optional MicroXrApWakeupReported micro_xr_ap_wakeup_reported = 300006
+      [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuPowerRequestedSleepInfoReported micro_xr_mcu_power_requested_sleep_info_reported =
+      300008 [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuPowerWfiSleepInfoReported micro_xr_mcu_power_wfi_sleep_info_reported =
+      300009 [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuDonDoffTriggerReported micro_xr_mcu_don_doff_trigger_reported = 300010
+      [(module_name) = "microxr-vendor"];
+  optional MicroXrApCalibrationHealthReported micro_xr_ap_calibration_health_reported = 300011
+      [(module_name) = "microxr-vendor"];
 }
 
-/*
- *  Logs when a MicroXR Device is done booting.
+/**
+ * Logged when a MicroXR Device is done booting.
  */
-message MicroXRDeviceBootCompleteReported {
+message MicroXrDeviceBootCompleteReported {
   // Device ready elapsed time in milliseconds.
   // Logged from microxr-system-ui.
   optional int64 device_ready_time_millis = 1;
+}
+
+/**
+ * Represents the current Don or Doff state.
+ */
+enum DonDoffState {
+  DON_DOFF_STATE_UNKNOWN = 0;
+  // Glasses are "donned", i.e. worn.
+  DON_DOFF_STATE_DONNED = 1;
+  // Glasses are "doffed", i.e. not worn.
+  DON_DOFF_STATE_DOFFED = 2;
+  // Don/doff detection is disabled.
+  DON_DOFF_STATE_DISABLED = 3;
+}
+
+/**
+ * Logged each time the don/doff state changed
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrDonDoffStateChanged {
+  optional DonDoffState don_doff_new_state = 1
+      [(state_field_option).exclusive_state = true];
+}
+
+/**
+ * How a photo or video capture was triggered.
+ */
+enum PhotoOrVideoTrigger {
+  // Triggered by an unknown means.
+  PHOTO_OR_VIDEO_TRIGGER_UNKNOWN = 0;
+  // Triggered by a button press on the glasses.
+  PHOTO_OR_VIDEO_TRIGGER_BUTTON = 1;
+  // Triggered by a voice command.
+  PHOTO_OR_VIDEO_TRIGGER_VOICE = 2;
+}
+
+/**
+ * Status of a photo or video capture.
+ */
+enum PhotoOrVideoStatus {
+  PHOTO_OR_VIDEO_STATUS_UNKNOWN = 0;
+  // Capture success.
+  PHOTO_OR_VIDEO_STATUS_SUCCESS = 1;
+  // Capture failed for an unspecified reason.
+  PHOTO_OR_VIDEO_STATUS_FAILED = 2;
+  // Capture failed because another capture was already in progress.
+  PHOTO_OR_VIDEO_STATUS_FAILED_IN_PROGRESS = 3;
+  // Capture failed due to a thwart check.
+  PHOTO_OR_VIDEO_STATUS_FAILED_THWART_CHECK = 4;
+  // Capture was disabled to mitigate a thermal problem.
+  PHOTO_OR_VIDEO_STATUS_FAILED_THERMAL = 5;
+  // Capture was aborted or cancelled.
+  PHOTO_OR_VIDEO_STATUS_ABORTED = 6;
+}
+
+/**
+ * Reasons for a MCU crash report.
+ */
+enum McuReportCrashReasons {
+  MCU_REPORT_CRASH_REASONS_UNSPECIFIED = 0;
+  // Reported when a crash dump is received from the MCU.
+  MCU_REPORT_CRASH_REASONS_CRASH = 1;
+  // Reported when the MCU stops responding to watchdog pings.
+  MCU_REPORT_CRASH_REASONS_WATCHDOG_FAILURE = 2;
+}
+
+/**
+ * Logged each time a photo is captured.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrPhotoCaptured {
+
+  optional PhotoOrVideoTrigger trigger = 1;
+  optional PhotoOrVideoStatus status = 2;
+
+  // Time from when photo capture starts until the photo was captured, in
+  // milliseconds. Includes ae_latency_ms. If there was a burst of captures
+  // (such as for HDR), includes the time to capture all frames in the burst.
+  optional int32 latency_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+  // Time from when photo capture starts until Auto Exposure completes, in
+  // milliseconds.
+  optional int32 ae_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
+
+  // The mode of capture used (HDR vs. non-HDR).
+  optional CaptureMode capture_mode = 5;
+
+  // Latency from Darklight initiation to camera session acquisition.
+  optional int32 capture_session_acquisition_latency_ms = 6 [(unit) = UNIT_MILLISECONDS];
+
+  // Size of the resulting binary file in bytes.
+  optional int64 darklight_capture_binary_file_size = 7 [(unit) = UNIT_BYTES];
+
+  // Latency from button down to capturePhoto start.
+  // Note: Only applicable if trigger == PHOTO_OR_VIDEO_TRIGGER_BUTTON.
+  optional int32 button_to_capture_start_latency_ms = 8 [(unit) = UNIT_MILLISECONDS];
+
+  // Latency from capturePhoto start to base frame metadata.
+  optional int32 capture_start_to_base_frame_latency_ms = 9 [(unit) = UNIT_MILLISECONDS];
+
+  // Time from 3A convergence to first burst frame metadata.
+  optional int32 first_burst_frame_latency_ms = 10 [(unit) = UNIT_MILLISECONDS];
+
+  // Exposure time for the base frame.
+  optional int32 base_frame_exposure_ms = 11 [(unit) = UNIT_MILLISECONDS];
+
+  // Time taken for frame encoding.
+  optional int32 encoder_latency_ms = 12 [(unit) = UNIT_MILLISECONDS];
+
+  // Time taken for disk persistence.
+  optional int32 persistence_latency_ms = 13 [(unit) = UNIT_MILLISECONDS];
+
+  // Total User Perceived Latency
+  // Time from capture issued until the first frame is acquired
+  optional int32 shot_latency_ms = 14 [(unit) = UNIT_MILLISECONDS];
+
+  // Status of the photo capture.
+  reserved 15;
+}
+
+
+/**
+ * Logged each time a video is captured.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrVideoCaptured {
+  optional PhotoOrVideoTrigger trigger = 1;
+  optional PhotoOrVideoStatus status = 2;
+
+  // Duration of the video, which is the time between capture of the first and
+  // last frame, in milliseconds.
+  optional int32 duration_ms = 3;
+
+  // Time from when video capture starts until the first frame of the video is
+  // captured, in milliseconds. Includes ae_latency_ms.
+  optional int32 first_frame_latency_ms = 4;
+
+  // Time from when video capture starts until Auto Exposure completes, in
+  // milliseconds.
+  optional int32 ae_latency_ms = 5;
+}
+
+/**
+ * Logged when the MCU crashes.
+ */
+message MicroXrMcuCrashOccurred {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Reasons for the crash.
+  optional McuReportCrashReasons reason = 2;
+}
+
+/**
+ * Logged when a sound trigger (hotword) is detected by a local 1st
+ * stage activation.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrSoundTriggerDetected {
+  enum ValidationType {
+    VALIDATION_TYPE_UNSPECIFIED = 0;
+    VALIDATION_TYPE_LOCAL = 1;
+    VALIDATION_TYPE_REMOTE = 2;
+  }
+
+  enum ValidationStatus {
+    VALIDATION_STATUS_UNSPECIFIED = 0;
+    VALIDATION_STATUS_ACCEPTED = 1;
+    VALIDATION_STATUS_REJECTED = 2;
+  }
+
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  optional ValidationType validation_type = 2;
+  optional ValidationStatus validation_status = 3;
+
+  // Latency from the first stage trigger to the second stage validation in milliseconds.
+  optional int32 validation_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Transport used by a media stream.
+ */
+enum MediaTransport {
+  MEDIA_TRANSPORT_UNKNOWN = 0;
+
+  // Transports that terminate on the AP (application processor).
+  MEDIA_TRANSPORT_A2DP = 1;
+  MEDIA_TRANSPORT_RFCOMM = 2;
+  MEDIA_TRANSPORT_L2CAP = 3;
+  MEDIA_TRANSPORT_WIFI = 4;
+
+  // Transports that terminate on the MCU.
+  MEDIA_TRANSPORT_OFFLOADED_A2DP = 5;
+  MEDIA_TRANSPORT_OFFLOADED_RFCOMM = 6;
+  MEDIA_TRANSPORT_OFFLOADED_L2CAP = 7;
+}
+
+/**
+ * Logged when an audio playback stream completes.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrAudioPlaybackCompleted {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Transport used by this playback stream.
+  optional MediaTransport transport = 2;
+
+  // Duration of the stream, in milliseconds. This is the wallclock duration
+  // from stream start until stream end.
+  optional int32 duration_ms = 3;
+
+  // Duration of audio actually played, not counting underflows or gaps.
+  optional int32 duration_played_ms = 4;
+
+  //
+  // Underflows
+  //
+  // An underflow occurs when audio is written to the speakers more slowly than
+  // it is consumed by the speakers. Underflows are usually caused by late
+  // arrival of network packets due to abnormally high congestion or latency.
+  // Late packets are dropped.
+  //
+  // One "underflow" is a sequence of dropped packets. Each underflow has two
+  // properties: a duration (how many packets were dropped) and a lateness (how
+  // late the first underflowed packet arrived relative to its deadline).
+  //
+  // Underflow statistics are pre-aggregated histograms, instead of a separte
+  // atom per underflow event, because this will be logged from an MCU which
+  // buffer large queues of atoms and in pathological cases there may be large
+  // numbers of underflows.
+  //
+
+  // Number of underflows.
+  optional int32 underflows_total_count = 5;
+
+  // Total (cumulative) duration of all underflows.
+  optional int64 underflows_total_duration_ms = 6;
+
+  // Histogram of underflow durations. Underflows cannot be shorter than the
+  // packet duration, which is expected to be about 20ms. Standard advice is to
+  // use fewer than 20 bins. Empirically, we expect most underflows are less
+  // than 1 second.
+  repeated int32 underflows_duration_histogram_ms = 7
+      [(histogram_bin_option).explicit_bins = {
+        bin: 25
+        bin: 50
+        bin: 100
+        bin: 250
+        bin: 500
+        bin: 1000
+      }];
+
+  // Total (cumulative) lateness of all underflows.
+  optional int64 underflows_total_lateness_ms = 8;
+
+  // Histogram of underflow lateness.
+  repeated int32 underflows_lateness_histogram_ms = 9
+      [(histogram_bin_option).explicit_bins = {
+        bin: 25
+        bin: 50
+        bin: 100
+        bin: 250
+        bin: 500
+        bin: 1000
+      }];
+
+  // Maximum size of the jitter buffer during playback.
+  optional int32 max_jitter_buffer_ms = 10;
+}
+
+/**
+ * Logged with certain frequency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrMcuPowerDeepSleepInfo {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Histogram of MCU Sleep Durations.
+  repeated int32 duration_ms_histogram_counts = 2
+      [(histogram_bin_option).explicit_bins = {
+        bin: 1
+        bin: 64
+        bin: 128
+        bin: 256
+        bin: 512
+        bin: 1024
+        bin: 2048
+        bin: 4096
+        bin: 8192
+        bin: 16384
+        bin: 32768
+      }];
+
+  // Wakeup triggered by Bluetooth activity.
+  optional int32 wakeup_reason_bluetooth = 3;
+
+  // Wakeup requested to handle or report a crash/fault.
+  optional int32 wakeup_reason_crash_request = 4;
+
+  // Deep sleep entry was preempted, system did not fully sleep.
+  // Example: If any interrupt is already pending, the WFI(Wait for intterupt)
+  // instruction executed by POWER_EnterDeepSleep() will return immediately and
+  // we won't actually enter deep sleep.
+  optional int32 wakeup_reason_preempted = 5;
+
+  // Wakeup due to a DMA transfer completion or event.
+  optional int32 wakeup_reason_dma = 6;
+
+  // Wakeup triggered by a sensor event.
+  // Specific sensor type can be added as a field in the atom if needed.
+  // For now, including Proximity Sensor, GPIO.
+  optional int32 wakeup_reason_sensor = 7;
+
+  // Wakeup triggered by voice activity detection (e.g., hotword).
+  optional int32 wakeup_reason_voice_activity = 8;
+
+  // Wakeup triggered by a dedicated wake signal from the AP/SoC.
+  optional int32 wakeup_reason_ap_wake_signal = 9;
+
+  // Wakeup triggered by an internal timer expiration.
+  optional int32 wakeup_reason_wake_timer = 10;
+
+  // The maximum sleep duration in ms within the reporting period.
+  optional int64 max_sleep_duration_ms = 11;
+
+  // The number of deep sleep entries within the reporting period.
+  optional int32 num_sleeps = 12;
+
+  // The total accumulated deep sleep duration in ms within the reporting
+  // period.
+  optional int64 total_sleep_duration_ms = 13;
+}
+
+/**
+ * Logged boot time when mcu startup.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrMcuBootTimeReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Time taken for the MCU to boot, in milliseconds.
+  optional int32 mcu_boot_time_ms = 2;
+}
+
+/**
+ * Logged MCU memory snapshot.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrMcuMemorySnapshotReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // The total heap size currently available, in kilobytes.
+  optional int32 heap_available_kb = 2;
+}
+
+/**
+ * Reasons for the MCU to wake up the AP.
+ */
+enum ApWakeupReason {
+  AP_WAKEUP_REASON_UNSPECIFIED = 0;
+  // Generic RPC traffic (endpoints, resource-lock).
+  AP_WAKEUP_REASON_RPC = 1;
+  // Ambient Perception service events.
+  AP_WAKEUP_REASON_AMBIENT = 2;
+  // Audio service events.
+  AP_WAKEUP_REASON_AUDIO = 3;
+  // Bluetooth service events (including virtual uart).
+  AP_WAKEUP_REASON_BLUETOOTH = 4;
+  // Display service events.
+  AP_WAKEUP_REASON_DISPLAY = 5;
+  // Input service events (buttons, touch).
+  AP_WAKEUP_REASON_INPUT = 6;
+  // Lights service events.
+  AP_WAKEUP_REASON_LIGHTS = 7;
+  // Log transfer (log service).
+  AP_WAKEUP_REASON_LOGGING = 8;
+  // Peripherals service events.
+  AP_WAKEUP_REASON_PERIPHERALS = 9;
+  // Projection tunnel events.
+  AP_WAKEUP_REASON_PROJECTION = 10;
+  // Sensors service events.
+  AP_WAKEUP_REASON_SENSORS = 11;
+  // Socket offload / Network events.
+  AP_WAKEUP_REASON_NETWORK = 12;
+  // Sound trigger (hotword) validation.
+  AP_WAKEUP_REASON_SOUND_TRIGGER = 13;
+  // Stats transfer.
+  AP_WAKEUP_REASON_STATS = 14;
+  // Thermal service events.
+  AP_WAKEUP_REASON_THERMAL = 15;
+  // System management (Lifecycle, Time, Boot params, Build info).
+  AP_WAKEUP_REASON_SYSTEM = 16;
+  // MCU Crash reporting.
+  AP_WAKEUP_REASON_CRASH = 17;
+  // Other reasons not specified above.
+  AP_WAKEUP_REASON_OTHER = 18;
+}
+
+/**
+ * Logged when the MCU wakes up the AP.
+ *
+ * Estimated Logging Rate:
+ *   Highly variable. Can be multiple times per hour during active use
+ *   or less than once per hour during idle.
+ */
+message MicroXrApWakeupReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // The reason why the MCU woke up the AP.
+  optional ApWakeupReason reason = 2;
+}
+
+/**
+ * Logged when OTA event is triggered.
+ */
+message MicroXrOtaReported {
+  // The version current OTA event is installed.
+  optional string version = 1;
+
+  // The size to update for current OTA event.
+  optional int64 update_size_bytes = 2;
+
+  // The companion device associated with the frame.
+  optional android.os.statsd.microxr.CompanionDevice companion_device = 3;
+
+  // The update status of current OTA event.
+  optional android.os.statsd.microxr.UpdateStatus update_status = 4;
+
+  // The update reason of current OTA event.
+  optional android.os.statsd.microxr.UpdateReason update_reason = 5;
+}
+
+/**
+ * Average latency for each gesture send to phone.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of hundreds per day.
+ */
+message MicroXrInputLatency {
+  // Gesture input deviceId. Arbitrarily assigned ID.
+  optional int32 input_device_id = 1;
+
+  // Gesture downTime.
+  optional int64 down_time_ms = 2 [(unit) = UNIT_MILLISECONDS];
+
+  // Average time (microseconds) in Framework (eventTime to arrival in MicroXrInputService).
+  optional int32 avg_framework_us = 3 [(unit) = UNIT_MICROSECONDS];
+
+  // Average time (microseconds) in MicroXrInputService (MicroXrInputService to InputRouter).
+  optional int32 avg_microxr_input_service_us = 4 [(unit) = UNIT_MICROSECONDS];
+
+  // Average time (microseconds) in InputRouter (InputRouter to input pipeline exit).
+  optional int32 avg_router_us = 5 [(unit) = UNIT_MICROSECONDS];
+
+  // Maximum time (microseconds) in Framework (eventTime to arrival in MicroXrInputService).
+  optional int32 max_framework_us = 6 [(unit) = UNIT_MICROSECONDS];
+
+  // Maximum time (microseconds) in MicroXrInputService (MicroXrInputService to InputRouter).
+  optional int32 max_microxr_input_service_us = 7 [(unit) = UNIT_MICROSECONDS];
+
+  // Maximum time (microseconds) in InputRouter (InputRouter to input pipeline exit).
+  optional int32 max_router_us = 8 [(unit) = UNIT_MICROSECONDS];
+}
+
+/**
+ * Logged when the device is ready for pairing to companion device via Bluetooth.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrBtPairingReady {
+  // Time taken for the device to be ready for pairing, in milliseconds.
+  optional int32 bt_pairing_ready_ms = 1 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when the device is connected to companion device via Bluetooth.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrBtConnected {
+  // Time taken for the device to be connected to companion device, in milliseconds.
+  optional int32 bt_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when the glasses core app is connected to the device.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens per day at most
+ */
+message MicroXrGlassesCoreConnected {
+  // Time taken for the glasses core app to be connected to the device, in milliseconds.
+  optional int32 glasses_core_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged with certain frequency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ * Refer to power/public/power/deep_sleep.h for more details.
+ */
+message MicroXrMcuPowerRequestedSleepInfoReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // The histogram for the expected sleep time requested by the IDLE task in OS ticks.
+  // Note: Explicit bins are used and shifted by +1 (e.g., 3, 5, 9 instead of 2, 4, 8)
+  // to perfectly align with the inclusive upper-bound (<= x) behavior of pw_metric
+  // on the device side. Using exponential_bins would cause an off-by-one mismatch
+  // where a boundary value (like 4) falls into different buckets in C++ vs StatsD.
+  repeated int32 ticks_histogram_counts = 2
+      [(histogram_bin_option).explicit_bins = {
+        bin: 2
+        bin: 3
+        bin: 5
+        bin: 9
+        bin: 17
+        bin: 33
+        bin: 65
+        bin: 129
+        bin: 257
+        bin: 513
+        bin: 1025
+        bin: 2049
+        bin: 4097
+        bin: 8193
+        bin: 16385
+        bin: 32769
+      }];
+
+  // The max requested sleep time by the IDLE task in OS ticks.
+  optional int64 max_requested_ticks = 3;
+}
+
+/**
+ * Logged with certain frequency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrMcuPowerWfiSleepInfoReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Histogram of WFI Sleep Durations. WFI sleep time is measured
+  // using the wake timer (ostimer) to keep it consistent with
+  // the deep_sleep stats.
+  repeated int32 duration_ms_histogram_counts = 2
+      [(histogram_bin_option).explicit_bins = {
+        bin: 1
+        bin: 64
+        bin: 128
+        bin: 256
+        bin: 512
+        bin: 1024
+        bin: 2048
+        bin: 4096
+        bin: 8192
+        bin: 16384
+        bin: 32768
+      }];
+
+  // The maximum sleep duration in ms within the reporting period.
+  optional int64 max_sleep_duration_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+  // The number of wfi sleep entries within the reporting period.
+  optional int32 num_sleeps = 4;
+
+  // The total accumulated wfi sleep duration in ms within the reporting
+  // period.
+  optional int64 total_sleep_duration_ms = 5 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged with certain frequency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrMcuDonDoffTriggerReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "com.google.microxr".
+  optional string reverse_domain_name = 1;
+
+  // The type of event that triggered a Don detection.
+  // Default value. This should not be used.
+  optional int64 don_trigger_unknown = 2;
+
+  // Don triggered by a physical proximity sensor.
+  optional int64 don_trigger_physical_p_sensor = 3;
+
+  // Don triggered by a machine learning model.
+  optional int64 don_trigger_machine_learning = 4;
+
+  // Don triggered by an audio event.
+  optional int64 don_trigger_audio = 5;
+
+  // The type of event that triggered a Doff detection.
+  // Default value. This should not be used.
+  optional int64 doff_trigger_unknown = 6;
+
+  // Doff triggered by a physical proximity sensor.
+  optional int64 doff_trigger_physical_p_sensor = 7;
+
+  // Doff triggered by a machine learning model.
+  optional int64 doff_trigger_machine_learning = 8;
+
+  // Doff triggered by an audio event.
+  optional int64 doff_trigger_audio = 9;
+
+  // Doff triggered by a stationary event.
+  optional int64 doff_trigger_stationary_event = 10;
+
+  // Doff triggered by a virtual hinge sensor.
+  optional int64 doff_trigger_virtual_hinge = 11;
+
+  // Doff false positive count
+  optional int64 doff_false_positive = 12;
+
+  // Doff trigger by a charging case event.
+  optional int64 doff_trigger_charging_case = 13;
+}
+
+
+/**
+ * Atom to report the health and configuration of the calibration service on the AP.
+ *
+ * Logged from:
+ * Calibration Service on AP (hardware/interfaces/calibration/1.0/default/CalibrationService.cpp equivalent).
+ * Similar to vr.perception.calibration_system_test.telemetry.XrCalibrationServiceTelemetry
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of a few times per device per day (on device boot and service restart).
+ */
+message MicroXrApCalibrationHealthReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "com.google.xr.calibration".
+  optional string reverse_domain_name = 1;
+
+  // Enum indicating the source of the calibration data being used.
+  enum CalibrationSource {
+    SOURCE_UNKNOWN = 0;
+    SOURCE_FACTORY = 1;   // Loaded from factory partition.
+    SOURCE_OVERRIDE = 2;  // Loaded from an override file path.
+    SOURCE_AVERAGE = 3;   // Loaded from an average model/CAD model.
+    SOURCE_PLAYBACK = 4;  // Loaded from a dataset.
+  }
+  optional CalibrationSource calibration_source = 2;
+
+
+  // --- Overall Health Check Result ---
+  enum HealthStatus {
+    HEALTH_STATUS_UNKNOWN = 0;  // Status could not be determined.
+    HEALTH_STATUS_PASS = 1;     // All checks passed.
+    HEALTH_STATUS_FAIL = 2;     // One or more critical checks failed.
+    HEALTH_STATUS_PARTIAL = 3;  // Some non-critical checks or data incomplete.
+  }
+  optional HealthStatus overall_health_status = 3;
+
+  // --- Detailed Checks ---
+  // Enum representing the different calibration checks performed.
+  enum CalibrationCheckId {
+    CHECK_ID_UNKNOWN = 0;
+    CHECK_ID_DEVICE_MODEL = 1;             // Corresponds to "Device Model " check
+    CHECK_ID_IMU_PRESENCE_COUNT = 2;       // Corresponds to "IMU" check
+    CHECK_ID_TRACKING_CAMERAS_COUNT = 3;   // Corresponds to "Tracking Cameras" check
+    CHECK_ID_CAMERA_DISTORTION_MODELS = 4; // Corresponds to "Camera Distortion Models" check
+    CHECK_ID_EXTRINSIC_DEVIATIONS = 5;     // Corresponds to "Extrinsic Deviation Check"
+    CHECK_ID_MAGNETOMETER = 6;             // Corresponds to "Magnetometer" check
+    CHECK_ID_DEFAULT_BUILD_RECORD_PATHS = 7; // Corresponds to "Default Build Record Paths" check
+    CHECK_ID_DEVICE_PROFILE_LOCATION = 8;    // Corresponds to "Device Profile Location" check
+    CHECK_ID_DEVICE_PROFILE_PATH = 9;        // Corresponds to "Device Profile Path" check
+    CHECK_ID_DEVICE_CONFIGURATION_PATH = 10; // Corresponds to "Device Config Path" check
+    CHECK_ID_EYE_TRACKING_STATUS = 11;       // Corresponds to "Eye Tracking" check
+    CHECK_ID_CALIBRATED_EYE_TRACKING_CAMERAS = 12; // Corresponds to "Calibrated Eye Tracking Cameras" check
+    CHECK_ID_EXTRINSICS_AT_MULTI_IPD = 13;   // Corresponds to "Extrinsics @ Multi-IPD" check
+    CHECK_ID_LINEAR_ACTUATOR_POSITION = 14;  // Corresponds to "Linear Actuator Positions" check
+    CHECK_ID_DEPTH = 15;                     // Corresponds to "Depth" check
+    CHECK_ID_DISPLAY_PROFILE = 16;           // Corresponds to "Display Profile" check
+    CHECK_ID_DISPLAY_COLOR = 17;             // Corresponds to "Display Color" check
+    CHECK_ID_AUDIO = 18;                     // Corresponds to "Audio" check
+    CHECK_ID_DISTORTION = 19;                // Corresponds to "Distortion" table check
+  }
+
+  // List of specific checks that reported a non-PASS status (FAIL, PARTIAL, MISSING, UNKNOWN).
+  repeated CalibrationCheckId failed_check_ids = 4;
+
+  // List of specific checks that reported a PASS status.
+  repeated CalibrationCheckId passed_check_ids = 5;
+}
+
+/**
+ * Logged when an audio alert is triggered.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrAudioAlertTriggeredLatency {
+  // The id of audio alert that was triggered.
+  optional int32 sound_id = 1;
+
+  // The trigger type of the audio alert.
+  optional android.os.statsd.microxr.AudioAlertTriggerType trigger_type = 2;
+
+  // The timestamp of the audio alert event in milliseconds.
+  optional int64 timestamp_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+  // The latency between the audio alert trigger and the audio alert event in milliseconds.
+  optional int64 latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when an audio focus request completes to report its status and latency.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per device per day.
+ */
+message MicroXrAudioFocusRequestLatencyReported {
+  // The status of the audio focus request.
+  optional AudioFocusRequestStatus status = 1;
+
+  // Elapsed realtime timestamp when the audio focus request started, in
+  // milliseconds.
+  optional int64 request_start_elapsed_time_ms = 2 [(unit) = UNIT_MILLISECONDS];
+
+  // The latency of the audio focus request in milliseconds.
+  optional int32 latency_ms = 3 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when the phone metadata is reported.
+ *
+ * Estimated Logging Rate:
+ *   Once or twice per day per device.
+ */
+message MicroXrPhoneMetadataReported {
+  optional android.os.statsd.microxr.CompanionDevice companion_device = 1;
+}
+
+/**
+ * Logged after a thwart check is performed.
+ */
+message MicroXrThwartCheckReported {
+  // The status of the thwart check.
+  optional ThwartCheckStatus status = 1;
+  // The ambient light level in lux.
+  optional float als_lux = 2;
+  // The image brightness level.
+  optional int32 image_brightness = 3;
+  // The camera sensor sensitivity level. The sensitivity is the standard ISO
+  // sensitivity value, as defined in ISO 12232:2006.
+  optional int32 camera_sensitivity = 4;
+  // The camera exposure time in nanoseconds.
+  optional int64 camera_exposure_nanos = 5 [(unit) = UNIT_NANOSECONDS];
+  // The operation id of the thwart check.
+  optional int64 operation_id = 6;
+  // The model id of the thwart model.
+  optional int64 thwart_model_id = 7;
+}
+
+/**
+ * Logged when a media playback segment ends.
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most.
+ */
+message MicroXrMediaPlaybackReported {
+  // Duration of the specific playback segment, in milliseconds.
+  optional int32 duration_ms = 1[(unit) = UNIT_MILLISECONDS];
 }

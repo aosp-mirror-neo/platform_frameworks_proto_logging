@@ -26,9 +26,44 @@ option java_package = "com.android.os.settings";
 option java_multiple_files = true;
 
 extend Atom {
-  optional SettingsSpaReported settings_spa_reported = 622 [(module) = "settings"];
-  optional SettingsExtApiReported settings_extapi_reported = 1001 [(module) = "settings"];
-  optional SettingsBiometricsOnboarding settings_biometrics_onboarding = 1060 [(module) = "settings"];
+  optional SettingsSpaReported settings_spa_reported = 622
+      [(module_name) = "settings"];
+  optional SettingsExtApiReported settings_extapi_reported = 1001
+      [(module_name) = "settings"];
+  optional SettingsBiometricsOnboarding settings_biometrics_onboarding = 1060
+      [(module_name) = "settings"];
+  optional ExternalDisplaySettingsChanged external_display_settings_changed =
+      1184 [(module_name) = "settings"];
+  optional SettingsAppFunctionEvent settings_app_function_event = 1214
+      [(module_name) = "settings"];
+  optional SettingsLskfOnboarding settings_lskf_onboarding = 1354
+      [(module_name) = "settings"];
+  optional BiometricsEnrollmentTimeline biometrics_enrollment_timeline = 1362
+      [(module_name) = "settings"];
+}
+
+/**
+ * Logs when Settings SPA UI has changed.
+ *
+ * Logged from:
+ *   packages/apps/Settings
+ *
+ * Estimated Logging Rate:
+ *   Peak: 10 times in 1 sec| Avg: 5.000 times per device per day
+ */
+message SettingsAppFunctionEvent {
+
+  // Settings AppFunction enum defined in settings_enums.proto.
+  optional android.app.settings.AppFunctionIdentifier app_function_id = 1;
+
+  // Calling Package uid.
+  optional int32 calling_package_uid = 2 [(is_uid) = true];
+
+  // Latency between the request and result made by the AppFunction.
+  optional int64 latency_millis = 3;
+
+  // Error code if the operations did not complete successfully.
+  optional int32 error_code = 4;
 }
 
 
@@ -143,4 +178,110 @@ message OnboardingScreenInfo {
 message RepeatedOnboardingScreenInfo {
   // The onboarding screen info list
   repeated OnboardingScreenInfo info_list = 1;
+}
+
+/**
+ * Logs when user changed external display settings.
+ * Logged from:
+ *     packages/apps/Settings/src/com/android/settings/display/ExternalDisplaySettingsFragment.java
+*/
+message ExternalDisplaySettingsChanged {
+    enum ExternalDisplaySetting {
+        UNKNOWN = 0;
+        DISPLAY_SIZE = 1;
+        RESOLUTION = 2;
+        ROTATION = 3;
+        TOPOLOGY = 4;
+    }
+    // The settings that were changed.
+    optional ExternalDisplaySetting setting = 1;
+    // The width of the display in pixels.
+    optional int32 display_width = 2;
+    // The height of the display in pixels.
+    optional int32 display_height = 3;
+    // The rotation of the display in degrees. 0, 90, 180, 270.
+    optional int32 display_rotation = 4;
+    // The size of the display in percentage.
+    optional float display_size = 5;
+}
+
+/**
+ * Logs when a lskf onboarding flow happens.
+ *
+ * Logged from:
+ *   packages/apps/Settings/
+ *
+ */
+message SettingsLskfOnboarding {
+  // The type of lock screen knowledge factor that the user has
+  enum CredentialType {
+    UNKNOWN_TYPE = 0;
+    PATTERN = 1;
+    PASSWORD = 2;
+    PIN = 3;
+    NONE = 4;
+    SWIPE = 5;
+    MANAGED = 6;
+  }
+
+  // The initial credential type before the onboarding process.
+  optional CredentialType init_credential_type = 1;
+
+  // The new credential type after the onboarding process.
+  optional CredentialType new_credential_type = 2;
+
+  // From SUW/Settings/SafetyCenter...
+  optional android.app.settings.FromSource from_source = 3;
+
+  // The associated user. Eg: 0 for owners, 10+ for others.
+  optional int32 user = 4;
+
+  // Duration of the onboarding flow in millis.
+  optional int64 duration_millis = 5 [(unit) = UNIT_MILLISECONDS];
+
+  // The result code of the onboarding flow
+  optional android.app.settings.OnboardingResult result_code = 6;
+
+  // All screen infos that a user navigates through the onboarding flow.
+  optional RepeatedOnboardingScreenInfo onboarding_screen_info_list = 7 [(log_mode) = MODE_BYTES];
+}
+
+/**
+ * Logs when a biometric enroll/un-enroll event happens.
+ *
+ * Logged from:
+ *   packages/apps/Settings/
+ *
+ */
+message BiometricsEnrollmentTimeline {
+  // Face or fingerprint
+  optional android.app.settings.Modality modality = 1;
+
+  // Enroll/un-enroll event
+  enum EventType {
+      UNKNOWN = 0;
+      ENROLL = 1;
+      UNENROLL = 2;
+  }
+
+  // The event type
+  optional EventType event_type = 2;
+
+  // The current event time (Unix Epoch ms)
+  optional int64 event_timestamp_millis = 3[(unit) = UNIT_MILLISECONDS];
+
+  // Setup wizard complete time (Unix Epoch ms)
+  optional int64 setup_complete_timestamp_millis = 4[(unit) = UNIT_MILLISECONDS];
+
+  // Last enroll time (Unix Epoch ms)
+  optional int64 last_enroll_timestamp_millis = 5[(unit) = UNIT_MILLISECONDS];
+
+  // Last un-enroll time (Unix Epoch ms)
+  optional int64 last_unenroll_timestamp_millis = 6[(unit) = UNIT_MILLISECONDS];
+
+  // Remaining enrollment count
+  optional int32 remaining_enrollment_count = 7;
+
+  // Index indicating which multi-user user is enrolling/unenrolling. Eg: 0 for owners, 10+ for others.
+  optional int32 user_id = 8;
 }

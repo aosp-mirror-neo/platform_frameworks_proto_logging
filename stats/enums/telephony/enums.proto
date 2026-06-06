@@ -326,6 +326,7 @@ enum DataDeactivateReasonEnum {
     DEACTIVATE_REASON_DATA_LIMIT_REACHED = 35;
     DEACTIVATE_REASON_DATA_NETWORK_TRANSPORT_NOT_ALLOWED = 36;
     DEACTIVATE_REASON_DEVICE_SHUT_DOWN = 37;
+    DEACTIVATE_REASON_UNSUPPORTED_NETWORK_CAPABILITIES = 38;
 }
 
 // IP type of the data call
@@ -719,4 +720,78 @@ enum SmsOtpRedactionLocation {
     REDACTION_LOCATION_UNSPECIFIED = 0;
     REDACTION_LOCATION_SMS_BROADCAST = 1;
     REDACTION_LOCATION_SMS_QUERY = 2;
+}
+
+/**
+ * Bit positions for DeviceTelephonyProperties.telephony_features bitmask.
+ */
+enum DeviceTelephonyFeatures {
+    DEVICE_TELEPHONY_FEATURES_UNSPECIFIED = 0;
+    DEVICE_TELEPHONY_FEATURES_CALLING = 1;
+    DEVICE_TELEPHONY_FEATURES_DATA = 2;
+    DEVICE_TELEPHONY_FEATURES_MESSAGING = 3;
+    DEVICE_TELEPHONY_FEATURES_RADIO_ACCESS = 4;
+    DEVICE_TELEPHONY_FEATURES_SUBSCRIPTION = 5;
+    DEVICE_TELEPHONY_FEATURES_TELEPHONY = 6;
+    DEVICE_TELEPHONY_FEATURES_IMS = 7;
+    DEVICE_TELEPHONY_FEATURES_EUICC = 8;
+    DEVICE_TELEPHONY_FEATURES_EUICC_MEP = 9;
+    DEVICE_TELEPHONY_FEATURES_SATELLITE = 10;
+}
+
+/**
+ * Entity that initiated the Message Upgrade attempt
+ */
+enum SourceType {
+    SOURCE_TYPE_UNKNOWN = 0;
+    // Initiated via a Bluetooth device connection
+    SOURCE_TYPE_BLUETOOTH = 1;
+    // Initiated via an API call from a third party app
+    SOURCE_TYPE_THIRD_PARTY_APP = 2;
+    // Initiated via an API call from the default messaging app
+    SOURCE_TYPE_DEFAULT_APP = 3;
+}
+
+/**
+ * The original protocol/type of the message before a promotion attempt.
+ */
+enum OriginalMessageType {
+    ORIGINAL_MESSAGE_TYPE_UNKNOWN = 0;
+    ORIGINAL_MESSAGE_TYPE_SMS = 1;
+    ORIGINAL_MESSAGE_TYPE_SMS_MULTIPART = 2;
+    ORIGINAL_MESSAGE_TYPE_MMS = 3;
+}
+
+/**
+ * The mode for of an app op given for the caller's uid.
+ */
+enum AppOpMode {
+    APP_OP_MODE_UNKNOWN = 0;
+    APP_OP_MODE_ALLOWED = 1;
+    APP_OP_MODE_IGNORED = 2;
+}
+
+/**
+ * Content provider that reported the event.
+ */
+enum ContentProvider {
+    CONTENT_PROVIDER_UNKNOWN = 0;
+    CONTENT_PROVIDER_SMS_PROVIDER = 1;
+    CONTENT_PROVIDER_MMS_PROVIDER = 2;
+}
+
+/**
+ * The event type for messaging read restriction.
+ */
+enum MessagingReadRestrictionEventType {
+    MESSAGING_READ_RESTRICTION_EVENT_TYPE_UNKNOWN = 0;
+    // Caller inserted a message with a restricted state.
+    RESTRICTED_MESSAGE_INSERTED = 1;
+    // Caller inserted a message with an un-restricted state.
+    UNRESTRICTED_MESSAGE_INSERTED = 2;
+    // Caller updated a message to an un-restricted state.
+    UPDATED_MESSAGE_TO_UNRESTRICTED = 3;
+    // Caller queried an uri that would access restricted messages, e.g.
+    // content://mms/inbox
+    QUERY_RESTRICTED_MESSAGES = 4;
 }

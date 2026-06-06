@@ -9,10 +9,21 @@ import "frameworks/proto_logging/stats/enums/conscrypt/enums.proto";
 option java_package = "com.android.os.conscrypt";
 
 extend Atom {
-    optional CertificateTransparencyLogListStateChanged certificate_transparency_log_list_state_changed = 934 [(module) = "conscrypt"];
-    optional ConscryptServiceUsed conscrypt_service_used = 965 [(module) = "conscrypt"];
-    optional CertificateTransparencyVerificationReported certificate_transparency_verification_reported = 989 [(module) = "conscrypt"];
-    optional CertificateBlocklistBlockReported certificate_blocklist_block_reported = 1143 [(module) = "conscrypt"];
+  optional CertificateTransparencyLogListStateChanged
+      certificate_transparency_log_list_state_changed = 934
+      [(module_name) = "conscrypt"];
+  optional ConscryptServiceUsed conscrypt_service_used = 965
+      [(module_name) = "conscrypt"];
+  optional CertificateTransparencyVerificationReported
+      certificate_transparency_verification_reported = 989
+      [(module_name) = "conscrypt"];
+  optional CertificateBlocklistBlockReported
+      certificate_blocklist_block_reported = 1143 [(module_name) = "conscrypt"];
+  optional CertificateValidationFailureReported
+      certificate_validation_failure_reported = 1326 [(module_name) = "conscrypt"];
+  optional TlsEncryptedClientHelloHandshakeReported
+      tls_encrypted_client_hello_handshake_reported = 1327
+      [(module_name) = "conscrypt"];
 }
 
 /*
@@ -129,4 +140,42 @@ message CertificateBlocklistBlockReported {
 
     // App UID that hit the blocklist.
     optional int32 uid = 3 [(is_uid) = true];
+}
+
+/*
+ * Pushed atom on a report when a certification validation failed.
+ * Estimated Logging Rate:
+ *   Peak: 1 time in 1 min | Avg: 1 time per device per day.
+ */
+message CertificateValidationFailureReported {
+    // The reason for the failure.
+    optional CertificateValidationFailureReason reason = 1;
+
+    // The number of certificates that were in the chain for validation.
+    optional int32 chain_length = 2;
+
+    // App UID that failed the verification.
+    optional int32 uid = 3 [(is_uid) = true];
+}
+
+/*
+ * Pushed atom on a report that a TLS handshake was attempted with Encrypted Client Hello.
+ *
+ * Pushed from:
+ *   external/conscrypt/common/src/main/java/org/conscrypt/metrics/StatsLogImpl.java
+ */
+message TlsEncryptedClientHelloHandshakeReported {
+  // Result of the TLS ECH handshake.
+  optional EchResult result = 1;
+  // Reason why the ECH handshake was attempted.
+  optional EchUsageReason usage_reason = 2;
+  // Only set if result is ECH_RESULT_SKIPPED.
+  optional EchSkipReason skip_reason = 3;
+  // Only set if result is ECH_RESULT_FAILURE.
+  optional EchFailureReason failure_reason = 4;
+  // Duration of the ECH handshake in milliseconds.
+  // Included here to avoid needing to join with the TlsHandshakeReported atom.
+  optional int32 handshake_duration_millis = 5 [(unit) = UNIT_MILLISECONDS];
+  // App UID that attempted the ECH handshake.
+  optional int32 uid = 6 [(is_uid) = true];
 }

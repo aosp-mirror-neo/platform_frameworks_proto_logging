@@ -26,13 +26,26 @@ option java_package = "android.os.profiling";
 option java_multiple_files = true;
 
 extend Atom {
-    optional ProfilingRequest profiling_request = 1120 [(module) = "profiling"];
-    optional ProfilingStopped profiling_stopped = 1121 [(module) = "profiling"];
-    optional ProfilingResultCallbackSent profiling_result_callback_sent = 1122 [(module) = "profiling"];
-    optional ProfilingTriggerRegister profiling_trigger_register = 1123 [(module) = "profiling"];
-    optional ProfilingTriggerSent profiling_trigger_sent = 1124 [(module) = "profiling"];
-    optional ProfilingBackgroundTraceState profiling_background_trace_state = 1125 [(module) = "profiling"];
-    optional ProfilingGlobalListenerRegister profiling_global_listener_register = 1126 [(module) = "profiling"];
+  optional ProfilingRequest profiling_request = 1120
+      [(module_name) = "profiling"];
+  optional ProfilingStopped profiling_stopped = 1121
+      [(module_name) = "profiling"];
+  optional ProfilingResultCallbackSent profiling_result_callback_sent = 1122
+      [(module_name) = "profiling"];
+  optional ProfilingTriggerRegister profiling_trigger_register = 1123
+      [(module_name) = "profiling"];
+  optional ProfilingTriggerSent profiling_trigger_sent = 1124
+      [(module_name) = "profiling"];
+  optional ProfilingBackgroundTraceState profiling_background_trace_state = 1125
+      [(module_name) = "profiling"];
+  optional ProfilingGlobalListenerRegister profiling_global_listener_register =
+      1126 [(module_name) = "profiling"];
+  optional ProfilingTriggerCallbackStatus profiling_trigger_callback_status =
+      1317 [(module_name) = "profiling"];
+  optional ProfilingRateLimiterCheck profiling_rate_limiter_check =
+      1357 [(module_name) = "profiling"];
+  optional ProfilingRateLimiterStorageFailure profiling_rate_limiter_storage_failure =
+      1358 [(module_name) = "profiling"];
 }
 
 /*
@@ -48,6 +61,7 @@ message ProfilingRequest {
     optional ProfilingType profiling_type = 2;
     optional bool includes_params = 3;
     optional RequestResult request_result = 4;
+    optional bool is_rate_limiter_disabled = 5;
 }
 
 /*
@@ -79,6 +93,8 @@ message ProfilingResultCallbackSent {
     optional ProfilingType profiling_type = 2;
     optional TriggerType trigger_type = 3;
     optional ResultErrorCode error_code = 4;
+    // Time from initial profiling request until this callback was sent.
+    optional int64 request_latency_ms = 5 [(unit) = UNIT_MILLISECONDS];
 }
 
 /*
@@ -108,6 +124,7 @@ message ProfilingTriggerSent {
     optional int32 uid = 1 [(is_uid) = true];
     optional TriggerType trigger_type = 2;
     optional TriggerStatus trigger_status = 3;
+    optional ProfilingTag tag = 4;
 }
 
 /*
@@ -134,4 +151,75 @@ message ProfilingBackgroundTraceState {
  */
 message ProfilingGlobalListenerRegister {
     optional int32 uid = 1 [(is_uid) = true];
+}
+
+/*
+ * Logs when ProfilingTriggerCallback is received or made to the onComplete from processTrigger.
+ *
+ * Logs from: packages/modules/Profiling/service/java/com/android/os/profiling/ProfilingService.java
+ *
+ * Estimated Logging Rate:
+ * Peak: 1/minute | Avg: <20/day
+ */
+message ProfilingTriggerCallbackStatus {
+    optional int32 uid = 1 [(is_uid) = true];
+    optional TriggerType trigger_type = 2;
+    optional CallbackStatus status = 3;
+}
+
+/**
+  * Logs when the rate limiter is checked for a profiling request or trigger.
+  *
+  * Logs from: packages/modules/Profiling/service/java/com/android/os/profiling/RateLimiter.java
+  *
+  * Estimated Logging Rate:
+  * Peak: 3/minute | Avg: <50/day
+  */
+message ProfilingRateLimiterCheck {
+    // The UID of the process making the rate limiter request
+    optional int32 uid = 1 [(is_uid) = true];
+
+    // Whether the rate limiter has been disabled via adb.
+    optional bool is_rate_limiter_disabled = 2;
+
+    // The result for the current bucket if specified, if no bucket is specified, it can fail with
+    // PROFILING_RATE_LIMITER_RESULT_DENIED_DATA_LOAD_FAILED or PROFILING_RATE_LIMITER_RESULT_UNSPECIFIED
+    optional ProfilingRateLimiterResult rate_limiter_result = 3;
+
+    // Time since boot when the rate limiter check was made.
+    optional int64 time_since_boot_ms = 4 [(unit) = UNIT_MILLISECONDS];
+
+    // The ID of the current time bucket, if no bucket is specified then it will be -1.
+    optional int32 time_bucket_id = 5;
+
+    // Max cost allowed per-UID for the current time bucket. If no bucket is specified then it will be -1.
+    optional int32 time_bucket_max_cost_uid = 6;
+
+    // Max cost allowed for all processes combined for current time bucket. If no bucket is specified then it will be -1.
+    optional int32 time_bucket_max_cost_system = 7;
+
+    // Consumed cost for UID making the request within current time bucket. If no bucket is specified then it will be -1.
+    optional int32 time_bucket_uid_consumed_cost = 8;
+
+    // Consumed cost for all processes combined within current time bucket. If no bucket is specified then it will be -1.
+    optional int32 time_bucket_system_consumed_cost = 9;
+
+    // Whether there were any failures reading/writing rate limiter data to storage during this check.
+    optional bool had_storage_failures = 10;
+}
+
+/**
+  * Logs when there is a storage failure reading or writing rate limiter data to storage.
+  *
+  * Logs from: packages/modules/Profiling/service/java/com/android/os/profiling/RateLimiterBase.java
+  *
+  * Estimated Logging Rate:
+  * Peak: 1/hour | Avg: <5/day
+  */
+message ProfilingRateLimiterStorageFailure {
+    // The UID of the process who made the rate limiter check when storage failure occurred.
+    optional int32 uid = 1 [(is_uid) = true];
+
+    // The storage failure reason.
+    optional ProfilingRateLimiterStorageFailureType failure_reason = 2;
 }

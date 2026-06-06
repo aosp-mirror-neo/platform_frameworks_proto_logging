@@ -33,14 +33,21 @@ cc_defaults {
         "-Wall",
         "-Werror",
         "-Wno-deprecated-declarations",
+        "-DJAVA_INCLUDE_SRCS_DIR=\"java/\"",
+        "-DCC_INCLUDE_HDRS_DIR=\"cc_hdrs/\"",
+        "-DCC_INCLUDE_SRCS_DIR=\"cc_srcs/\"",
     ],
-    shared_libs: [
-        "libstats_proto_host",
+    static_libs: [
         "libprotobuf-cpp-full",
+    ],
+    whole_static_libs: [
+        "libstats_proto_host",
     ],
     proto: {
         type: "full",
     },
+    device_supported: false,
+    host_supported: true,
 }
 
 cc_binary_host {
@@ -57,13 +64,9 @@ cc_binary_host {
     ],
     cflags: [
         "-DWITH_VENDOR",
-        "-DJAVA_INCLUDE_SRCS_DIR=\"java/\"",
-        "-DCC_INCLUDE_HDRS_DIR=\"cc_hdrs/\"",
-        "-DCC_INCLUDE_SRCS_DIR=\"cc_srcs/\"",
-
     ],
 
-    shared_libs: [
+    static_libs: [
         "libbase",
     ],
 
@@ -72,6 +75,8 @@ cc_binary_host {
         "stats-log-api-gen-copy-cc-hdrs",
         "stats-log-api-gen-copy-cc-srcs",
     ],
+
+    stl: "libc++_static",
 
     tidy: true,
 
@@ -87,6 +92,9 @@ cc_binary_host {
         "-cert-err34-c",
         "-cert-msc30-c", // warning: rand() has limited randomness; use C++11 random library
         "-cert-msc50-cpp", // warning: rand() has limited randomness; use C++11 random library
+        "-misc-include-cleaner",
+        "-google-readability-casting",
+        "-misc-const-correctness",
     ],
 
     tidy_checks_as_errors: [
@@ -124,12 +132,17 @@ filegroup {
     path: "include_java",
 }
 
-cc_test_library {
+cc_library_static {
     name: "stats-log-api-gen-cc-lib",
     srcs: ["include_cc_srcs/StatsHistogram.cpp"],
     export_include_dirs: ["include_cc_hdrs"],
     host_supported: true,
-    device_supported: false,
+    vendor_available: true,
+    min_sdk_version: "30",
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
 }
 
 // ==========================================================
@@ -147,17 +160,17 @@ cc_test_host {
         "-DUNIT_TEST",
     ],
     srcs: [
+        ":stats_log_api_gen_test_protos",
+        "test_api_gen_external_atom.cpp",
         "test_api_gen.cpp",
-        "test_api_gen_vendor.cpp",
         "test_collation.cpp",
-        "test.proto",
-        "test_feature_atoms.proto",
-        "test_vendor_atoms.proto",
     ],
 
     static_libs: [
         "libgmock_host",
-        "libtestvendoratoms",
+        "libstatslog_test_external",
+        "libstatspull-fake",
+        "libstatssocket-fake",
     ],
 
     shared_libs: [
@@ -174,12 +187,18 @@ cc_test_host {
     data: [
         ":libprotobuf-internal-protos",
         ":libstats_internal_protos",
+        ":libstats_proto_host",
         "test_external.proto",
     ],
 
     test_options: {
         unit_test: true,
     },
+
+    required: [
+        "libprotobuf-cpp-full",
+        "libstats_proto_host",
+    ],
 }
 
 // Filegroup for stats-log-api-gen test proto.
@@ -187,62 +206,31 @@ filegroup {
     name: "stats_log_api_gen_test_protos",
     srcs: [
         "test.proto",
-        "test_external.proto",
         "test_feature_atoms.proto",
         "test_vendor_atoms.proto",
+        "test_vendor_extension_atoms.proto",
     ],
 }
 
-genrule {
-    name: "test_vendor_atoms.h",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --header $(out)" +
-        " --module test" +
-        " --namespace android,VendorAtoms" +
-        " --vendor-proto frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.proto",
-    out: [
-        "test_vendor_atoms.h",
-    ],
+filegroup {
+    name: "stats_log_api_gen_vendor_test_protos",
     srcs: [
-        "test_vendor_atoms.proto",
-        ":libprotobuf-internal-descriptor-proto",
         ":libstats_atom_options_protos",
+        "test_vendor_extension_atoms.proto",
+        // Intentionally out of order to ensure atom is loaded properly.
+        "test_vendor_atoms.proto",
     ],
 }
 
-genrule {
-    name: "test_vendor_atoms.cpp",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --cpp $(out)" +
-        " --module test" +
-        " --importHeader test_vendor_atoms.h" +
-        " --namespace android,VendorAtoms" +
-        " --vendor-proto frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.proto",
-    out: [
-        "test_vendor_atoms.cpp",
-    ],
-    srcs: [
+cc_atomslog_library_static {
+    name: "libstatslog_test_external",
+    atoms_module: "test",
+    basename: "test_external_atoms",
+    namespace: "android::ExternalAtoms",
+    proto_srcs: [
         "test_vendor_atoms.proto",
-        ":libprotobuf-internal-descriptor-proto",
-        ":libstats_atom_options_protos",
     ],
-}
-
-cc_library_static {
-    name: "libtestvendoratoms",
     host_supported: true,
-    generated_headers: [
-        "test_vendor_atoms.h",
-    ],
-    generated_sources: [
-        "test_vendor_atoms.cpp",
-    ],
-    export_generated_headers: [
-        "test_vendor_atoms.h",
-    ],
-    shared_libs: [
-        "android.frameworks.stats-V2-ndk",
-    ],
 }
 
 rust_test_host {
@@ -257,11 +245,28 @@ rust_test_host {
     ],
 }
 
+rust_test_host {
+    name: "test_api_gen_rust",
+    crate_name: "test_api_gen_rust",
+    srcs: ["test_api_gen.rs"],
+    edition: "2021",
+    rustlibs: [
+        "libstatslog_rust",
+        "libstatslog_rust_header",
+    ],
+    static_libs: [
+        "libstatssocket-fake",
+        "libstatspull-fake",
+    ],
+    test_suites: ["general-tests"],
+}
+
 genrule {
     name: "test_vendor_atoms.rs",
     tools: ["stats-log-api-gen"],
     cmd: "$(location stats-log-api-gen) --rust $(out)" +
-        " --vendor-proto frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.proto",
+        " --interface vendor" +
+        " --proto frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.proto",
     out: [
         "test_vendor_atoms.rs",
     ],
@@ -368,9 +373,11 @@ rust_library {
         "libstatspull_bindgen",
         "libthiserror",
     ],
+    host_supported: true,
     apex_available: [
         "//apex_available:platform",
         "com.android.resolv",
+        "com.android.tethering",
         "com.android.uprobestats",
         "com.android.virt",
     ],
@@ -403,4 +410,5 @@ rust_library {
     flags: [
         "-A clippy::needless-lifetimes",
     ],
+    host_supported: true,
 }

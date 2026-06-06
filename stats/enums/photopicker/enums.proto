@@ -249,6 +249,9 @@ enum BannerType {
   CHOOSE_ACCOUNT = 2;
   CHOOSE_APP = 3;
   UNSET_BANNER_TYPE = 4;
+  PRIVACY_EXPLAINER = 5;
+  PRIVACY_EXPLAINER_LIMITED_ACCESS = 6;
+  SWITCH_PROFILE = 7;
 }
 
 /*
@@ -257,8 +260,9 @@ enum BannerType {
 enum UserBannerInteraction {
   CLICK_BANNER_ACTION_BUTTON = 0;
   CLICK_BANNER_DISMISS_BUTTON = 1;
-  CLICK_BANNER = 2;
+  CLICK_BANNER = 2 [deprecated = true];
   UNSET_USER_BANNER_INTERACTION = 3;
+  BANNER_SHOWN = 4;
 }
 
 /*
@@ -312,4 +316,15 @@ enum HighlightQueryType {
   HIGHLIGHT_QUERY_SEARCH = 1;
   HIGHLIGHT_QUERY_ALBUM = 2;
 }
+
+/*
+ Different aspect ratios for photopicker thumbnails
+ */
+enum ThumbnailAspectRatio {
+  THUMBNAIL_ASPECT_RATIO_UNKNOWN = 0;
+  THUMBNAIL_ASPECT_RATIO_UNSET = 1;
+  THUMBNAIL_ASPECT_RATIO_SQUARE_1_1 = 2;
+  THUMBNAIL_ASPECT_RATIO_PORTRAIT_9_16 = 3;
+}
+
 

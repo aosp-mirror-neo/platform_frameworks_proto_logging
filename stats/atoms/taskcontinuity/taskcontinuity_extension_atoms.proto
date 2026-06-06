@@ -1,0 +1,131 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.os.statsd.taskcontinuity;
+
+import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/atoms.proto";
+
+option java_package = "com.android.os.taskcontinuity";
+option java_multiple_files = true;
+
+extend Atom {
+  optional TaskContinuityMessageSent task_continuity_message_sent = 1240
+      [(module_name) = "framework"];
+  optional TaskContinuityMessageReceived task_continuity_message_received = 1241
+      [(module_name) = "framework"];
+  optional HandoffRequested handoff_requested = 1242
+      [(module_name) = "framework"];
+  optional HandoffRequestFinished handoff_request_finished = 1243
+      [(module_name) = "framework"];
+}
+
+/**
+ * Enumeration representing the type of task continuity message.
+ */
+enum TaskContinuityMessageTypeEnum {
+  TASK_CONTINUITY_MESSAGE_TYPE_UNKNOWN = 0;
+  TASK_CONTINUITY_MESSAGE_TYPE_TASK_STACK_BROADCAST = 1;
+  TASK_CONTINUITY_MESSAGE_TYPE_HANDOFF_REQUEST = 2;
+  TASK_CONTINUITY_MESSAGE_TYPE_HANDOFF_REQUEST_RESULT = 3;
+  TASK_CONTINUITY_MESSAGE_TYPE_UNIVERSAL_CLIPBOARD_METADATA = 4;
+  TASK_CONTINUITY_MESSAGE_TYPE_UNIVERSAL_CLIPBOARD_CHUNK = 5;
+  TASK_CONTINUITY_MESSAGE_TYPE_UNIVERSAL_CLIPBOARD_CLIP_ACCESSED = 6;
+}
+
+/**
+ * Logged when the device sends a task continuity message.
+ *
+ * Expected logging frequency: 1 per hour per device.
+ * Peak logging frequency: 10 per hour per device.
+ *
+ * Logged from:
+ *   frameworks/base/services/companion/java/com/android/server/companion/datatransfer/continuity/connectivity/TaskContinuityMessenger.java
+ */
+message TaskContinuityMessageSent {
+  optional TaskContinuityMessageTypeEnum message_type = 1;
+  optional int32 recipients = 2;
+
+  /**
+   * Enumeration representing the result of this message send attempt, either
+   * success or a failure.
+   */
+  enum TaskContinuityMessageSentResult {
+    TASK_CONTINUITY_MESSAGE_SENT_RESULT_UNKNOWN = 0;
+    TASK_CONTINUITY_MESSAGE_SENT_RESULT_SUCCESS = 1;
+    TASK_CONTINUITY_MESSAGE_SENT_RESULT_FAILURE_INTERNAL_ERROR = 2;
+    TASK_CONTINUITY_MESSAGE_SENT_RESULT_FAILURE_MESSAGE_SERIALIZATION_FAILED = 3;
+    TASK_CONTINUITY_MESSAGE_SENT_RESULT_FAILURE_ASSOCIATION_NOT_FOUND = 4;
+  }
+  optional TaskContinuityMessageSentResult result = 3;
+}
+
+/**
+ * Logged when the device receives a task continuity message.
+ *
+ * Expected logging frequency: 1 per hour per device.
+ * Peak logging frequency: 10 per hour per device.
+ *
+ * Logged from:
+ *   frameworks/base/services/companion/java/com/android/server/companion/datatransfer/continuity/connectivity/TaskContinuityMessenger.java
+ */
+message TaskContinuityMessageReceived {
+  optional TaskContinuityMessageTypeEnum message_type = 1;
+}
+
+/**
+ * Logged when the device requests a handoff.
+ *
+ * Expected logging frequency: < 1 per hour per device.
+ * Peak logging frequency: 1 per hour per device.
+ *
+ * Logged from:
+ *   frameworks/base/services/companion/java/com/android/server/companion/datatransfer/continuity/handoff/HandoffRequestCallbackHolder.java
+ */
+message HandoffRequested {
+  /**
+   * A unique identifier for this request, used to correlate with
+   * HandoffRequestFinished.
+   */
+  optional int32 request_id = 1;
+}
+
+/**
+ * Logged when the device finishes a handoff request.
+ *
+ * Expected logging frequency: < 1 per hour per device.
+ * Peak logging frequency: 1 per hour per device.
+ *
+ * Logged from:
+ *   frameworks/base/services/companion/java/com/android/server/companion/datatransfer/continuity/handoff/HandoffRequestCallbackHolder.java
+ */
+message HandoffRequestFinished {
+  /**
+   * The request_id from the corresponding HandoffRequested.
+   */
+  optional int32 request_id = 1;
+
+  enum StatusCode {
+    STATUS_CODE_UNKNOWN = 0;
+    STATUS_CODE_SUCCESS = 1;
+    STATUS_CODE_FAILURE_NO_DATA_PROVIDED_BY_TASK = 2;
+    STATUS_CODE_FAILURE_TASK_NOT_FOUND = 3;
+    STATUS_CODE_FAILURE_TIMEOUT = 4;
+  }
+  optional StatusCode status_code = 2;
+}

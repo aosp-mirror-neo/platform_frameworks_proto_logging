@@ -30,65 +30,163 @@ import "frameworks/proto_logging/stats/enums/security/advancedprotection/enums.p
 option java_package = "com.android.os.framework";
 
 extend Atom {
-    optional FullScreenIntentLaunched full_screen_intent_launched = 631 [(module) = "framework"];
-    optional BalAllowed bal_allowed = 632 [(module) = "framework"];
-    optional InTaskActivityStarted in_task_activity_started = 685 [(module) = "framework"];
-    optional DeviceOrientationChanged device_orientation_changed = 906 [(module) = "framework"];
-    optional CachedAppsHighWaterMark cached_apps_high_watermark = 10189 [(module) = "framework"];
-    optional StylusPredictionMetricsReported stylus_prediction_metrics_reported = 718 [(module) = "libinput"];
-    optional UserRiskEventReported user_risk_event_reported = 725 [(module) = "framework"];
-    optional MediaProjectionStateChanged media_projection_state_changed = 729 [(module) = "framework"];
-    optional MediaProjectionTargetChanged media_projection_target_changed = 730 [(module) = "framework"];
-    optional ExcessiveBinderProxyCountReported excessive_binder_proxy_count_reported = 853
-            [(module) = "framework"];
-    optional ProxyBytesTransferByFgBg proxy_bytes_transfer_by_fg_bg = 10200 [(module) = "framework"];
-    optional MobileBytesTransferByProcState mobile_bytes_transfer_by_proc_state = 10204
-            [(module) = "framework", (truncate_timestamp) = true];
-    optional BiometricFRRNotification biometric_frr_notification = 817 [(module) = "framework"];
-    optional SensitiveContentMediaProjectionSession sensitive_content_media_projection_session = 830 [(module) = "framework"];
-    optional SensitiveNotificationAppProtectionSession sensitive_notification_app_protection_session = 831 [(module) = "framework"];
-    optional SensitiveNotificationAppProtectionApplied sensitive_notification_app_protection_applied = 832 [(module) = "framework"];
-    optional SensitiveNotificationRedaction sensitive_notification_redaction = 833
-            [(module) = "framework"];
-    optional SensitiveContentAppProtection sensitive_content_app_protection = 835 [(module) = "framework"];
-    optional AppRestrictionStateChanged app_restriction_state_changed = 866 [(module) = "framework"];
-    optional BatteryUsageStatsPerUid battery_usage_stats_per_uid = 10209 [(module) = "framework"];
-    optional PostGCMemorySnapshot postgc_memory_snapshot = 924 [(module) = "framework"];
-    optional PowerSaveTempAllowlistChanged power_save_temp_allowlist_changed = 926 [(module) = "framework"];
-    optional AppOpAccessTracked app_op_access_tracked = 931 [(module) = "framework"];
-    optional ContentOrFileUriEventReported content_or_file_uri_event_reported = 933 [(module) = "framework"];
-    optional DeviceIdleTempAllowlistUpdated device_idle_temp_allowlist_updated = 940 [(module) = "framework"];
-    optional AppOpNoteOpOrCheckOpBinderApiCalled app_op_note_op_or_check_op_binder_api_called = 943 [(module) = "framework"];
-    optional FrameworkWakelockInfo framework_wakelock_info = 10230 [(module) = "framework"];
-    optional JankFrameCountByWidgetReported jank_frame_count_by_widget_reported = 950 [(module)="framework"];
-    optional IntentCreatorTokenAdded intent_creator_token_added = 978 [(module)="framework"];
-    optional NotificationChannelClassification notification_channel_classification = 983 [(module) = "framework"];
-    optional CameraStatusForCompatibilityChanged camera_status_for_compatibility_changed = 999 [(module) = "framework"];
-    optional NotificationBundleInteracted notification_bundle_interacted = 1000 [(module) = "framework"];
-    optional SqliteDiscreteOpEventReported sqlite_discrete_op_event_reported = 1009 [(module) = "framework"];
-    optional DeviceStateAutoRotateSettingIssueReported device_state_auto_rotate_setting_issue_reported = 1011 [(module) = "framework"];
-    optional ProcessTextActionLaunchedReported process_text_action_launched_reported = 1016 [(module) = "framework"];
-    optional IntentRedirectBlocked intent_redirect_blocked = 1037 [(module) = "framework"];
-    optional WidgetMemoryStats widget_memory_stats = 10234 [(module) = "framework"];
-    optional AdvancedProtectionStateChanged advanced_protection_state_changed = 1040 [(module) = "framework"];
-    optional AdvancedProtectionSupportDialogDisplayed advanced_protection_support_dialog_displayed = 1041 [(module) = "framework"];
-    optional ExtraIntentKeysCollectedOnServer extra_intent_keys_collected_on_server = 1042 [(module) = "framework"];
-    optional ClipboardGetEventReported clipboard_get_event_reported = 1048 [(module) = "framework"];
-    optional AdvancedProtectionStateInfo advanced_protection_state_info = 10236 [(module) = "framework"];
-    optional AdvancedProtectionUsbStateChangeErrorReported advanced_protection_usb_state_change_error_reported = 1054 [(module) = "framework"];
-    optional BinderSpamReported binder_spam_reported = 1064 [(module) = "framework"];
-    optional DevicePresenceChanged device_presence_changed = 1080 [(module) = "framework"];
-    optional ImplicitUriGrantEventReported implicit_uri_grant_event_reported = 1088 [(module) = "framework"];
-    optional AppRestartOccurred app_restart_occurred = 1089 [(module) = "framework"];
-    optional BinderCallsReported binder_calls_reported = 1090 [(module) = "framework"];
-    optional SqliteAppOpEventReported sqlite_app_op_event_reported = 1098 [(module) = "framework"];
-    optional PermissionOneTimeSessionEventReported permission_one_time_session_event_reported = 1100 [(module) = "framework"];
-    optional AggregatedAppOpAccessEventReported aggregated_app_op_access_event_reported = 1103 [(module) = "framework"];
-    optional DisplayCompatRestartMenuEventReported display_compat_restart_menu_event_reported = 1134 [(module) = "framework"];
-    optional AdvancedProtectionUsbNotificationDisplayed advanced_protection_usb_notification_displayed = 1141 [(module) = "framework"];
-    optional EthernetBytesTransfer ethernet_bytes_transfer = 10249 [(module) = "framework"];
-    optional SatelliteBytesTransfer satellite_bytes_transfer = 10250 [(module) = "framework"];
-    optional CustomVibrationPatternReported custom_vibration_pattern_reported = 1173 [(module) = "framework"];
+  optional FullScreenIntentLaunched full_screen_intent_launched = 631
+      [(module_name) = "framework"];
+  optional BalAllowed bal_allowed = 632 [(module_name) = "framework"];
+  optional InTaskActivityStarted in_task_activity_started = 685
+      [(module_name) = "framework"];
+  optional DeviceOrientationChanged device_orientation_changed = 906
+      [(module_name) = "framework"];
+  optional CachedAppsHighWaterMark cached_apps_high_watermark = 10189
+      [(module_name) = "framework"];
+  optional StylusPredictionMetricsReported stylus_prediction_metrics_reported =
+      718 [(module_name) = "libinput"];
+  optional UserRiskEventReported user_risk_event_reported = 725
+      [(module_name) = "framework"];
+  optional MediaProjectionStateChanged media_projection_state_changed = 729
+      [(module_name) = "framework"];
+  optional MediaProjectionTargetChanged media_projection_target_changed = 730
+      [(module_name) = "framework"];
+  optional ExcessiveBinderProxyCountReported
+      excessive_binder_proxy_count_reported = 853 [(module_name) = "framework"];
+  optional ProxyBytesTransferByFgBg proxy_bytes_transfer_by_fg_bg = 10200
+      [(module_name) = "framework"];
+  optional MobileBytesTransferByProcState mobile_bytes_transfer_by_proc_state =
+      10204 [(module_name) = "framework", (truncate_timestamp) = true];
+  optional BiometricFRRNotification biometric_frr_notification = 817
+      [(module_name) = "framework"];
+  optional SensitiveContentMediaProjectionSession
+      sensitive_content_media_projection_session = 830
+      [(module_name) = "framework"];
+  optional SensitiveNotificationAppProtectionSession
+      sensitive_notification_app_protection_session = 831
+      [(module_name) = "framework"];
+  optional SensitiveNotificationAppProtectionApplied
+      sensitive_notification_app_protection_applied = 832
+      [(module_name) = "framework"];
+  optional SensitiveNotificationRedaction sensitive_notification_redaction = 833
+      [(module_name) = "framework"];
+  optional SensitiveContentAppProtection sensitive_content_app_protection = 835
+      [(module_name) = "framework"];
+  optional AppRestrictionStateChanged app_restriction_state_changed = 866
+      [(module_name) = "framework"];
+  optional BatteryUsageStatsPerUid battery_usage_stats_per_uid = 10209
+      [(module_name) = "framework"];
+  optional PostGCMemorySnapshot postgc_memory_snapshot = 924
+      [(module_name) = "framework"];
+  optional PowerSaveTempAllowlistChanged power_save_temp_allowlist_changed = 926
+      [(module_name) = "framework"];
+  optional AppOpAccessTracked app_op_access_tracked = 931
+      [(module_name) = "framework"];
+  optional ContentOrFileUriEventReported content_or_file_uri_event_reported =
+      933 [(module_name) = "framework"];
+  optional DeviceIdleTempAllowlistUpdated device_idle_temp_allowlist_updated =
+      940 [(module_name) = "framework"];
+  optional AppOpNoteOpOrCheckOpBinderApiCalled
+      app_op_note_op_or_check_op_binder_api_called = 943
+      [(module_name) = "framework"];
+  optional FrameworkWakelockInfo framework_wakelock_info = 10230
+      [(module_name) = "framework"];
+  optional JankFrameCountByWidgetReported jank_frame_count_by_widget_reported =
+      950 [(module_name) = "framework"];
+  optional IntentCreatorTokenAdded intent_creator_token_added = 978
+      [(module_name) = "framework"];
+  optional NotificationChannelClassification
+      notification_channel_classification = 983 [(module_name) = "framework"];
+  optional CameraStatusForCompatibilityChanged
+      camera_status_for_compatibility_changed = 999
+      [(module_name) = "framework"];
+  optional NotificationBundleInteracted notification_bundle_interacted = 1000
+      [(module_name) = "framework"];
+  optional SqliteDiscreteOpEventReported sqlite_discrete_op_event_reported =
+      1009 [(module_name) = "framework"];
+  optional DeviceStateAutoRotateSettingIssueReported
+      device_state_auto_rotate_setting_issue_reported = 1011
+      [(module_name) = "framework"];
+  optional ProcessTextActionLaunchedReported
+      process_text_action_launched_reported = 1016
+      [(module_name) = "framework"];
+  optional IntentRedirectBlocked intent_redirect_blocked = 1037
+      [(module_name) = "framework"];
+  optional WidgetMemoryStats widget_memory_stats = 10234
+      [(module_name) = "framework"];
+  optional AdvancedProtectionStateChanged advanced_protection_state_changed =
+      1040 [(module_name) = "framework"];
+  optional AdvancedProtectionSupportDialogDisplayed
+      advanced_protection_support_dialog_displayed = 1041
+      [(module_name) = "framework"];
+  optional ExtraIntentKeysCollectedOnServer
+      extra_intent_keys_collected_on_server = 1042
+      [(module_name) = "framework"];
+  optional ClipboardGetEventReported clipboard_get_event_reported = 1048
+      [(module_name) = "framework"];
+  optional AdvancedProtectionStateInfo advanced_protection_state_info = 10236
+      [(module_name) = "framework"];
+  optional AdvancedProtectionUsbStateChangeErrorReported
+      advanced_protection_usb_state_change_error_reported = 1054
+      [(module_name) = "framework"];
+  optional BinderSpamReported binder_spam_reported = 1064
+      [(module_name) = "framework"];
+  optional DevicePresenceChanged device_presence_changed = 1080
+      [(module_name) = "framework"];
+  optional ImplicitUriGrantEventReported implicit_uri_grant_event_reported =
+      1088 [(module_name) = "framework"];
+  optional AppRestartOccurred app_restart_occurred = 1089
+      [(module_name) = "framework"];
+  optional BinderCallsReported binder_calls_reported = 1090
+      [(module_name) = "framework"];
+  optional SqliteAppOpEventReported sqlite_app_op_event_reported = 1098
+      [(module_name) = "framework"];
+  optional PermissionOneTimeSessionEventReported
+      permission_one_time_session_event_reported = 1100
+      [(module_name) = "framework"];
+  optional AggregatedAppOpAccessEventReported
+      aggregated_app_op_access_event_reported = 1103
+      [(module_name) = "framework"];
+  optional DisplayCompatRestartMenuEventReported
+      display_compat_restart_menu_event_reported = 1134
+      [(module_name) = "framework"];
+  optional AdvancedProtectionUsbNotificationDisplayed
+      advanced_protection_usb_notification_displayed = 1141
+      [(module_name) = "framework"];
+  optional AdvancedProtectionUsbEventReported
+      advanced_protection_usb_event_reported = 1193
+      [(module_name) = "framework"];
+  optional WidgetInteractionEvent widget_interaction_event = 1175
+      [(module_name) = "framework"];
+  optional EthernetBytesTransfer ethernet_bytes_transfer = 10249
+      [(module_name) = "framework"];
+  optional SatelliteBytesTransfer satellite_bytes_transfer = 10250
+      [(module_name) = "framework"];
+  optional CustomVibrationPatternReported custom_vibration_pattern_reported =
+      1173 [(module_name) = "framework"];
+  optional ZramWritebackEvent zram_writeback_event = 1202
+      [(module_name) = "framework"];
+  optional AutomaticTimeZoneChangeRevertedByUserReported
+      automatic_time_zone_change_reverted_by_user_reported = 1253
+      [(module_name) = "framework"];
+  optional TimeZoneDetectionDiscrepancyReported
+      time_zone_detection_discrepancy_reported = 1254
+      [(module_name) = "framework"];
+  optional TimeZoneTransitionStateChanged time_zone_transition_state_changed =
+      1255 [(module_name) = "framework"];
+  optional NativeZygoteStarted native_zygote_started = 1267
+      [(module_name) = "framework"];
+  optional MemoryLimiterOverLimitEvent memory_limiter_over_limit_event = 1272
+      [(module_name) = "framework"];
+  optional AppUsageQueryEventStats app_usage_query_event_stats = 1312
+      [(module_name) = "framework"];
+  optional UsageEventReportedStats usage_event_reported_stats = 1313
+      [(module_name) = "framework"];
+  optional AnrWarningApiReported anr_warning_api_reported = 1344
+      [(module_name) = "framework"];
+  optional NativeSubspeciesZygoteForked native_subspecies_zygote_forked = 1356
+      [(module_name) = "framework"];
+  optional HalfAnrOccurred half_anr_occurred = 1366 [(module_name) = "framework"];
+  optional PendingBroadcastUpdated pending_broadcast_updated = 1377
+      [(module_name) = "framework"];
+  optional BinderStatsMetadataReported binder_stats_metadata_reported = 1378
+      [(module_name) = "framework"];
 }
 
 /**
@@ -138,6 +236,7 @@ message BalAllowed {
         BAL_ALLOW_BOUND_BY_FOREGROUND = 13;
         BAL_ALLOW_NOTIFICATION_TOKEN = 14;
         BAL_ALLOW_WALLPAPER = 15;
+        BAL_ALLOW_PCC = 16;
         BAL_BLOCKED = 127; // largest int32 serializable as 1 byte
     }
 
@@ -400,6 +499,8 @@ message MediaProjectionStateChanged {
     MEDIA_PROJECTION_STATE_STOPPED = 7;
     // Media projection setup cancelled, user dismissed the dialog
     MEDIA_PROJECTION_STATE_CANCELLED = 8;
+    // The display sharing option is selected from the new sharing UI.
+    MEDIA_PROJECTION_STATE_DISPLAY_SELECTED = 9;
   }
 
   // The possible entry points for the session.
@@ -504,6 +605,8 @@ message MediaProjectionTargetChanged {
     TARGET_TYPE_APP_TASK = 2;
     // Capturing via an overlay.
     TARGET_TYPE_OVERLAY = 3;
+    // Capturing specific app content.
+    TARGET_TYPE_APP_CONTENT = 4;
   }
 
   // Windowing mode of the captured task, if the user chose to capture
@@ -1316,7 +1419,6 @@ message WidgetMemoryStats {
     optional int64 bitmap_memory_bytes = 3;
 }
 
-
 /**
  * Reports that the Advanced Protection setting has changed.
  * Logged from:
@@ -1337,6 +1439,9 @@ message AdvancedProtectionStateChanged {
     // Whether the learn more button was clicked in the last dialog shown
     optional bool last_dialog_learn_more_clicked = 5;
     optional int32 last_dialog_hours_since_enabled = 6;
+    // Affected a11y services
+    optional int32 a11y_num_of_disabled_service = 7;
+    optional int32 a11y_num_of_removed_shortcut_target = 8;
 }
 
 /**
@@ -1367,7 +1472,7 @@ message AdvancedProtectionStateInfo {
     optional int32 hours_since_last_change = 2;
 }
 
-/** Reports failures of enableUsbData signal API calls for the USB data protection feature.
+/** Reports failures of enableUsbData signal API calls for the USB data protection feature and unexpected USB events.
  * Logged from:
  *   frameworks/base/services/core/java/com/android/server/security/advancedprotection/features/UsbDataAdvancedProtectionHook.java
  * Estimated Logging Rate:
@@ -1378,6 +1483,7 @@ message AdvancedProtectionUsbStateChangeErrorReported {
     // USB data. If true, then the API call failed to enable USB data.
     optional bool desired_signal_state = 1;
     optional int32 retries_occurred = 2;
+    optional android.security.advancedprotection.UsbErrorType error_type = 3;
 }
 
 /** Reports the type of notification displayed for USB data protection.
@@ -1388,6 +1494,16 @@ message AdvancedProtectionUsbStateChangeErrorReported {
  */
 message AdvancedProtectionUsbNotificationDisplayed {
     optional android.security.advancedprotection.UsbNotificationType notification_type = 1;
+}
+
+/** Reports usb events while under USB data protection.
+ * Logged from:
+ *   frameworks/base/services/core/java/com/android/server/security/advancedprotection/features/UsbDataAdvancedProtectionHook.java
+ * Estimated Logging Rate:
+ *   Peak: 25 times per device per day. | Avg: 1-3 times per device per day.
+ */
+message AdvancedProtectionUsbEventReported {
+    optional android.security.advancedprotection.UsbEvent usb_event = 1;
 }
 
 /**
@@ -1439,6 +1555,23 @@ message ClipboardGetEventReported {
      * measured in seconds, including the device asleep time.
      */
     optional int32 time_since_set_in_secs = 5;
+
+    /**
+     * Whether the source app set android.content.extra.IS_SENSITIVE as true for any
+     * ClipDescription in the clip.
+    */
+    optional bool is_sensitive = 6;
+
+    /**
+     * Whether it is known that the user explicitly took action that one would know leads to a
+     * reading the clip.
+    */
+    optional bool is_user_initiated = 7;
+
+    /**
+     * Whether the access notification was shown for this reading of the clip.
+    */
+    optional bool was_access_notification_shown = 8;
 }
 
 /**
@@ -1477,6 +1610,7 @@ message DevicePresenceChanged {
         DEVICE_PROFILE_NEARBY_DEVICE_STREAMING = 8;
         DEVICE_PROFILE_VIRTUAL_DEVICE = 9;
         DEVICE_PROFILE_WEARABLE_SENSING = 10;
+        DEVICE_PROFILE_FITNESS_TRACKER = 11;
     }
 
     enum DevicePresenceStatus {
@@ -1582,12 +1716,52 @@ message BinderCallsReported {
     // The total duration for executing the calls since last report.
     optional int64 call_duration_sum_micros = 6;
 
-    // Duration stats for low-rate spam. These are not necessarily excessive,
-    // so they are part of the general stats rather than spam.
-    // Unlike the fields in BinderSpamReported, these field are only reported
-    // for the AIDL targets for which we collect call stats.
-    optional int32 seconds_with_at_least_10_calls = 7;
-    optional int32 seconds_with_at_least_50_calls = 8;
+    // Low-rate spam: Seconds with at least N repreated calls. Whether these frequencies are
+    // excessive depends on the particular API.
+    optional int32 seconds_with_at_least10_calls = 7;
+    optional int32 seconds_with_at_least50_calls = 8;
+
+    // Sum of squared duration in microseconds for calls since last report.
+    optional int64 call_duration_sum_squared_micros = 9;
+
+    // Number of calls for which CPU time was sampled.
+    // CPU time is sampled because it is expensive to collect.
+    optional int64 cpu_time_count = 10;
+    // Total CPU time in microseconds for the sampled calls.
+    optional int64 cpu_time_sum_micros = 11;
+    // Sum of squared CPU time in microseconds for the sampled calls.
+    optional int64 cpu_time_squared_micros = 12;
+
+    // High-rate spam: Seconds with at least N repreated calls. Such frequency of calling is
+    // usually excessive.
+    optional int32 seconds_with_at_least125_calls = 13;
+    optional int32 seconds_with_at_least250_calls = 14;
+    // Histogram of call duration latency in microseconds.
+    repeated int32 duration_histogram_micros = 15 [
+        (histogram_bin_option).generated_bins = {
+          min: 5
+          max: 287562411.534772744
+          count: 98
+          strategy: EXPONENTIAL
+        },
+        (unit) = UNIT_MICROSECONDS
+      ];
+    // Whether the call blocked the main thread.
+    // This is a dimension used to aggregate the stats along with the
+    // client_uid, server_uid, aidl_interface, aidl_method.
+    optional bool blocking_main_thread = 16;
+
+    enum ProcessState {
+      PROCESS_STATE_UNSPECIFIED = 0;
+      PERSISTENT = 1;
+      FOREGROUND = 2;
+      BACKGROUND = 3;
+      CACHED = 4;
+    }
+    // The process state of the client when making the call.
+    // Also used as a dimension along with client_uid, server_uid,
+    // aidl_interface, aidl_method and blocking_main_thread.
+    optional ProcessState client_process_state = 17;
 }
 
 /**
@@ -1697,6 +1871,8 @@ message SatelliteBytesTransfer {
     optional int64 tx_bytes = 7;
 
     optional int64 tx_packets = 8;
+
+    optional string package_name = 9;
 }
 
 /**
@@ -1726,4 +1902,438 @@ message CustomVibrationPatternReported {
     VIBRATION_PATTERN_SAVED = 1;
     VIBRATION_PATTERN_PLAYED = 2;
   }
+}
+
+/*
+ * Logs the interaction with widgets managed by AppWidgetService.
+ * Estimated Logging Rate: 24 per device per day
+ * Logged from:
+ *   frameworks/base/services/appwidget/java/com/android/server/appwidget/AppWidgetServiceImpl.java
+ */
+message WidgetInteractionEvent {
+    // The uid of the app that hosts this widget.
+    optional int32 host_uid = 1 [(is_uid) = true];
+
+    // The ComponentName of the AppWidgetProvider. Allows us to identify what type of widget this
+    // interaction came from.
+    optional string provider = 2;
+
+    // The start of the time range that this event represents in epoch milliseconds.
+    optional int64 start_millis = 3;
+
+    // The end of the time range that this event represents in epoch milliseconds.
+    optional int64 end_millis = 4;
+
+    // The duration that the widget was visible within the range of time that this event represents.
+    optional int64 visible_duration_millis = 5;
+
+    // The global coordinates of the widget at the end of the event time range.
+    optional int32 rect_left = 6;
+    optional int32 rect_top = 7;
+    optional int32 rect_right = 8;
+    optional int32 rect_bottom = 9;
+}
+
+/*
+ * Logs when a zram writeback is considered / attempted / completed etc.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/am/CachedAppOptimizer.java
+ *
+ * Estimated Logging Rate:
+ * Peak: 5 times in 1 sec | Avg: 100 per device per day
+ */
+message ZramWritebackEvent {
+
+  enum EventType {
+    UNKNOWN = 0;
+    SKIPPED_NO_ACTIVITY = 1;
+    SKIPPED_RSS_SWAP_TOO_HIGH = 2;
+    SKIPPED_MMD_SERVICE_UNAVAILABLE = 3;
+    SKIPPED_UNSUPPORTED_BY_MMD = 4;
+    SKIPPED_OTHER_REASONS = 5;
+    SKIPPED_HAS_GPU_MEMORY = 6;
+    SKIPPED_HAS_DMA_BUF = 7;
+    DISABLED_BY_FLAG = 8;
+    STARTED = 9;
+    SUCCEEDED = 10;
+    FAILED_DEVICE_FULL = 11;
+    FAILED_UNSUPPORTED = 12;
+    FAILED_OTHER = 13;
+    PREFETCHED = 14;
+    SKIPPED_GPU_MEMORY_TOO_HIGH = 15;
+    SKIPPED_DMA_BUF_TOO_HIGH = 16;
+  }
+  optional EventType event_type = 1;
+
+  // The uid of the process owning the zram memory.
+  optional int32 uid = 2 [(is_uid) = true];
+
+  // The name of the process. Empty if same as package name.
+  optional string process_name = 3;
+
+  optional bool has_activities = 4;
+
+  optional int64 rss_swap_kb = 5;
+
+  optional int64 zram_bytes_written = 6;
+
+  optional bool has_dma_buf = 7;
+
+  optional bool has_gpu_memory = 8;
+
+  optional int64 dma_buf_size_kb = 9 [(unit) = UNIT_KILOBYTES];
+
+  optional int64 gpu_memory_size_kb = 10 [(unit) = UNIT_KILOBYTES];
+
+  // The number of uncompressed pages currently on zram disk.
+  optional int64 uncompressed_pages_on_zram_disk = 11;
+}
+
+/**
+ * Logs queried number of usage events.
+ *
+ * Logged from:
+ * frameworks/base/services/usage/java/com/android/server/usage/UsageStatsService.java
+ */
+message AppUsageQueryEventStats {
+  // The UID of the application querying the usage events.
+  optional int32 uid = 1 [(is_uid) = true];
+  // The total number of usage events returned by the queryEvent() call.
+  optional int32 event_count = 2;
+  // The duration between the `beginTime` and `endTime` parameters in milliseconds.
+  optional int64 time_span_millis = 3;
+
+  enum IntervalType {
+        UNSPECIFIED = 0;
+        FIRST_QUERY = 1;
+        CONTINUOUS = 2;
+        OVERLAP = 3;
+    }
+    // The relationship between this query and the previous one from the same UID.
+    optional IntervalType interval_type = 4;
+    // The duration gap (in ms) of the query usage stats APIs.
+    optional int64 gap_duration_millis = 5[(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs reported number of usage events.
+ *
+ * Logged from:
+ * frameworks/base/services/usage/java/com/android/server/usage/UsageStatsService.java
+ */
+message UsageEventReportedStats {
+    // The values below are kept in sync with their definitions in
+    // frameworks/base/core/java/android/app/usage/UsageEvents.java
+    enum EventType {
+        NONE = 0;
+        MOVE_TO_FOREGROUND = 1;
+        MOVE_TO_BACKGROUND = 2;
+        CONFIGURATION_CHANGE = 5;
+        USER_INTERACTION = 7;
+        SHORTCUT_INVOCATION = 8;
+        CHOOSER_ACTION = 9;
+        NOTIFICATION_SEEN = 10;
+        STANDBY_BUCKET_CHANGED = 11;
+        NOTIFICATION_INTERRUPTION = 12;
+        SLICE_PINNED = 14;
+        SCREEN_INTERACTIVE = 15;
+        SCREEN_NON_INTERACTIVE = 16;
+        KEYGUARD_SHOWN = 17;
+        KEYGUARD_HIDDEN = 18;
+        FOREGROUND_SERVICE_START = 19;
+        FOREGROUND_SERVICE_STOP = 20;
+        ACTIVITY_STOPPED = 23;
+        LOCUS_ID_SET = 30;
+    }
+    optional EventType event_type = 1;
+}
+
+/**
+ * Logs when an automatic time zone change is reverted by the user.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/timezonedetector/TimeZoneDetectorStatsdLogger.java
+ *
+ * Estimated logging rate:
+ *  The event collected when the user changes the time zone manually after it
+ * was changed automatically. This is a rare event, but it can happen when the
+ * user notices the time zone changed unexpectedly. In most cases if user
+ * changes the time zone manually, further automatic time zone changes will not
+ * happen, unless user changes the time zone back to the automatic time zone.
+ * Atom is expected to be logged on average significantly less than once per
+ * day.
+ */
+message AutomaticTimeZoneChangeRevertedByUserReported {
+  enum Source {
+    // A placeholder for unknown values.
+    UNSPECIFIED = 0;
+    // The automated change was proposed by location source.
+    TIME_ZONE_SOURCE_LOCATION = 1;
+    // The automated change was proposed by telephony.
+    TIME_ZONE_SOURCE_TELEPHONY = 2;
+    // The automated change was proposed by fused signals.
+    TIME_ZONE_SOURCE_FUSED_SIGNALS = 3;
+  }
+  optional Source source = 1;
+  // The MCC (Mobile Country Code) from the telephony signal.
+  optional string mcc = 2;
+  // The MNC (Mobile Network Code) from the telephony signal.
+  optional string mnc = 3;
+  // The NITZ (Network Identity and Time Zone) offset from the telephony signal.
+  optional int32 nitz_offset_seconds = 4;
+  // The NITZ Daylight Saving Time (DST) offset from the telephony signal.
+  optional int32 nitz_dst_offset_seconds = 5;
+  // The time zone before the automatic time zone change.
+  optional string previous_time_zone_id = 6;
+  // The time zone after the automatic time zone change.
+  optional string rejected_automatic_time_zone_id = 7;
+  // The time zone after the manual time zone change.
+  optional string manual_time_zone_id = 8;
+  // Country code ISO 3166-1 alpha-2 of the country the device is currently in.
+  optional string geolocation_country_code = 9;
+  // The version of the time zone database.
+  optional string tzdb_version = 10;
+  // The package uid of the location time zone provider.
+  optional int32 location_time_zone_provider_uid = 11 [(is_uid) = true];
+}
+
+/**
+ * Logs when there is a discrepancy between the time zone suggested by the
+ * geolocation provider and the telephony provider.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/timezonedetector/TimeZoneDetectorStatsdLogger.java
+ *
+ * Estimated logging rate:
+ * This event is logged when for a specific period of time there is a
+ * discrepancy between the time zone suggested by the geolocation provider and
+ * the telephony provider. Atom is expected to be logged on average
+ * significantly less than once per day.
+ */
+
+message TimeZoneDetectionDiscrepancyReported {
+  // The time zone suggested by the geolocation provider.
+  optional string geolocation_time_zone_id = 1;
+  // The time zone suggested by the telephony provider.
+  optional string telephony_time_zone_id = 2;
+  // The MCC (Mobile Country Code) from the telephony signal.
+  optional string mcc = 3;
+  // The MNC (Mobile Network Code) from the telephony signal.
+  optional string mnc = 4;
+  // The NITZ (Network Identity and Time Zone) offset from the telephony signal.
+  optional int32 nitz_offset_seconds = 5;
+  // The NITZ DST offset from the telephony signal.
+  optional int32 nitz_dst_offset_seconds = 6;
+  // Country code ISO 3166-1 alpha-2 of the country the device is currently in.
+  optional string geolocation_country_code = 7;
+  // The version of the time zone database.
+  optional string tzdb_version = 8;
+  // The package uid of the location time zone provider.
+  optional int32 location_time_zone_provider_uid = 9 [(is_uid) = true];
+  // Device time zone.
+  optional string device_time_zone_id = 10;
+}
+
+/**
+ * Logs when a device transitions from one time zone to another.
+ * A transition is when telephony and geolocation signals agree on a time zone,
+ * then one changes, and then the other changes to match the first.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/timezonedetector/TimeZoneDetectorStatsdLogger.java
+ *
+ * Estimated logging rate:
+ *   This event is logged when telephone transitions to a new time zone or when
+ * there is a geolocation or telephony erroneous signal change while device
+ * stays in the same time zone. Atom is expected to be logged on average
+ * significantly less than once per day.
+ */
+
+message TimeZoneTransitionStateChanged {
+  // The time zone before the transition started.
+  optional string previous_time_zone_id = 1;
+  // The new time zone after the transition completed.
+  optional string time_zone_id = 2;
+  // The timestamp when the geotimezone provider changed the time zone or -1 if
+  // geotimezone did not change the time zone.
+  optional int64 geotimezone_changed_timestamp = 3;
+  // The timestamp when the telephony provider changed the time zone or -1 if
+  // telephony did not change the time zone.
+  optional int64 telephony_time_zone_changed_timestamp = 4;
+  // The timestamp when the fused time zone provider changed the time zone or -1
+  // if fused time zone provider did not change the time zone.
+  optional int64 fused_time_zone_changed_timestamp = 5;
+  // True if the transition was aborted (e.g., the first signal reverted).
+  optional bool transition_aborted = 6;
+  // The MCC (Mobile Country Code) from the telephony signal.
+  optional string mcc = 7;
+  // The MNC (Mobile Network Code) from the telephony signal.
+  optional string mnc = 8;
+  // The NITZ (Network Identity and Time Zone) offset from the telephony signal.
+  optional int32 nitz_offset_seconds = 9;
+  // The NITZ DST offset from the telephony signal.
+  optional int32 nitz_dst_offset_seconds = 10;
+  // Country code ISO 3166-1 alpha-2 of the country the device is currently in.
+  optional string geolocation_country_code = 11;
+  // The version of the time zone database.
+  optional string tzdb_version = 12;
+  // The package uid of the location time zone provider.
+  optional int32 location_time_zone_provider_uid = 13 [(is_uid) = true];
+}
+
+/**
+ * Logged when the Native Zygote process (zygote_next) starts.
+ * Logged from: system/zygote/zygote/src/bin/zygote.rs
+ *
+ * Estimated Logging Rate:
+ *  Peak: 1 time per system boot.
+ *  Avg: 1 time per system boot.
+ */
+message NativeZygoteStarted {
+}
+
+/**
+ * Logs when a MemoryLimiter over-limit event occurs.
+ * An event means that a process exceeded its memory allocation.
+ *
+ * Estimated logging rate:
+ *   On average, there should be less than one event per day.  Logging is throttled
+ *   at 28 events per day.
+ */
+message MemoryLimiterOverLimitEvent {
+  // The package UID of the process that exceeded its limit.
+  optional int32 uid = 1 [(is_uid) = true];
+  // The limit that was exceeded.
+  enum Type {
+    // A placeholder for unknown values.
+    UNKNOWN = 0;
+    // The memory.high limit.  Deprecated.
+    HIGH = 1;
+    // The memory.high limit, with a new name.
+    LIMIT_TYPE_HIGH = 2;
+    // The memory.swap.max limit.
+    LIMIT_TYPE_SWAP = 3;
+    // The anon+rss limit.
+    LIMIT_TYPE_ANON_SWAP = 4;
+  }
+  optional Type type = 2;
+  // The memory limit as a percentage of available memory.
+  optional int32 limit_percent = 3 [(unit) = UNIT_PERCENTAGE];
+  // The absolute limit, int bytes.
+  optional int64 limit_absolute = 4;
+}
+
+/**
+ * Reports that a Subspecies Zygote has been forked from the Native Zygote.
+ * Logged from: system/zygote/zygote/src/server.rs
+ * Estimated Logging Rate:
+ *   On average, there should be less than ten events per day; this event occurs
+ *   when applications using Native Subspecies (App) Zygote (re)launch the
+ *   process.
+ */
+message NativeSubspeciesZygoteForked {
+  // The name of the subspecies zygote being forked (e.g. "chrome_zygote_native")
+  optional string subspecies_name = 1;
+
+  // The latency between the fork request arrival and the fork completion (in
+  // milliseconds).
+  optional int64 latency_ms = 2 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs when an app registers or unregisters for an ANR warning callback and when
+ * the System invokes the callback.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/am/AnrWarningController.java
+ *
+ * Estimated Logging rate:
+ * Register/Unregister: 2 events per app session X 15 unique app sessions X 10 app switching multiplier
+ * ~300 events per day but expect less in practice.
+ * Notify: 2 warnings per session X 15 app sessions ~30 events per day
+ *
+ * Total: ~330 events logged per day.
+ */
+
+message AnrWarningApiReported {
+  enum Action {
+      UNKNOWN = 0;
+      REGISTER = 1;
+      UNREGISTER = 2;
+      NOTIFY = 3;
+  }
+  optional Action action = 1;
+  optional int32 uid = 2 [(is_uid) = true];
+
+  // How many listeners this UID has registered
+  optional int32 callback_count = 3;
+  // For NOTIFY, how long did the binder call take
+  // Set to 0 for REGISTER/UNREGISTER
+  optional int32 latency_ms = 4[(unit) = UNIT_MILLISECONDS];
+
+  enum NotifyResult {
+    NOTIFY_UNKNOWN = 0;
+    NOTIFY_SUCCESS = 1;
+    NOTIFY_FAILURE = 2;
+  }
+  // Outcome of the notification attempt.
+  // For Register/Unregister defaults to UNKNOWN.
+  optional NotifyResult notify_result = 5;
+  // System generated anr id
+  optional int32 anr_id = 6;
+}
+
+message HalfAnrOccurred {
+    optional int32 pid = 1;
+    optional int32 uid = 2 [(is_uid) = true];
+    optional int64 remaining_timeout_ms = 3 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs when pending broadcast for a sender is updated. This is used to track
+ * the number of pending broadcasts per sender.
+ *
+ * Logged from:
+ * frameworks/base/services/core/java/com/android/server/am/BroadcastHistory.java
+ */
+message PendingBroadcastUpdated {
+  /*
+   * The uid of the sender of the broadcast.
+   *
+   * The package name is not logged here and Pulse should use its permission to
+   * get package name from the UID.
+   *
+   * For any metric that uses this atom, the package name is already made
+   * available in metrics.
+   */
+  optional int32 sender_uid = 1 [(is_uid) = true];
+  // The process state of the sender of the broadcast.
+  optional android.app.ProcessStateEnum sender_process_state = 2;
+  // The number of pending broadcasts for the sender at the time of logging.
+  optional int64 pending_broadcast_count = 3;
+  // The PID of the process that sent the broadcast.
+  optional int32 sender_pid = 4;
+  // The name of the process that sent the broadcast.
+  optional string sender_process_name = 5;
+}
+
+/**
+ * Logs metadata about binder stats reporting, including dropped stats counts.
+ *
+ * Logged from:
+ *   frameworks/base/services/core/java/com/android/server/stats/binder/BinderStatsConsumerService.java
+ */
+message BinderStatsMetadataReported {
+    optional int32 seen_calls = 1;
+    optional int32 successful_reported_calls = 2;
+    optional int32 dropped_for_libbinder_queue_full = 3;
+    optional int32 dropped_for_libbinder_buffer_full = 4;
+    optional int32 dropped_for_libbinder_delayed_stat = 5;
+    optional int32 dropped_for_libbinder_integer_overflow = 6;
+    optional int32 dropped_for_libbinder_service_not_found = 7;
+    optional int32 dropped_for_service_invalid_data = 8;
+    optional int32 dropped_for_service_per_min_buffer_full = 9;
+    optional int32 dropped_for_libbinder_jvm_error = 10;
+    optional int32 dropped_for_libbinder_reporting_failed = 11;
 }

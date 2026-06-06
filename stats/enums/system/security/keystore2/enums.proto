@@ -20,6 +20,11 @@ package android.system.security.keystore2;
 
 // Logging constants re-used by multiple atoms related to keystore2
 
+// Mirror of
+// hardware/interfaces/security/keymint/aidl/android/hardware/security/keymint/SecurityLevel.aidl
+// with some exceptions. See the metrics-specific variant of that AIDL enum in
+// system/security/keystore2/aidl/android/security/metrics/SecurityLevel.aidl for
+// details.
 enum SecurityLevelEnum {
     // Unspecified takes 0. Other values are incremented by 1 compared to keymint spec.
     SECURITY_LEVEL_UNSPECIFIED = 0;
@@ -29,16 +34,53 @@ enum SecurityLevelEnum {
     SECURITY_LEVEL_KEYSTORE = 4;
 }
 
+// Mirror of
+// hardware/interfaces/security/keymint/aidl/android/hardware/security/keymint/Algorithm.aidl
+// with some exceptions. See the metrics-specific variant of that AIDL enum in
+// system/security/keystore2/aidl/android/security/metrics/Algorithm.aidl for
+// details.
 enum Algorithm {
     // ALGORITHM is prepended because UNSPECIFIED exists in other enums as well.
     ALGORITHM_UNSPECIFIED = 0;
     // Asymmetric algorithms.
-    RSA = 1;
+    ALGORITHM_RSA = 1;
     // 2 removed, do not reuse.
-    EC = 3;
+    ALGORITHM_EC = 3;
+    // 4 removed, do not reuse.
+    ALGORITHM_ML_DSA65 = 5;
+    ALGORITHM_ML_DSA87 = 6;
     // Block cipher algorithms
-    AES = 32;
-    TRIPLE_DES = 33;
+    ALGORITHM_AES = 32;
+    ALGORITHM_TRIPLE_DES = 33;
     // MAC algorithms
-    HMAC = 128;
+    ALGORITHM_HMAC = 128;
 };
+
+// Mirror of
+// hardware/interfaces/security/keymint/aidl/android/hardware/security/keymint/HardwareAuthenticatorType.aidl
+// with some exceptions. See the metrics-specific variant of that AIDL enum in
+// system/security/keystore2/aidl/android/security/metrics/HardwareAuthenticatorType.aidl for
+// details.
+enum HardwareAuthenticatorType {
+    AUTH_TYPE_UNSPECIFIED = 0;
+    AUTH_NONE = 1;
+    AUTH_PASSWORD = 2;
+    AUTH_FINGERPRINT = 3;
+    AUTH_PASSWORD_OR_FINGERPRINT = 4;
+    AUTH_ANY = 5;
+    AUTH_NO_TYPE = 6;
+}
+
+// Mirror of
+// hardware/interfaces/security/keymint/aidl/android/hardware/security/keymint/EcCurve.aidl
+// with some exceptions. See the metrics-specific variant of that AIDL enum in
+// system/security/keystore2/aidl/android/security/metrics/EcCurve.aidl for
+// details.
+enum EcCurve {
+    EC_CURVE_UNSPECIFIED = 0;
+    EC_CURVE_P_224 = 1;
+    EC_CURVE_P_256 = 2;
+    EC_CURVE_P_384 = 3;
+    EC_CURVE_P_521 = 4;
+    EC_CURVE_25519 = 5;
+}

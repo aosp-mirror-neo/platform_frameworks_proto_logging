@@ -26,16 +26,18 @@ option java_multiple_files = true;
 
 extend Atom {
   optional ComponentStateChangedReported component_state_changed_reported = 863
-      [(module) = "framework"];
-  optional PackageInstallerSessionReported package_installer_session_reported = 1101
-      [(module) = "framework"];
-  optional PackageChangedBroadcastReported package_changed_broadcast_reported = 1129
-      [(module) = "framework"];
+      [(module_name) = "framework"];
+  optional PackageInstallerSessionReported package_installer_session_reported =
+      1101 [(module_name) = "framework"];
+  optional PackageChangedBroadcastReported package_changed_broadcast_reported =
+      1129 [(module_name) = "framework"];
   optional PackageManagerCacheInvalidationReported
       package_manager_cache_invalidation_reported = 1135
-      [(module) = "framework"];
+      [(module_name) = "framework"];
   optional InitAppScanReported init_app_scan_reported = 1171
-      [(module) = "framework"];
+      [(module_name) = "framework"];
+  optional PiaInstallStagesReported pia_install_stages_reported = 1320
+      [(module_name) = "packageinstaller"];
 }
 
 /**
@@ -337,6 +339,22 @@ message PackageInstallerSessionReported {
 
     // The UID of the app that was installed or updated if the session was successful, -1 otherwise.
     optional int32 app_uid = 57 [(is_uid) = true];
+
+    // Total size of the APKs for which fs verity was enabled. 0 if fs verity was not enabled for any APKs.
+    optional int64 fs_verity_enabled_apks_size_bytes = 58;
+
+    // --- Permission status session ---
+
+    // Whether installer has INSTALL_PACKAGES permission.
+    optional bool has_install_packages_permission = 59;
+    // Whether installer has REQUEST_INSTALL_PACKAGES permission.
+    optional bool has_request_install_packages_permission = 60;
+    // Whether installer has INSTALL_PACKAGE_UPDATES permission.
+    optional bool has_install_package_updates_permission = 61;
+    // Whether installer has INSTALL_SELF_UPDATES permission.
+    optional bool has_install_self_updates_permission = 62;
+    // Whether installer has UPDATE_PACKAGES_WITHOUT_USER_ACTION permission.
+    optional bool has_update_packages_without_user_action_permission = 63;
 }
 
 /**
@@ -568,4 +586,66 @@ message InitAppScanReported {
 
   // The final outcome of the signature verification process for this package.
   optional InitAppScanOutcome init_app_scan_outcome = 5;
+
+  // The name of the package being scanned.
+  optional string package_name = 6;
+
+  // Fs-verity fast-track verification status.
+  enum FastTrackStatus {
+    // It is required that the first enum value is 0.
+    FAST_TRACK_STATUS_UNSPECIFIED = 0;
+
+    // Fast-track verification succeeded.
+    FAST_TRACK_STATUS_SUCCESS = 1;
+
+    // Fast-track verification failed due to missing .fsv_meta sidecar file.
+    FAST_TRACK_STATUS_FAILURE_MISSING_SIDECAR = 2;
+
+    // Fast-track verification failed due to fs-verity digest mismatch.
+    FAST_TRACK_STATUS_FAILURE_DIGEST_MISMATCH = 3;
+
+    // Fast-track verification failed due to failure to get fs-verity digest.
+    FAST_TRACK_STATUS_FAILURE_READ_ERROR = 4;
+  }
+
+  // The outcome of the fs-verity fast-track verification process.
+  optional FastTrackStatus fast_track_status = 7;
 }
+
+
+/**
+ * Logs stats for each of the install stages during package installer.
+ *
+ * Logged from:
+ *   frameworks/base/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository;
+ */
+message PiaInstallStagesReported {
+  // Enum for install stages
+  enum InstallStage {
+    STAGE_UNKNOWN = 0;
+    STAGE_STAGING = 1;
+    STAGE_READY = 2;
+    STAGE_USER_ACTION_REQUIRED = 3;
+    STAGE_INSTALLING = 4;
+    STAGE_SUCCESS = 5;
+    STAGE_FAILED = 6;
+    STAGE_VERIFICATION_CONFIRMATION_REQUIRED = 7;
+    STAGE_VERIFICATION_FAILURE = 8;
+  }
+
+
+
+  // A unique identifier for a single package installation session.
+  // This allows correlating multiple events related to the same installation attempt.
+  optional int32 session_id = 1;
+
+  // The total size of the APKs being installed, in bytes.
+  optional int32 apk_size_bytes = 2[(unit) = UNIT_BYTES];
+
+  // The current stage of the process.
+  repeated InstallStage install_stages = 3;
+
+  // The time took for the current stage to be completed in milli second.
+  repeated int32 install_stages_latency_ms = 4[(unit) = UNIT_MILLISECONDS];
+}
+

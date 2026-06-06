@@ -38,6 +38,8 @@ enum EnterReason {
   DESK_REPARENT = 12;
   APP_SELF_REPOSITION = 13;
   TASKBAR_ICON = 14;
+  TASK_LAUNCH = 15;
+  CLIENT_REQUEST_EXIT_FULLSCREEN = 16; // The activity requested to enter fullscreen.
 }
 
 // The reason for exiting desktopmode.
@@ -57,6 +59,9 @@ enum ExitReason {
   TASK_MOVED_FROM_DESK = 12;
   RECENTS_DISMISS = 13;
   ENTER_PIP = 14;
+  ENTER_BUBBLE = 15;
+  CLIENT_REQUEST_ENTER_FULLSCREEN = 16; // The activity requested to exit fullscreen.
+  ENTER_SPLIT = 17;
 }
 
 // The reason a task was focused
@@ -84,6 +89,7 @@ enum MinimizeReason {
   MINIMIZE_BUTTON = 2;
   MINIMIZE_KEY_GESTURE = 3;
   MINIMIZE_MULTI_ACTIVITY_PIP = 4;
+  MINIMIZE_TASKBAR_ICON_TAP = 5;
 }
 
 // The reason a task was unminimized

@@ -28,29 +28,30 @@ option java_multiple_files = true;
 
 extend Atom {
   optional SatelliteController satellite_controller = 10182
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteSession satellite_session = 10183
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteIncomingDatagram satellite_incoming_datagram = 10184
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteOutgoingDatagram satellite_outgoing_datagram = 10185
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteProvision satellite_provision = 10186
-  [(module) = "telephony"];
-  optional SatelliteSosMessageRecommender satellite_sos_message_recommender = 10187
-  [(module) = "telephony"];
-  optional CarrierRoamingSatelliteSession carrier_roaming_satellite_session = 10211
-  [(module) = "telephony"];
-  optional CarrierRoamingSatelliteControllerStats carrier_roaming_satellite_controller_stats = 10212
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
+  optional SatelliteSosMessageRecommender satellite_sos_message_recommender =
+      10187 [(module_name) = "telephony"];
+  optional CarrierRoamingSatelliteSession carrier_roaming_satellite_session =
+      10211 [(module_name) = "telephony"];
+  optional CarrierRoamingSatelliteControllerStats
+      carrier_roaming_satellite_controller_stats = 10212
+      [(module_name) = "telephony"];
   optional ControllerStatsPerPackage controller_stats_per_package = 10213
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteEntitlement satellite_entitlement = 10214
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteConfigUpdater satellite_config_updater = 10215
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
   optional SatelliteAccessController satellite_access_controller = 10219
-  [(module) = "telephony"];
+      [(module_name) = "telephony"];
 }
 
 /**
@@ -152,6 +153,8 @@ message SatelliteController {
   optional int32 carrier_roaming_satellite_config_version = 44;
   // Max allowed data mode for satellite data.
   optional int32 max_allowed_data_mode = 45;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 46;
 }
 
 /**
@@ -202,6 +205,32 @@ message SatelliteSession {
   optional bool is_ntn_only_carrier = 19;
   // Max user inactivity duration in seconds
   optional int32 max_inactivity_duration_sec = 20;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 21;
+  // Session connect type
+  optional android.telephony.SatelliteSessionConnectType session_connection_mode = 22;
+  // Satellite PLMN
+  optional string plmn = 23;
+  // Total screen on time in sec while the satellite session is enabled
+  optional int32 screen_on_time_sec = 24;
+  // Battery level drop percentage during the satellite session is enabled
+  // This value is only populated if both start and end battery levels were successfully retrieved.
+  // A value of -1 indicates an invalid or unrecorded measurement and MUST be excluded
+  // from any aggregate calculations (e.g., average).
+  optional int32 battery_level_drop_percent = 25;
+  // Indicates if the charger was connected at any point during the satellite session.
+  optional bool was_charging_during_session = 26;
+  // The factory-rated design capacity of the battery in milliampere-hours (mAh).
+  // This value is read from the system's power profile (e.g., via
+  // PowerProfile.getBatteryCapacity()) and represents the battery's
+  // original capacity when new. It does not change with battery age or health.
+  optional int32 battery_design_capacity_mah = 27;
+  // Absolute energy consumed during the satellite session in nanowatt-hours (nWh).
+  // Calculated by taking the delta of BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER
+  // between the start and end of the session. A positive value indicates energy
+  // consumption (discharging). This value is only populated if both start and
+  // end measurements were successfully retrieved.
+  optional int64 energy_consumed_nwh = 28;
 }
 
 /**
@@ -223,6 +252,12 @@ message SatelliteIncomingDatagram {
   optional int32 carrier_id = 5;
   // Whether this satellite service is from NTN only carrier.
   optional bool is_ntn_only_carrier = 6;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 7;
+  // Session connect type
+  optional android.telephony.SatelliteSessionConnectType session_connection_mode = 8;
+  // Satellite PLMN
+  optional string plmn = 9;
 }
 
 /**
@@ -246,6 +281,12 @@ message SatelliteOutgoingDatagram {
   optional int32 carrier_id = 6;
   // Whether this satellite service is from NTN only carrier.
   optional bool is_ntn_only_carrier = 7;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 8;
+  // Session connect type
+  optional android.telephony.SatelliteSessionConnectType session_connection_mode = 9;
+  // Satellite PLMN
+  optional string plmn = 10;
 }
 
 /**
@@ -265,6 +306,8 @@ message SatelliteProvision {
   optional int32 carrier_id = 5;
   // Whether this satellite service is from NTN only carrier.
   optional bool is_ntn_only_carrier = 6;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 7;
 }
 
 /**
@@ -293,6 +336,18 @@ message SatelliteSosMessageRecommender {
   optional int32 carrier_id = 10;
   // Whether this satellite service is from NTN only carrier.
   optional bool is_ntn_only_carrier = 11;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 12;
+  // Session connect type
+  optional android.telephony.SatelliteSessionConnectType session_connection_mode = 13;
+  // Satellite PLMN
+  optional string plmn = 14;
+  // Whether device is connected to carrier roaming non-terrestrial network
+  optional bool is_in_carrier_roaming_ntn_mode = 15;
+  // The provider used by carrier for satellite emergency messaging
+  optional int32 carrier_roaming_satellite_emergency_messaging_provider = 16;
+  // The source of emergency number added in the handover intent by framework
+  optional android.telephony.EmergencyNumberSource emergency_number_source_used_in_handover_intent = 17;
 }
 
 /**
@@ -368,7 +423,7 @@ message CarrierRoamingSatelliteSession {
   // if PROPERTY_SATELLITE_DATA_OPTIMIZED meta data is set in application
   // manifest file.
   // (Ref: frameworks/base/telephony/java/android/telephony/satellite/SatelliteManager.java)
-  // Note: Maximum of Top 5 satellite apps with most data consumed at satellite session 
+  // Note: Maximum of Top 5 satellite apps with most data consumed at satellite session
   // to be captured
   repeated string satellite_supported_apps = 32;
   // Active Satellite constrained network Applications uid at Satellite session.
@@ -376,14 +431,66 @@ message CarrierRoamingSatelliteSession {
   // if PROPERTY_SATELLITE_DATA_OPTIMIZED meta data is set in application
   // manifest file.
   // (Ref: frameworks/base/telephony/java/android/telephony/satellite/SatelliteManager.java)
-  // Note: Maximum of Top 5 satellite apps with most data consumed at satellite session 
+  // Note: Maximum of Top 5 satellite apps with most data consumed at satellite session
   // to be captured
   repeated int32 satellite_supported_uids = 33 [(is_uid) = true];
   // Satellite Data Consumed in Bytes by satellite network Applications
   // (Ex: Pixel Weather, Accuweather etc) for the satellite session
-  // Note: Maximum of Top 5 satellite apps with most data consumed at satellite session 
+  // Note: Maximum of Top 5 satellite apps with most data consumed at satellite session
   // to be captured
   repeated int64 per_app_satellite_data_consumed_bytes = 34;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 35;
+  // Session connect type
+  optional android.telephony.SatelliteSessionConnectType session_connection_mode = 36;
+  // Satellite PLMN
+  optional string plmn = 37;
+  // Whether wifi is enabled during the session
+  optional bool is_wifi_enabled = 38;
+  // Whether wifi calling is enabled during the session
+  optional bool is_wfc_enabled = 39;
+  // Whether wifi calling is registered during the session
+  optional bool is_wfc_registered = 40;
+  // Total screen on time in sec while the satellite session is enabled
+  optional int32 screen_on_time_sec = 41;
+  // Battery level drop percentage during the satellite session is enabled
+  // This value is only populated if both start and end battery levels were successfully retrieved.
+  // A value of -1 indicates an invalid or unrecorded measurement and MUST be excluded
+  // from any aggregate calculations (e.g., average).
+  optional int32 battery_level_drop_percent = 42;
+  // Indicates if the charger was connected at any point during the satellite session.
+  optional bool was_charging_during_session = 43;
+  // The factory-rated design capacity of the battery in milliampere-hours (mAh).
+  // This value is read from the system's power profile (e.g., via
+  // PowerProfile.getBatteryCapacity()) and represents the battery's
+  // original capacity when new. It does not change with battery age or health.
+  optional int32 battery_design_capacity_mah = 44;
+  // Absolute energy consumed during the satellite session in nanowatt-hours (nWh).
+  // Calculated by taking the delta of BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER
+  // between the start and end of the session. A positive value indicates energy
+  // consumption (discharging). This value is only populated if both start and
+  // end measurements were successfully retrieved.
+  optional int64 energy_consumed_nwh = 45;
+  // The source of satellite service eligibility for this session.
+  optional android.telephony.SatelliteEligibilitySource eligibility_source = 46;
+  // Whether wifi was connected during the session
+  optional bool is_wifi_connected = 47;
+  // Number of times the non-emergency dialer dialog was displayed.
+  optional int32 count_of_non_emergency_dialer_dialog_displayed = 48;
+  // Number of times the emergency dialer button was displayed.
+  optional int32 count_of_emergency_dialer_button_displayed = 49;
+  // Number of times the satellite notification was displayed.
+  optional int32 count_of_satellite_notification_displayed = 50;
+  // Total RX data consumed per satellite session
+  optional int64 total_rx_data_bytes = 51 [(unit) = UNIT_BYTES];
+  // Total TX data consumed per satellite session
+  optional int64 total_tx_data_bytes = 52 [(unit) = UNIT_BYTES];
+  // RX data consumed by top 5 satellite network applications.
+  // Note: Mapping to the top 5 satellite apps with most data consumed (fields 32-34)
+  repeated int64 per_app_rx_data_bytes = 53 [(unit) = UNIT_BYTES];
+  // TX data consumed by top 5 satellite network applications.
+  // Note: Mapping to the top 5 satellite apps with most data consumed (fields 32-34)
+  repeated int64 per_app_tx_data_bytes = 54 [(unit) = UNIT_BYTES];
 }
 
 /**
@@ -406,7 +513,9 @@ message CarrierRoamingSatelliteControllerStats {
   optional int32 satellite_session_gap_max_sec = 7;
   // Carrier id of the subscription connected to non-terrestrial network
   optional int32 carrier_id = 8;
-  // Whether this device is entitled or not.
+  // Whether this device is entitled or not. A device is considered entitled if it has been
+  // explicitly entitled by an entitlement server, or if the carrier configuration enables the
+  // service and no entitlement server is required.
   optional bool is_device_entitled = 9;
   // Whether device is in DSDS mode
   optional bool is_multi_sim = 10;
@@ -414,6 +523,20 @@ message CarrierRoamingSatelliteControllerStats {
   optional int32 count_of_satellite_sessions = 11;
   // Whether the service is Carrier Roaming NB-Iot NTN network or not.
   optional bool is_nb_iot_ntn = 12;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 13;
+  // Total count of Automatic connection type sessions
+  optional int32 count_of_session_connection_mode_automatic = 14;
+  // Total count of Manual connection type sessions
+  optional int32 count_of_session_connection_mode_manual = 15;
+  // Data policy of device, configured for carrier roaming satellite network
+  optional android.telephony.SatelliteEntitlementServicePolicy service_data_policy = 16;
+  // Duration of total session times in a day
+  optional int32 total_session_duration_sec = 17;
+  // Whether device is able to scan satellite network.
+  optional bool satellite_attach_supported = 18;
+  // The source of satellite service eligibility.
+  optional android.telephony.SatelliteEligibilitySource eligibility_source = 19;
 }
 
 /**
@@ -445,6 +568,13 @@ message SatelliteEntitlement {
   repeated int32 entitlement_service_type = 7;
   // data policy entitlement
   optional android.telephony.SatelliteEntitlementServicePolicy entitlement_data_policy = 8;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 9;
+  // The HTTP status code when the entitlement query fails due to an HTTP error.
+  // This is only populated when the 'result' field is ERROR_HTTP_STATUS_NOT_SUCCESS.
+  optional int32 http_status_code = 10;
+  // what triggered entitlement refresh
+  optional android.telephony.SatelliteEntitlementQueryTrigger trigger_event = 11;
 }
 
 /**
@@ -495,4 +625,8 @@ message SatelliteAccessController {
   optional android.telephony.TriggeringEvent triggering_event = 11;
   // Whether this satellite service is from NTN only carrier.
   optional bool is_ntn_only_carrier = 12;
+  // Global connect type of the subscription
+  optional android.telephony.SatelliteGlobalConnectType supported_connection_mode = 13;
+  // Session connect type
+  optional android.telephony.SatelliteSessionConnectType session_connection_mode = 14;
 }

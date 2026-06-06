@@ -1,0 +1,124 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.os.statsd.ons;
+
+import "frameworks/proto_logging/stats/atoms.proto";
+import "frameworks/proto_logging/stats/atom_field_options.proto";
+
+option java_package = "com.android.os.ons";
+option java_multiple_files = true;
+
+enum CallerType {
+    CALLER_UNKNOWN = 0;
+    CALLER_CARRIER_APP = 1;
+    CALLER_SYSTEM = 2;
+}
+
+extend Atom {
+  optional OnsPreferredSubSwitch ons_preferred_sub_switch = 1381
+       [(module_name) = "ons"];
+  optional OnsUpdateAvailableNetworksComplete ons_update_available_networks_complete = 1382
+       [(module_name) = "ons"];
+}
+
+/**
+ * Logs preferred subscription switching metrics inside ONS.
+ *
+ * Logged from:
+ *   packages/services/AlternativeNetworkAccess/src/com/android/ons/ONSProfileSelector.java
+ *
+ * Estimated Logging Rate:
+ *   Peak: 10 times per day per device | Avg: 2 per device per day
+ */
+message OnsPreferredSubSwitch {
+    enum PreferredSwitchResult {
+        PREFER_SWITCH_UNKNOWN = 0;
+        PREFER_SWITCH_SUCCESS = 1;
+        PREFER_SWITCH_VALIDATION_FAILED = 2;
+        PREFER_SWITCH_INACTIVE_SUB = 3;
+        PREFER_SWITCH_PERMISSION_DENIED = 4;
+        PREFER_SWITCH_TIMEOUT = 5;
+    }
+
+    enum SwitchDirection {
+        DIRECTION_UNKNOWN = 0;
+        DIRECTION_SET_PREFERRED = 1;
+        DIRECTION_CLEAR_PREFERRED = 2;
+    }
+
+    optional PreferredSwitchResult result_code = 1;
+    optional CallerType caller_type = 2;
+    optional SwitchDirection direction = 3;
+    optional bool is_validation_requested = 4;
+    optional int32 carrier_id = 5;
+    optional int64 latency_millis = 6 [(unit) = UNIT_MILLISECONDS];
+    optional int64 validation_latency_millis = 7 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs API transaction results for updateAvailableNetworks ONS API.
+ *
+ * Logged from:
+ *   packages/services/AlternativeNetworkAccess/src/com/android/ons/ONSProfileSelector.java
+ *
+ * Estimated Logging Rate:
+ *   Peak: 20 times per day per device | Avg: 3 per device per day
+ */
+message OnsUpdateAvailableNetworksComplete {
+    enum UpdateNetworksResult {
+        UPDATE_NET_UNKNOWN = 0;
+        UPDATE_NET_SUCCESS = 1;
+        UPDATE_NET_UNKNOWN_FAILURE = 2;
+        UPDATE_NET_INVALID_ARGUMENTS = 3;
+        UPDATE_NET_NO_OPPORTUNISTIC_SUB_AVAILABLE = 4;
+        UPDATE_NET_ENABLE_MODEM_FAIL = 5;
+        UPDATE_NET_DISABLE_MODEM_FAIL = 6;
+        UPDATE_NET_ABORTED = 7;
+        UPDATE_NET_NO_CARRIER_PRIVILEGE = 8;
+        UPDATE_NET_SERVICE_IS_DISABLED = 9;
+        UPDATE_NET_MULTIPLE_NETWORKS_NOT_SUPPORTED = 10;
+        // ONS-specific failures shifted to the end
+        UPDATE_NET_SIM_PORT_NOT_AVAILABLE = 11;
+        UPDATE_NET_TIMEOUT = 12;
+    }
+
+    enum BandScanned {
+        BAND_UNKNOWN = 0;
+        BAND_LTE_BAND48 = 1;
+        BAND_NR_BAND71 = 2;
+        BAND_BOTH = 3;
+        BAND_OTHER = 4;
+    }
+
+    optional UpdateNetworksResult result_code = 1;
+    optional CallerType caller_type = 2;
+    optional int64 latency_millis = 3 [(unit) = UNIT_MILLISECONDS];
+    optional int32 carrier_id = 4;
+
+    // Sub-operation details (Scanning)
+    optional bool scan_occurred = 5;
+    optional int64 scan_latency_millis = 6 [(unit) = UNIT_MILLISECONDS];
+    optional BandScanned band_scanned = 7;
+    optional int32 cells_scanned = 8;
+    optional int32 cells_matched = 9;
+
+    // Sub-operation details (eSIM switch)
+    optional int64 switch_latency_millis = 10 [(unit) = UNIT_MILLISECONDS];
+    optional bool switch_occurred = 11;
+}

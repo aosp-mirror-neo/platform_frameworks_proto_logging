@@ -22,6 +22,7 @@ import "frameworks/proto_logging/stats/atom_field_options.proto";
 import "frameworks/proto_logging/stats/atoms.proto";
 import "frameworks/proto_logging/stats/attribution_node.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/enums.proto";
+import "frameworks/proto_logging/stats/enums/bluetooth/gatt/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/hci/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/le/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/rfcomm/enums.proto";
@@ -31,69 +32,78 @@ option java_multiple_files = true;
 
 extend Atom {
   optional BluetoothHashedDeviceNameReported
-      bluetooth_hashed_device_name_reported = 613 [(module) = "bluetooth"];
+      bluetooth_hashed_device_name_reported = 613 [(module_name) = "bluetooth"];
   optional BluetoothL2capCocClientConnection
-      bluetooth_l2cap_coc_client_connection = 614 [(module) = "bluetooth"];
+      bluetooth_l2cap_coc_client_connection = 614 [(module_name) = "bluetooth"];
   optional BluetoothL2capCocServerConnection
-      bluetooth_l2cap_coc_server_connection = 615 [(module) = "bluetooth"];
+      bluetooth_l2cap_coc_server_connection = 615 [(module_name) = "bluetooth"];
   optional BluetoothLeSessionConnected bluetooth_le_session_connected = 656
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional RestrictedBluetoothDeviceNameReported
       restricted_bluetooth_device_name_reported = 666 [
-        (module) = "bt_restricted",
+        (module_name) = "bt_restricted",
         (restriction_category) = RESTRICTION_DIAGNOSTIC
       ];
   optional BluetoothProfileConnectionAttempted
-      bluetooth_profile_connection_attempted = 696 [(module) = "bluetooth"];
+      bluetooth_profile_connection_attempted = 696
+      [(module_name) = "bluetooth"];
   optional BluetoothContentProfileErrorReported
-      bluetooth_content_profile_error_reported = 781 [(module) = "bluetooth"];
+      bluetooth_content_profile_error_reported = 781
+      [(module_name) = "bluetooth"];
   optional BluetoothRfcommConnectionAttempted
-      bluetooth_rfcomm_connection_attempted = 782 [(module) = "bluetooth"];
+      bluetooth_rfcomm_connection_attempted = 782 [(module_name) = "bluetooth"];
   optional RemoteDeviceInformationWithMetricId
-      remote_device_information_with_metric_id = 862 [(module) = "bluetooth"];
+      remote_device_information_with_metric_id = 862
+      [(module_name) = "bluetooth"];
   optional LeAppScanStateChanged le_app_scan_state_changed = 870
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional LeRadioScanStopped le_radio_scan_stopped = 871
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional LeScanResultReceived le_scan_result_received = 872
-      [(module) = "bluetooth"];
-  optional LeScanAbused le_scan_abused = 873 [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
+  optional LeScanAbused le_scan_abused = 873 [(module_name) = "bluetooth"];
   optional LeAdvStateChanged le_adv_state_changed = 874
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional LeAdvErrorReported le_adv_error_reported = 875
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional A2dpSessionReported a2dp_session_reported = 904
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothCrossLayerEventReported
-      bluetooth_cross_layer_event_reported = 916 [(module) = "bluetooth"];
+      bluetooth_cross_layer_event_reported = 916 [(module_name) = "bluetooth"];
   optional BroadcastAudioSessionReported broadcast_audio_session_reported = 927
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BroadcastAudioSyncReported broadcast_audio_sync_reported = 928
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothRfcommConnectionReportedAtClose
       bluetooth_rfcomm_connection_reported_at_close = 982
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothLeConnection bluetooth_le_connection = 988
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional HearingDeviceActiveEventReported
-      hearing_device_active_event_reported = 1021 [(module) = "bluetooth"];
+      hearing_device_active_event_reported = 1021 [(module_name) = "bluetooth"];
   optional ChannelSoundingTypesSupported channel_sounding_types_supported = 1070
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional ChannelSoundingRequesterSessionReported
       channel_sounding_requester_session_reported = 1084
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothPbapClientContactDownloadReported
       bluetooth_pbap_client_contact_download_reported = 1104
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothOppLauncherCreated bluetooth_opp_launcher_created = 1146
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothOppShareStatusCompleteReported
       bluetooth_opp_share_status_complete_reported = 1147
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
   optional BluetoothEnergyMonitorReported bluetooth_energy_monitor_reported =
-      1169 [(module) = "bluetooth"];
+      1169 [(module_name) = "bluetooth"];
   optional BluetoothRfStatsReported bluetooth_rf_stats_reported = 1170
-      [(module) = "bluetooth"];
+      [(module_name) = "bluetooth"];
+  optional BluetoothGattOffloadSessionStateChanged
+      bluetooth_gatt_offload_session_state_changed = 1260
+      [(module_name) = "bluetooth"];
+  optional BluetoothPairingTypeEventReported
+      bluetooth_pairing_type_event_reported = 1359
+      [(module_name) = "bluetooth"];
 }
 
 /**
@@ -471,6 +481,14 @@ message LeScanResultReceived {
   // which could be missing in attribution_node due to incomplete attribution in
   // the Worksource. Missing tag leads to incomplete attribution data.
   optional string attribution_tag = 5;
+  // Whether the scan has at least one non-empty filter.
+  optional bool is_filtered = 6;
+  // Whether the scan has callback function or pending intent.
+  optional bool is_callback_scan = 7;
+  // The type of callback used for the scan.
+  optional android.bluetooth.le.LeScanCallbackType scan_callback_type = 8;
+  // The scan mode configured in the ScanSettings by the scanning app.
+  optional android.bluetooth.le.LeScanMode scan_mode = 9;
 }
 
 /**
@@ -838,6 +856,85 @@ message BluetoothPbapClientContactDownloadReported {
   optional PhonebookDownloads phonebook_downloads = 3 [(log_mode) = MODE_BYTES];
 }
 
+message BluetoothGattOffloadSessionStateChanged {
+  // An identifier that can be used to match events for this device.
+  optional int32 metric_id = 1;
+  // Offload session ID assigned from host stack
+  optional int32 session_id = 2;
+  // Role of the GATT connection (Client or Server)
+  optional android.bluetooth.gatt.GattRoleEnum gatt_role = 3;
+  // State of the GATT offload session
+  optional android.bluetooth.gatt.GattOffloadSessionStateEnum state = 4;
+  // Bitmask representing the combined GATT Characteristic Properties
+  // for ALL characteristics included in the offload session. This is an OR'ed
+  // value of all individual characteristic properties. These values determine
+  // how a Characteristic Value can be used or how its descriptors can be
+  // accessed. The bits are defined in
+  // android.bluetooth.BluetoothGattCharacteristic and are based on the
+  // Bluetooth Core Specification, Volume 3, Part G, Section 3.3.1.1. Each bit
+  // corresponds to a property:
+  //   Bit 0 (0x01): PROPERTY_BROADCAST
+  //   Bit 1 (0x02): PROPERTY_READ
+  //   Bit 2 (0x04): PROPERTY_WRITE_NO_RESPONSE
+  //   Bit 3 (0x08): PROPERTY_WRITE
+  //   Bit 4 (0x10): PROPERTY_NOTIFY
+  //   Bit 5 (0x20): PROPERTY_INDICATE
+  //   Bit 6 (0x40): PROPERTY_SIGNED_WRITE
+  //   Bit 7 (0x80): PROPERTY_EXTENDED_PROPS
+  // Example: If the session includes one characteristic with READ (0x02) and
+  // another with NOTIFY (0x10), this bitmask would be 0x12 (18).
+  optional int32 gatt_characteristic_properties_bitmask = 5;
+  // Duration of the offload session in milliseconds
+  optional int64 session_duration_ms = 6;
+  // Error code of offload session failures
+  optional android.bluetooth.gatt.GattOffloadErrorEnum error_code = 7;
+  // Connection owner's UID, e.g. App uid
+  optional int32 uid = 8 [(is_uid) = true];
+  // The Attribution tag to identify the last caller in the attribution chain.
+  // It is particularly useful for distinguishing between apps that operate
+  // under the shared UID. This tag typically contains the application name or a
+  // feature identifier, and does not contain user-specific information. It
+  // helps provide more granular attribution than what might be available solely
+  // through the UID.
+  optional string attribution_tag = 9;
+}
+
+/**
+ * Logs end-to-end native Bluetooth pairing type events
+ *
+ * Logged from:
+ *     system/bt
+ */
+message BluetoothPairingTypeEventReported {
+  // An identifier that can be used to match events for this device.
+  // Currently, this is a salted hash of the MAC address of this Bluetooth
+  // device. Salt: Randomly generated 256 bit value Hash algorithm: HMAC-SHA256
+  // Size: 32 byte
+  // Default: null or empty if the device identifier is not known
+  optional bytes obfuscated_id = 1 [(android.os.statsd.log_mode) = MODE_BYTES];
+  // The transport on which this pairing took place
+  optional android.bluetooth.TransportTypeEnum transport = 2;
+  // The pairing algorithm used
+  optional android.bluetooth.PairingAlgorithmEnum algorithm = 3;
+  // The pairing variant/method used
+  optional android.bluetooth.PairingVariantEnum variant = 4;
+  // Whether Cross-Transport Key Derivation (CTKD) was used
+  optional bool is_ctkd = 5;
+  // Whether the pairing was successful
+  optional bool is_successful = 6;
+  // The failure reason, if any (otherwise 0)
+  optional int32 fail_reason = 7;
+  // An identifier that can be used to match events for this device.
+  // The incremental identifier is locally generated and guaranteed not derived
+  // from any globally unique hardware id.
+  // For paired devices, it stays consistent between Bluetooth toggling for the
+  // same remote device.
+  // For unpaired devices, it stays consistent within the same Bluetooth adapter
+  // session for the same remote device.
+  // Default: 0 if the device's metric id is unknown.
+  optional int32 metric_id = 8;
+}
+
 message PhonebookDownloads {
   // Phonebooks downloaded
   repeated PhonebookDownload phonebook_download = 1;
@@ -1012,6 +1109,14 @@ message BluetoothEnergyMonitorReported {
   // The time duration of external TX active in two chain
   // Original type: uint32_t
   optional int64 tx_epa_active_two_chain_time = 24;
+  // The time duration of the total RX active time on BR/EDR scan (ms)
+  // Original type: uint32_t
+  optional int64 bredr_rx_active_scan_total_time_millis = 25
+      [(unit) = UNIT_MILLISECONDS];
+  // The time duration of the total RX active time on LE scan (ms)
+  // Original type: uint32_t
+  optional int64 le_rx_active_scan_total_time_millis = 26
+      [(unit) = UNIT_MILLISECONDS];
 }
 
 /**

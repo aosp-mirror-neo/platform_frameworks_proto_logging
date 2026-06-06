@@ -1,0 +1,18 @@
+syntax = "proto2";
+
+package android.stats_log_api_gen.ext;
+
+import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/stats_log_api_gen/test_vendor_atoms.proto";
+
+extend Atom {
+    optional VendorPulledExtension vendor_pulled_extension = 150002 [
+        (android.os.statsd.module_name) = "test",
+        (android.os.statsd.module_name) = "test_typesafe"
+    ];
+}
+
+message VendorPulledExtension {
+    optional string reverse_domain_name = 1;
+    optional int32 identifier = 2;
+}

@@ -20,6 +20,8 @@
 
 #include <filesystem>
 
+#include "absl/strings/string_view.h"
+
 #include "Collation.h"
 #include "frameworks/proto_logging/stats/stats_log_api_gen/test.pb.h"
 
@@ -82,10 +84,11 @@ static bool map_contains_vector(const SignatureInfoMap& s, int count, ...) {
 class CollationTest : public testing::TestWithParam<bool> {
     class MFErrorCollector : public google::protobuf::compiler::MultiFileErrorCollector {
     public:
-        void AddError(const std::string& filename, int line, int column,
-                      const std::string& message) override {
-            fprintf(stdout, "[Error] %s:%d:%d - %s", filename.c_str(), line, column,
-                    message.c_str());
+        void RecordError(absl::string_view filename, int line, int column,
+                         absl::string_view message) override {
+            fprintf(stdout, "[Error] %.*s:%d:%d - %.*s", static_cast<int>(filename.size()),
+                    filename.data(), line, column, static_cast<int>(message.size()),
+                    message.data());
         }
     };
 
@@ -103,7 +106,7 @@ protected:
             mBadTypesEvent = BadTypesEvent::descriptor();
             mBadSkippedFieldSingle = BadSkippedFieldSingle::descriptor();
             mBadSkippedFieldMultiple = BadSkippedFieldMultiple::descriptor();
-            mBadAttributionNodePosition = BadAttributionNodePosition::descriptor();
+            mAttributionNodeCustomPosition = AttributionNodeCustomPosition::descriptor();
             mBadStateAtoms = BadStateAtoms::descriptor();
             mGoodStateAtoms = GoodStateAtoms::descriptor();
             mBadUidAtoms = BadUidAtoms::descriptor();
@@ -121,6 +124,7 @@ protected:
             mBadRestrictedAtoms4 = BadRestrictedAtoms4::descriptor();
             mBadRestrictedAtoms5 = BadRestrictedAtoms5::descriptor();
             mGoodUintAtoms = GoodUintAtoms::descriptor();
+            mGenericVendorPulledAtoms = GenericVendorPulledAtom::descriptor();
         } else {
             mEvent = mFileDescriptor->FindMessageTypeByName("Event");
             mIntAtom = mFileDescriptor->FindMessageTypeByName("IntAtom");
@@ -129,8 +133,8 @@ protected:
                     mFileDescriptor->FindMessageTypeByName("BadSkippedFieldSingle");
             mBadSkippedFieldMultiple =
                     mFileDescriptor->FindMessageTypeByName("BadSkippedFieldMultiple");
-            mBadAttributionNodePosition =
-                    mFileDescriptor->FindMessageTypeByName("BadAttributionNodePosition");
+            mAttributionNodeCustomPosition =
+                    mFileDescriptor->FindMessageTypeByName("AttributionNodeCustomPosition");
             mBadStateAtoms = mFileDescriptor->FindMessageTypeByName("BadStateAtoms");
             mGoodStateAtoms = mFileDescriptor->FindMessageTypeByName("GoodStateAtoms");
             mBadUidAtoms = mFileDescriptor->FindMessageTypeByName("BadUidAtoms");
@@ -149,6 +153,8 @@ protected:
             mBadRestrictedAtoms4 = mFileDescriptor->FindMessageTypeByName("BadRestrictedAtoms4");
             mBadRestrictedAtoms5 = mFileDescriptor->FindMessageTypeByName("BadRestrictedAtoms5");
             mGoodUintAtoms = mFileDescriptor->FindMessageTypeByName("GoodUintAtoms");
+            mGenericVendorPulledAtoms =
+                    mFileDescriptor->FindMessageTypeByName("GenericVendorPulledAtom");
         }
     }
 
@@ -162,7 +168,7 @@ protected:
     const Descriptor* mBadTypesEvent;
     const Descriptor* mBadSkippedFieldSingle;
     const Descriptor* mBadSkippedFieldMultiple;
-    const Descriptor* mBadAttributionNodePosition;
+    const Descriptor* mAttributionNodeCustomPosition;
     const Descriptor* mBadStateAtoms;
     const Descriptor* mGoodStateAtoms;
     const Descriptor* mBadUidAtoms;
@@ -179,6 +185,7 @@ protected:
     const Descriptor* mBadRestrictedAtoms4;
     const Descriptor* mBadRestrictedAtoms5;
     const Descriptor* mGoodUintAtoms;
+    const Descriptor* mGenericVendorPulledAtoms;
 };
 
 INSTANTIATE_TEST_SUITE_P(ProtoProvider, CollationTest, testing::Values(true, false));
@@ -303,13 +310,14 @@ TEST_P(CollationTest, FailOnSkippedFieldsMultiple) {
 
 /**
  * Test that atoms that have an attribution chain not in the first position are
- * rejected.
+ * supported.
  */
-TEST_P(CollationTest, FailBadAttributionNodePosition) {
+TEST_P(CollationTest, PassAttributionNodeCustomPosition) {
     Atoms atoms;
-    const int errorCount = collate_atoms(*mBadAttributionNodePosition, DEFAULT_MODULE_NAME, atoms);
+    const int errorCount =
+            collate_atoms(*mAttributionNodeCustomPosition, DEFAULT_MODULE_NAME, atoms);
 
-    EXPECT_EQ(1, errorCount);
+    EXPECT_EQ(0, errorCount);
 }
 
 TEST_P(CollationTest, FailOnBadStateAtomOptions) {
@@ -355,14 +363,14 @@ TEST_P(CollationTest, PassOnLogFromModuleAtom) {
     Atoms atoms;
     const int errorCount = collate_atoms(*mModuleAtoms, DEFAULT_MODULE_NAME, atoms);
     EXPECT_EQ(errorCount, 0);
-    EXPECT_EQ(atoms.decls.size(), 4ul);
+    EXPECT_EQ(atoms.decls.size(), 5ul);
 }
 
 TEST_P(CollationTest, RecognizeModuleAtom) {
     Atoms atoms;
     const int errorCount = collate_atoms(*mModuleAtoms, DEFAULT_MODULE_NAME, atoms);
     EXPECT_EQ(errorCount, 0);
-    EXPECT_EQ(atoms.decls.size(), 4ul);
+    EXPECT_EQ(atoms.decls.size(), 5ul);
     EXPECT_EQ(atoms.signatureInfoMap.size(), 2u);
     EXPECT_MAP_CONTAINS_SIGNATURE(atoms.signatureInfoMap, JAVA_TYPE_INT);
     EXPECT_MAP_CONTAINS_SIGNATURE(atoms.signatureInfoMap, JAVA_TYPE_STRING);
@@ -389,7 +397,7 @@ TEST_P(CollationTest, RecognizeModuleAtom) {
     fieldNumberToAtomDeclSetIt = fieldNumberToAtomDeclSet->begin();
     EXPECT_EQ(1, fieldNumberToAtomDeclSetIt->first);
     atomDeclSet = &fieldNumberToAtomDeclSetIt->second;
-    EXPECT_EQ(2ul, atomDeclSet->size());
+    EXPECT_EQ(3ul, atomDeclSet->size());
     atomDeclSetIt = atomDeclSet->begin();
     atomDecl = atomDeclSetIt->get();
     EXPECT_EQ(1, atomDecl->code);
@@ -433,7 +441,7 @@ TEST_P(CollationTest, RecognizeModule1Atom) {
     const string moduleName = "module1";
     const int errorCount = collate_atoms(*mModuleAtoms, moduleName, atoms);
     EXPECT_EQ(errorCount, 0);
-    EXPECT_EQ(atoms.decls.size(), 2ul);
+    EXPECT_EQ(atoms.decls.size(), 3ul);
     EXPECT_EQ(atoms.signatureInfoMap.size(), 1u);
     EXPECT_MAP_CONTAINS_SIGNATURE(atoms.signatureInfoMap, JAVA_TYPE_INT);
 
@@ -459,7 +467,7 @@ TEST_P(CollationTest, RecognizeModule1Atom) {
     fieldNumberToAtomDeclSetIt = fieldNumberToAtomDeclSet->begin();
     EXPECT_EQ(1, fieldNumberToAtomDeclSetIt->first);
     atomDeclSet = &fieldNumberToAtomDeclSetIt->second;
-    EXPECT_EQ(2ul, atomDeclSet->size());
+    EXPECT_EQ(3ul, atomDeclSet->size());
     atomDeclSetIt = atomDeclSet->begin();
     atomDecl = atomDeclSetIt->get();
     EXPECT_EQ(1, atomDecl->code);
@@ -560,6 +568,38 @@ TEST_P(CollationTest, CollateVendorAtoms) {
 
     EXPECT_EQ(199999, (*atomIt)->code);
     EXPECT_EQ("pulled_atom_199999", (*atomIt)->name);
+    EXPECT_EQ("AnotherIntAtom", (*atomIt)->message);
+    EXPECT_NO_ENUM_FIELD((*atomIt));
+    atomIt++;
+
+    EXPECT_EQ(atoms.decls.end(), atomIt);
+}
+
+TEST_P(CollationTest, CollateGenericVendorPulledAtoms) {
+    Atoms atoms;
+    const int errorCount = collate_atoms(*mGenericVendorPulledAtoms, DEFAULT_MODULE_NAME, atoms);
+
+    EXPECT_EQ(0, errorCount);
+    EXPECT_EQ(1ul, atoms.signatureInfoMap.size());
+    EXPECT_EQ(1ul, atoms.pulledAtomsSignatureInfoMap.size());
+
+    // IntAtom
+    EXPECT_MAP_CONTAINS_SIGNATURE(atoms.signatureInfoMap, JAVA_TYPE_INT);
+
+    // AnotherIntAtom
+    EXPECT_MAP_CONTAINS_SIGNATURE(atoms.pulledAtomsSignatureInfoMap, JAVA_TYPE_INT);
+
+    ASSERT_EQ(2ul, atoms.decls.size());
+
+    AtomDeclSet::const_iterator atomIt = atoms.decls.begin();
+    EXPECT_EQ(1, (*atomIt)->code);
+    EXPECT_EQ("pushed_atom_1", (*atomIt)->name);
+    EXPECT_EQ("IntAtom", (*atomIt)->message);
+    EXPECT_NO_ENUM_FIELD((*atomIt));
+    atomIt++;
+
+    EXPECT_EQ(350000, (*atomIt)->code);
+    EXPECT_EQ("pulled_atom_350000", (*atomIt)->name);
     EXPECT_EQ("AnotherIntAtom", (*atomIt)->message);
     EXPECT_NO_ENUM_FIELD((*atomIt));
     atomIt++;

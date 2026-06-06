@@ -1,0 +1,116 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+ syntax = "proto2";
+
+ package android.os.statsd.usb;
+
+ import "frameworks/proto_logging/stats/atom_field_options.proto";
+ import "frameworks/proto_logging/stats/atoms.proto";
+ import "frameworks/proto_logging/stats/enums/usb/enums.proto";
+
+ option java_package = "com.android.os.usb";
+ option java_multiple_files = true;
+
+ extend Atom {
+   optional UsbUserspaceAoaEnabled usb_userspace_aoa_enabled = 1211
+       [(module_name) = "framework"];
+   optional UsbAccessoryHandshakeReported usb_accessory_handshake_reported = 1379
+       [(module_name) = "framework"];
+   optional UsbAccessoryOpened usb_accessory_opened = 1380
+       [(module_name) = "framework"];
+ }
+
+ // Atom to report the Userspace AOA implementation state.
+ // Logged once on boot from UsbDeviceManager.java.
+ message UsbUserspaceAoaEnabled {
+   // Overall state of the Userspace AOA implementation. This is the primary
+   // signal indicating if the feature is active.
+   optional android.os.usb.UserspaceAoaState state = 1;
+
+   // The fields below provide a breakdown of the conditions that determine the
+   // overall 'state'. They are most useful for debugging when the state is
+   // STATE_DISABLED.
+
+   // Represents the state of the primary feature flag for userspace AOA.
+   // A value of 'true' indicates that the feature is enabled via Flags.enableAoaUserspaceImplementation.
+   optional bool userspace_aoa_feature_enabled = 2;
+
+   // Result of checking for the presence and accessibility of the native
+   // FunctionFS (FFS) directories required for AOA communication.
+   // A value of 'true' means the check passed. A failure here is a fatal error
+   // for userspace AOA initialization.
+   optional bool native_ffs_directories_check_passed = 3;
+
+   // Result of the attempt to open the accessory control endpoint via the
+   // native nativeOpenAccessoryControl() function. This is a critical step for
+   // the system to be able to communicate with AOA accessories.
+   optional android.os.usb.OpenAccessoryControlResult open_control_result = 4;
+
+   // Represents the state of the device-specific system property that can
+   // override the feature flag.
+   // A value of 'true' indicates that the property 'DEVICE_UAOA_ENABLED_PROPERTY'
+   // is set to true, enabling the feature for this device model.
+   optional bool device_enabled_for_userspace_aoa = 5;
+
+   // Represents the state of the system property that can override the feature flag.
+   // A value of 'true' indicates that the 'persist.sys.usb.force_disable_userspace_aoa'
+   // is set to true, which means developer has disabled the userspace aoa feature.
+   optional bool disabled_by_developer = 6;
+ }
+
+  // Atom to report the outcome and diagnostic details of the USB Android Open
+  // Accessory (AOA) protocol handshake lifecycle. This metric tracks connection
+  // success rates, latency, and specific protocol failures.
+  // Logged once per USB accessory handshake attempt from UsbDeviceManager.java.
+  message UsbAccessoryHandshakeReported {
+      // Overall execution result of the accessory handshake sequence (e.g.,
+      // success, specific string timeouts, disconnection, or granular native errors).
+      optional android.os.usb.HandshakeResult result = 1;
+
+      // Bitmask representing which specific accessory metadata strings were
+      // successfully sent by the connected host during initialization.
+      // Bits 0-5 correspond directly to standard AOA string indices:
+      // (0: Manufacturer, 1: Model, 2: Description, 3: Version, 4: URI, 5: Serial).
+      optional int32 accessory_strings_mask = 2;
+
+      // Total elapsed time in milliseconds from initial connection detection
+      // to the conclusion of the handshake attempt.
+      optional int64 duration_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+      // Indicates whether the handshake sequence was routed through the
+      // optimized Userspace AOA implementation (true) or legacy kernel driver (false).
+      optional bool is_userspace = 4;
+
+      // Evaluated external hardware client type that initiated the AOA connection.
+      optional android.os.usb.AoaInitiatorType initiator_type = 5;
+  }
+
+  // Reports the outcome and context of an app attempting to open a USB accessory.
+  // Logged from UsbDeviceManager.java.
+  message UsbAccessoryOpened {
+      // The UID of the app opening the accessory.
+      optional int32 uid = 1 [(is_uid) = true];
+
+      // Whether the userspace AOA was enabled for this session.
+      optional bool is_userspace_aoa_enabled = 2;
+
+      // The specific AOA API method used.
+      optional android.os.usb.AccessoryApiType api_type = 3;
+
+      // The outcome of the open attempt.
+      optional android.os.usb.AccessoryOpenResult open_result = 4;
+  }

@@ -27,12 +27,28 @@ option java_package = "com.android.os.corenetworking.connectivity";
 option java_multiple_files = true;
 
 extend Atom {
-    optional CoreNetworkingCriticalBytesEventOccurred core_networking_critical_bytes_event_occurred =
-        1102 [(module) = "connectivity", (module) = "network_stack",
-            (module) = "resolv", (module) = "network_tethering"];
-    optional CoreNetworkingCriticalCountsEventOccurred core_networking_critical_counts_event_occurred =
-        1131 [(module) = "connectivity", (module) = "network_stack",
-            (module) = "resolv", (module) = "network_tethering"];
+  optional CoreNetworkingCriticalBytesEventOccurred
+      core_networking_critical_bytes_event_occurred = 1102 [
+        (module_name) = "connectivity",
+        (module_name) = "network_stack",
+        (module_name) = "resolv",
+        (module_name) = "network_tethering"
+      ];
+  optional CoreNetworkingCriticalCountsEventOccurred
+      core_networking_critical_counts_event_occurred = 1131 [
+        (module_name) = "connectivity",
+        (module_name) = "network_stack",
+        (module_name) = "resolv",
+        (module_name) = "network_tethering",
+        (module_name) = "connectivity_sdk30"
+      ];
+  optional CoreNetworkingCriticalDurationEventOccurred
+      core_networking_critical_duration_event_occurred = 1191 [
+        (module_name) = "connectivity",
+        (module_name) = "network_stack",
+        (module_name) = "resolv",
+        (module_name) = "network_tethering"
+      ];
 }
 
 /**
@@ -77,4 +93,26 @@ message CoreNetworkingCriticalCountsEventOccurred {
     optional android.corenetworking.connectivity.CriticalCountsEventType event_type = 2;
     // Value associated with the event
     optional int64 counts = 3;
+}
+
+/**
+ * This message is similar to CoreNetworkingTerribleErrorOccurred. It is used to record
+ * critical duration events that happen in our core networking codebase. Unlike
+ * CoreNetworkingTerribleErrorOccurred, which only tracks the error type,
+ * this message records the critical event's occurrence and its value.
+ *
+ * Logged from:
+ * packages/modules/Connectivity/
+ * packages/modules/NetworkStack/
+ * packages/modules/DnsResolver/
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 60 mins | Avg: < 5 per device per day
+ */
+message CoreNetworkingCriticalDurationEventOccurred {
+    repeated AttributionNode attribution_node = 1;
+    // Type of critical event.
+    optional android.corenetworking.connectivity.CriticalDurationEventType event_type = 2;
+    // Value associated with the event
+    optional int64 duration_ms = 3;
 }

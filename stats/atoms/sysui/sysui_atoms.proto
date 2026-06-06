@@ -568,6 +568,8 @@ message Notification {
         SECTION_SOCIAL = 11;
         SECTION_RECS = 12;
         SECTION_PROMO = 13;
+        SECTION_HIGHLIGHTS = 14;
+        SECTION_DYNAMIC_BUNDLE = 15;
     }
     optional NotificationSection section = 6;
 }
@@ -684,6 +686,9 @@ message MediaOutputOpSwitchReported {
 
     // Indicate target device has ongoing session or not
     optional bool target_has_ongoing_session = 11;
+
+    // The source of route ordering in Output Switcher.
+    optional android.app.settings.mediaoutput.SuggestionProvider suggestion_provider = 12;
 }
 
 /*
@@ -702,6 +707,11 @@ message MediaOutputOpInteractionReported {
         UNMUTE = 4;
         STOP_SHARING = 5;
         CONTRACTION = 6;
+        TRANSFER_PLAYBACK = 7;
+        TAP_METADATA = 8;
+        CONNECT_NEW_DEVICE = 9;
+        SHARE_AUDIO = 10;
+        RESOLVE_MISSING_PERMISSIONS = 11;
     }
 
     // Type of interaction.
@@ -715,6 +725,9 @@ message MediaOutputOpInteractionReported {
 
     // Indicate target device is suggested route
     optional bool target_is_suggested = 4;
+
+    // The source of route ordering in Output Switcher.
+    optional android.app.settings.mediaoutput.SuggestionProvider suggestion_provider = 5;
 }
 
 /**

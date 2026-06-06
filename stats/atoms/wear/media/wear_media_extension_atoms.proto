@@ -30,30 +30,64 @@ option java_multiple_files = true;
 
 extend Atom {
   optional MediaActionReported media_action_reported = 608
-      [(module) = "wearmedia"];
+      [(module_name) = "wearmedia"];
 
   optional MediaControlsLaunched media_controls_launched = 609
-      [(module) = "wearmedia"];
+      [(module_name) = "wearmedia"];
 
   optional MediaSessionStateChanged media_session_state_changed = 677
-      [(module) = "wearmedia"];
+      [(module_name) = "wearmedia"];
 
   optional MediaControlApiUsageReported media_control_api_usage_reported = 966
-      [(module) = "wearmedia"];
+      [(module_name) = "wearmedia"];
 
   optional MediaSubscriptionChanged media_subscription_changed = 990
-      [(module) = "wearmedia"];
+      [(module_name) = "wearmedia"];
+
+  optional MediaScreenLaunched media_screen_launched = 1225
+      [(module_name) = "wearmedia"];
+
+  optional RemoteRouteInfoReported remote_route_info_reported = 1261
+      [(module_name) = "wearmedia"];
+
+  optional MediaOutputClicked media_output_clicked = 1262
+      [(module_name) = "wearmedia"];
+
+  optional OutputSwitcherEntryClicked output_switcher_entry_clicked = 1263
+      [(module_name) = "wearmedia"];
 
   optional WearMediaOutputSwitcherDeviceScanApiLatency
-      wear_media_output_switcher_device_scan_api_latency = 757 [(module) = "MediaOutputSwitcher"];
+      wear_media_output_switcher_device_scan_api_latency = 757
+      [(module_name) = "MediaOutputSwitcher"];
 
   optional WearMediaOutputSwitcherSassDeviceUnavailable
-      wear_media_output_switcher_sass_device_unavailable = 758 [(module) = "MediaOutputSwitcher"];
+      wear_media_output_switcher_sass_device_unavailable = 758
+      [(module_name) = "MediaOutputSwitcher"];
 
   optional WearMediaOutputSwitcherFastPairApiTimeout
-      wear_media_output_switcher_fastpair_api_timeout = 759 [(module) = "MediaOutputSwitcher"];
+      wear_media_output_switcher_fastpair_api_timeout = 759
+      [(module_name) = "MediaOutputSwitcher"];
+
+  optional MediaAutolaunchSettingChanged media_autolaunch_setting_changed = 1206
+      [(module_name) = "wearmedia"];
+  optional MediaAutolaunchSettingsPageVisited
+      media_autolaunch_settings_page_visited = 1207
+      [(module_name) = "wearmedia"];
+  optional MediaAutolaunchTriggered media_autolaunch_triggered = 1208
+      [(module_name) = "wearmedia"];
+  optional MediaAutolaunchDismissed media_autolaunch_dismissed = 1209
+      [(module_name) = "wearmedia"];
+  optional MediaAutolaunchDailySettingStateReported
+      media_autolaunch_daily_setting_state_reported = 1210
+      [(module_name) = "wearmedia"];
 }
 
+/**
+ * Logs when a media action is reported.
+ *
+ * Logged from package: vendor/google_clockwork/packages/MediaSessions
+ * Estimated Logging Rate: Peak is 10 MediaActions per second
+ */
 message MediaActionReported {
   enum SessionAdvertising {
     SESSION_ADVERTISING_UNKNOWN = 0;
@@ -81,6 +115,11 @@ message MediaActionReported {
 
   // The way in which the media app advertised this media session.
   optional SessionAdvertising session_advertising = 6;
+  // The screen on which the media action was performed. Values :
+  // (MEDIA_SCREEN_PLAYER_SCREEN, MEDIA_SCREEN_OVERFLOW_SCREEN,
+  // MEDIA_SCREEN_QUEUE_SCREEN, MEDIA_SCREEN_VOLUME_SCREEN)
+  optional com.google.android.wearable.media.sessions.MediaScreen
+      trigger_source = 7;
 }
 
 message MediaControlsLaunched {
@@ -170,6 +209,30 @@ message MediaSubscriptionChanged {
 }
 
 /**
+ * Logs when a media screen is opened.
+ *
+ * Logged from package: vendor/google_clockwork/packages/MediaSessions
+ * Estimated Logging Rate: Peak is 10 MediaScreenLaunched per second | Avg: 100
+ * per device per day
+ */
+message MediaScreenLaunched {
+  // Screen from which the action was originated to distinguish between queue
+  // screen from Player Screen or Overflow Screen
+  optional com.google.android.wearable.media.sessions.MediaScreen
+      trigger_source = 1;
+   // Depicts the screen opened by the user : (OVERFLOW, QUEUE_SCREEN)
+  optional com.google.android.wearable.media.sessions.MediaScreen media_screen =
+      2;
+  // Package name of the app that owns the media session. (This app is on the
+  // paired phone, and not on the watch, hence cannot use uid)
+  optional string media_player_package_name = 3;
+  // Depicts is the media session being referred is remote or local.
+  optional bool is_remote_session = 4;
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 5;
+}
+
+/**
  * Logs the latency of different device scan APIs used in OutputSwitcher.
  *
  * Logged from:
@@ -243,3 +306,162 @@ message MediaControlApiUsageReported {
   // Result status of the API call.
   optional MediaControlApiStatus media_control_api_status = 3;
 }
+
+/**
+ * Logs daily autolaunch settings state.
+ *
+ * Logged from:
+ * package: vendor/google_clockwork/packages/Media
+ */
+message MediaAutolaunchDailySettingStateReported {
+  // Type of the autolaunch setting.
+  enum SettingType {
+    SETTING_TYPE_UNKNOWN = 0;
+    SETTING_TYPE_GLOBAL = 1;
+    SETTING_TYPE_PER_APP = 2;
+  }
+
+  // State of the autolaunch setting.
+  enum SettingState {
+    SETTING_STATE_UNKNOWN = 0;
+    SETTING_STATE_ENABLED = 1;
+    SETTING_STATE_DISABLED = 2;
+  }
+
+  // Type of the autolaunch setting.
+  optional SettingType setting_type = 1;
+  // State of the autolaunch setting.
+  optional SettingState setting_state = 2;
+  // Package name of the remote media app for which the setting is applied.
+  // The package here is on the phone and we can’t use uid.
+  optional string package_name = 3;
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 4;
+}
+
+/**
+ * Logs when media autolaunch settings page is visited on the watch.
+ *
+ * Logged from:
+ * package: vendor/google_clockwork/packages/Media
+ */
+message MediaAutolaunchSettingsPageVisited {
+
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 1;
+}
+
+/**
+ * Logs when media autolaunch is triggered on the watch.
+ *
+ * Logged from:
+ * package: vendor/google_clockwork/packages/Media
+ */
+message MediaAutolaunchTriggered {
+  // Package name of the remote media app for which the setting is applied.
+  // The package here is on the phone and we can’t use uid.
+  optional string package_name = 1;
+  // Latency from media playback starting to autolaunch UI being triggered.
+  optional int32 latency_ms = 2;
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 3;
+}
+
+/**
+ * Logs when media autolaunch is dismissed on the watch.
+ *
+ * Logged from:
+ * package: vendor/google_clockwork/packages/Media
+ */
+message MediaAutolaunchDismissed {
+  // Package name of the remote media app for which the setting is applied.
+  // The package here is on the phone and hence can’t use uid.
+  optional string package_name = 1 ;
+  // Time elapsed from autolaunch being triggered to it being dismissed.
+  optional int32 time_since_autolaunch_ms = 2;
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 3;
+}
+
+/**
+ * Logs when media autolaunch settings are changed on the watch.
+ *
+ * Logged from:
+ * package: vendor/google_clockwork/packages/Media
+ */
+message MediaAutolaunchSettingChanged {
+  // Type of the autolaunch setting.
+  optional MediaAutolaunchDailySettingStateReported.SettingType setting_type =
+      1;
+  // State of the autolaunch setting.
+  optional MediaAutolaunchDailySettingStateReported.SettingState setting_state =
+      2;
+  // Package name of the remote media app for which the setting is applied.
+  // The package here is on the phone and we can’t use uid.
+  optional string package_name = 3;
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 4;
+}
+
+/**
+ * Logs when watch receives the media output info change on the phone.
+ *
+ * Logged from package: vendor/google_clockwork/packages/MediaSessions
+ * Estimated Logging Rate: Peak is 1 RemoteRouteInfoReported per second | Avg: 10 per device per day
+ */
+message RemoteRouteInfoReported {
+  // Package name of the app that owns the media session. (This app is on the
+  // paired phone, and not on the watch, hence cannot use uid)
+  optional string media_player_package_name = 1;
+
+  // Route type of the selected route on which phone is playing the media.
+  optional com.google.android.wearable.media.sessions.CustomRouteType selected_route_type = 2;
+
+  // List of route types available for switching for the media playback happening on the phone.
+  repeated com.google.android.wearable.media.sessions.CustomRouteType available_route_types = 3;
+
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 4;
+}
+
+/**
+ * Logs the media output click for bridged media session.
+ *
+ * Logged from package: vendor/google_clockwork/packages/MediaSessions
+ * Estimated Logging Rate: Peak is 1 MediaOutputClicked per second | Avg: 10 per device per day.
+ */
+message MediaOutputClicked {
+  // Package name of the app that owns the media session. (This app is on the
+  // paired phone, and not on the watch, hence cannot use uid)
+  optional string media_player_package_name = 1;
+
+  // Route type of the selected route on which phone is playing the media.
+  optional com.google.android.wearable.media.sessions.CustomRouteType custom_route_type = 2;
+
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 3;
+}
+
+/**
+ * Logs the output switcher entry clicked.
+ *
+ * Logged from package: vendor/google_clockwork/packages/MediaSessions
+ * Estimated Logging Rate: Peak is 1 OutputSwitcherEntryClicked per second | Avg: 10 per device per
+ * day.
+ */
+message OutputSwitcherEntryClicked {
+  // Package name of the app that owns the media session. (This app is on the
+  // paired phone, and not on the watch, hence cannot use uid)
+  optional string media_player_package_name = 1;
+
+  // Route type of the selected route on which phone is playing the media.
+  optional com.google.android.wearable.media.sessions.CustomRouteType custom_route_type = 2;
+
+  // Depicts is the media session being referred is remote or local.
+  optional bool is_remote_session = 3;
+
+  // Version of the media session apk installed in the device.
+  optional int64 version_code = 4;
+}
+
+

@@ -22,6 +22,7 @@ option java_multiple_files = true;
 option java_outer_classname = "WearNotificationProtoEnums";
 
 // Defines the specific point in the notification's journey in the watch
+// Next ID: 26
 enum NotificationEvent {
   EVENT_UNSPECIFIED = 0;
 
@@ -44,14 +45,34 @@ enum NotificationEvent {
   // Events logged by SysUI
   // Notification received in UI
   EVENT_RECEIVED_IN_UI = 8;
-  // Notification filtered in UI
+  // Notification filtered in UI aka alerting skipped
   EVENT_FILTERED_IN_UI = 9;
   // Notification alerted to user
   EVENT_ALERTED_TO_USER = 10;
-  // User gazed at the notification
-  EVENT_USER_GAZED = 11;
+  // Notification alerted to user, but display was explicitly skipped
+  EVENT_ALERTED_TO_USER_DISPLAY_SKIPPED = 24;
+  // Alert was processed, but no notification was found
+  EVENT_FOUND_NO_NOTIFICATION = 22;
+  // Glanceable animation shown
+  EVENT_GLANCEABLE_ANIMATION_SHOWN = 23;
+  // Notification alerted and "Show Immediately" setting is enabled.
+  EVENT_ALERTED_SHOW_IMMEDIATELY_SETTING_ENABLED = 21;
+  // User gazed and notification was processed
+  EVENT_PROCESSED_BY_USER_GAZE = 11;
+  // User did not gaze within window and timed out
+  EVENT_USER_GAZE_TIMED_OUT = 19;
+  // Heads Up Notification preview shown
+  EVENT_HUN_PREVIEW_SHOWN = 20;
+  // Glanceable skipped due to being muted
+  EVENT_GLANCEABLE_SKIPPED_MUTED = 16;
+  // Glanceable skipped due to sound and vibration off
+  EVENT_GLANCEABLE_SKIPPED_SOUND_AND_VIBRATION_OFF = 17;
+  // Glanceable skipped, showing HUN instead
+  EVENT_GLANCEABLE_SKIPPED_SHOWING_HUN = 18;
   // Glanceable notification full view shown
   EVENT_GLANCEABLE_FULLVIEW_SHOWN = 12;
+  // Heads Up Notification display skipped
+  EVENT_HUN_DISPLAY_SKIPPED = 25;
   // Heads Up Notification full view shown
   EVENT_HUN_FULLVIEW_SHOWN = 13;
   // Dismissed via Remote Action

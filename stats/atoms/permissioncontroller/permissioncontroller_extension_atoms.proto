@@ -26,28 +26,59 @@ option java_package = "com.android.os.permissioncontroller";
 option java_multiple_files = true;
 
 extend Atom {
-    optional PermissionRationaleDialogViewed permission_rationale_dialog_viewed =
-        645 [(module) = "permissioncontroller"];
-    optional PermissionRationaleDialogActionReported permission_rationale_dialog_action_reported =
-        646 [(module) = "permissioncontroller"];
-    optional AppDataSharingUpdatesNotificationInteraction app_data_sharing_updates_notification_interaction =
-        647 [(module) = "permissioncontroller"];
-    optional AppDataSharingUpdatesFragmentViewed app_data_sharing_updates_fragment_viewed =
-        648 [(module) = "permissioncontroller"];
-    optional AppDataSharingUpdatesFragmentActionReported app_data_sharing_updates_fragment_action_reported =
-        649 [(module) = "permissioncontroller"];
-    optional EnhancedConfirmationDialogResultReported enhanced_confirmation_dialog_result_reported =
-        827 [(module) = "permissioncontroller"];
-    optional EnhancedConfirmationRestrictionCleared enhanced_confirmation_restriction_cleared =
-        828 [(module) = "permissioncontroller"];
-    optional RoleSettingsFragmentActionReported role_settings_fragment_action_reported =
-        1020 [(module) = "permissioncontroller"];
-    optional EcmRestrictionQueryInCallReported ecm_restriction_query_in_call_reported =
-        1034 [(module) = "permissioncontroller"];
-    optional CallWithEcmInteractionReported call_with_ecm_interaction_reported =
-        1035 [(module) = "permissioncontroller"];
-    optional PermissionManagerPageInteraction permission_manager_page_interaction =
-        1049 [(module) = "permissioncontroller"];
+  optional PermissionRationaleDialogViewed permission_rationale_dialog_viewed =
+      645 [(module_name) = "permissioncontroller"];
+  optional PermissionRationaleDialogActionReported
+      permission_rationale_dialog_action_reported = 646
+      [(module_name) = "permissioncontroller"];
+  optional AppDataSharingUpdatesNotificationInteraction
+      app_data_sharing_updates_notification_interaction = 647
+      [(module_name) = "permissioncontroller"];
+  optional AppDataSharingUpdatesFragmentViewed
+      app_data_sharing_updates_fragment_viewed = 648
+      [(module_name) = "permissioncontroller"];
+  optional AppDataSharingUpdatesFragmentActionReported
+      app_data_sharing_updates_fragment_action_reported = 649
+      [(module_name) = "permissioncontroller"];
+  optional EnhancedConfirmationDialogResultReported
+      enhanced_confirmation_dialog_result_reported = 827
+      [(module_name) = "permissioncontroller"];
+  optional EnhancedConfirmationRestrictionCleared
+      enhanced_confirmation_restriction_cleared = 828
+      [(module_name) = "permissioncontroller"];
+  optional RoleSettingsFragmentActionReported
+      role_settings_fragment_action_reported = 1020
+      [(module_name) = "permissioncontroller"];
+  optional EcmRestrictionQueryInCallReported
+      ecm_restriction_query_in_call_reported = 1034
+      [(module_name) = "permissioncontroller"];
+  optional CallWithEcmInteractionReported call_with_ecm_interaction_reported =
+      1035 [(module_name) = "permissioncontroller"];
+  optional PermissionManagerPageInteraction
+      permission_manager_page_interaction = 1049
+      [(module_name) = "permissioncontroller"];
+  optional RoleSettingsConfirmationDialogActionReported
+      role_settings_confirmation_dialog_action_reported = 1205
+      [(module_name) = "permissioncontroller"];
+  optional RequestReadScreenContextDialogActionReported
+      request_read_screen_context_dialog_action_reported = 1300
+      [(module_name) = "permissioncontroller"];
+  optional DefaultAppSettingsViewed
+      default_app_settings_viewed = 1301
+      [(module_name) = "permissioncontroller"];
+  optional DefaultAssistantSettingsReadScreenContextToggleActionReported
+      default_assistant_settings_read_screen_context_toggle_action_reported = 1302
+      [(module_name) = "permissioncontroller"];
+  optional LocationButtonRequestResultReported location_button_request_result_reported = 1303
+      [(module_name) = "permissioncontroller"];
+  optional PrivacyDashboardAgentActivityViewed privacy_dashboard_agent_activity_viewed = 1321
+      [(module_name) = "permissioncontroller"];
+  optional PrivacyDashboardAgentTimelineViewed privacy_dashboard_agent_timeline_viewed = 1322
+      [(module_name) = "permissioncontroller"];
+  optional PrivacyDashboardAgentTimelineInteractionReported privacy_dashboard_agent_timeline_interaction_reported = 1323
+      [(module_name) = "permissioncontroller"];
+  optional PrivacyDashboardAgentTimelineOptionInteractionReported privacy_dashboard_agent_timeline_option_interaction_reported = 1324
+      [(module_name) = "permissioncontroller"];
 }
 
 /**
@@ -285,4 +316,225 @@ message PermissionManagerPageInteraction {
     // The permission group the user interacted with, only applies to
     // STANDARD_PERMISSION_GROUP_CLICKED and ADDITIONAL_PERMISSION_GROUP_CLICKED
     optional string permission_group_name = 3;
+}
+
+/**
+ * Reports that User has confirmed the change of a default app for a role in settings.
+ * Logged from:
+ *   packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/role/ui/DefaultAppConfirmationDialogFragment.java
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message RoleSettingsConfirmationDialogActionReported {
+  // UID of application assigned the role
+  optional int32 uid = 1 [(is_uid) = true];
+
+  // Package name of application assigned the role
+  optional string package_name = 2;
+
+  optional string role_name = 3;
+
+  enum Result {
+    RESULT_UNSPECIFIED = 0;
+    RESULT_CANCELLED = 1;
+    RESULT_OK = 2;
+  }
+
+  // Which button or action the user invoked to close the dialog
+  optional Result result = 4;
+}
+
+/**
+ * Information about a Request Read Screen Context dialog actions by user.
+ * Logged from:
+ *   Logged from packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/role/ui/v37/RequestReadScreenContextActivity.kt
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message RequestReadScreenContextDialogActionReported {
+    // UID of application assigned the role
+    optional int32 uid = 1 [(is_uid) = true];
+
+    // Package name of application assigned the role
+    optional string package_name = 2;
+
+    enum Result {
+        RESULT_UNSPECIFIED = 0;
+        // request was ignored
+        RESULT_IGNORED = 1;
+        // request was ignored because it's already granted
+        RESULT_IGNORED_ALREADY_GRANTED = 2;
+        // request was ignored because access for app was determined to be unrequestable
+        RESULT_IGNORED_UNREQUESTABLE = 3;
+        // request was ignored because user denied max number of times
+        RESULT_IGNORED_UNREQUESTABLE_MAX_USER_DENIALS = 4;
+        // Request canceled by user
+        RESULT_CANCELED = 5;
+        // granted by user action
+        RESULT_USER_GRANTED = 6;
+        // denied by user action
+        RESULT_USER_DENIED = 7;
+    }
+    // The result of the request
+    optional Result result = 3;
+}
+
+/**
+ * Reports that User has viewed the default app for a role in settings.
+ * Logged from:
+ *   packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/role/ui/DefaultAppChildFragment.java
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message DefaultAppSettingsViewed {
+  optional string role_name = 1;
+}
+
+/**
+ * Information about a Request Read Screen Context setting toggle actions by user.
+ * Logged from:
+ *   Logged from packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/role/ui/DefaultAppChildFragment.java
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message DefaultAssistantSettingsReadScreenContextToggleActionReported {
+    // UID of application for which the read screen context setting was enabled
+    optional int32 uid = 1 [(is_uid) = true];
+
+    // Package name of application for which the read screen context setting was enabled
+    optional string package_name = 2;
+
+    // True if toggle is placed in allowed state
+    optional bool allowed = 3;
+}
+
+/**
+ * Reports precise location permission grant result initiated via the Location Button.
+ * Logged from:
+ *   packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/permission/ui/model/v37/LocationButtonViewModel.kt
+ * Estimated Logging Rate:
+ *   Peak: few times per device per day | Avg: Between 0 and 1 times per device per day
+ */
+message LocationButtonRequestResultReported {
+  // Id which identifies single location button session across SystemUI and PC process.
+  optional int64 session_id = 1;
+  // UID of package requesting the location permission grant
+  optional int32 uid = 2 [(is_uid) = true];
+  // Name of package requesting the location permission grant.
+  optional string package_name = 3;
+
+  // Name of permissions, which can be granted by location button.
+  enum Permission {
+    PERMISSION_UNSPECIFIED = 0;
+    ACCESS_FINE_LOCATION = 1;
+  }
+  optional Permission permission = 4;
+
+  enum Result {
+    RESULT_UNSPECIFIED = 0;
+    // Permission was already granted before this request.
+    ALREADY_GRANTED = 1;
+    // Permission cannot be granted (e.g., user or policy fixed).
+    NOT_GRANTABLE = 2;
+    // Permission granted automatically by policy without user prompt.
+    POLICY_AUTO_GRANTED = 3;
+    // Permission denied automatically by policy without user prompt.
+    POLICY_AUTO_DENIED = 4;
+    // Permission granted directly without showing a consent dialog.
+    DIRECT_GRANT = 5;
+    // Permission granted after showing the consent dialog to the user.
+    PROMPT_GRANT = 6;
+    // Permission denied by the user via the consent dialog.
+    DENIED = 7;
+    // The dialog was ignored or canceled by the user.
+    CANCELED = 8;
+  }
+  optional Result result = 5;
+}
+
+/**
+ * Information about a user viewing the agent activity in privacy dashboard.
+ * Logged from:
+ *   Logged from packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/permission/ui/handheld/v31/PermissionUsageFragment.java
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message PrivacyDashboardAgentActivityViewed {
+    // id which identifies single session of user interacting with permission controller
+    optional int64 session_id = 1;
+
+    // True if the 7 days view is toggled. False if the 24 hours view is toggled.
+    optional bool show_seven_days = 2;
+}
+
+/**
+ * Information about a user viewing the agent timeline in privacy dashboard.
+ * Logged from:
+ *   Logged from packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appfunctions/ui/handheld/v37/AgentUsageDetailsFragment.kt
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message PrivacyDashboardAgentTimelineViewed {
+    // id which identifies single session of user interacting with permission controller
+    optional int64 session_id = 1;
+
+    // UID of the agent package
+    optional int32 agent_uid = 2 [(is_uid) = true];
+
+    // The agent package name
+    optional string agent_package_name = 3;
+
+    // True if the 7 days view is toggled. False if the 24 hours view is toggled.
+    optional bool show_seven_days = 4;
+}
+
+/**
+ * Information about the interaction performed by a user on privacy dashboard agent timeline view button.
+ * Logged from:
+ *   Logged from packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appfunctions/ui/handheld/v37/AgentUsageDetailsFragment.kt
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message PrivacyDashboardAgentTimelineInteractionReported {
+    // id which identifies single session of user interacting with permission controller
+    optional int64 session_id = 1;
+
+    // UID of the agent package
+    optional int32 agent_uid = 2 [(is_uid) = true];
+
+    // The agent package name
+    optional string agent_package_name = 3;
+
+    // The target package name
+    optional string target_package_name = 4;
+
+    enum Action {
+        UNKNOWN = 0;
+        // User views the app interaction
+        VIEW = 1;
+    }
+    // Action taken on the agent timeline
+    optional Action action = 5;
+}
+
+/**
+ * Information about the interaction performed by a user in privacy dashboard agent timeline option menu.
+ * Logged from:
+ *   Logged from packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appfunctions/ui/handheld/v37/AgentUsageDetailsFragment.kt
+ * Estimated Logging Rate:
+ *   Peak: few times per device per week | Avg: Between 0 and 1 times per device per day
+ */
+message PrivacyDashboardAgentTimelineOptionInteractionReported {
+    // id which identifies single session of user interacting with permission controller
+    optional int64 session_id = 1;
+
+    enum Action {
+        UNKNOWN = 0;
+        // User clicks to view the 7 days data
+        SHOW_SEVEN_DAYS_CLICKED = 1;
+        // User clicks to view the 24 hours data
+        SHOW_TWENTY_FOUR_HOURS_CLICKED = 2;
+    }
+    // Action taken on the agent timeline option menu
+    optional Action action = 2;
 }

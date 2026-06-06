@@ -400,6 +400,17 @@ enum NotificationBlockingStatus {
   NOTIFICATION_BLOCKING_STATUS_UNBLOCKED = 2;
 }
 
+// The type of notifications that is being blocked or unblocked.
+// NEXT ID = 3
+enum NotificationBlockingType {
+  // Unspecified notification type.
+  NOTIFICATION_BLOCKING_TYPE_UNSPECIFIED = 0;
+  // All posted notifications
+  NOTIFICATION_BLOCKING_TYPE_POSTED = 1;
+  // Promoted Notifications - notifications with Notification#FLAG_PROMOTED_ONGOING flag.
+  NOTIFICATION_BLOCKING_TYPE_PROMOTED = 2;
+}
+
 // Defines the bridge configuration type.
 // Next ID: 3
 enum BridgeConfig {
@@ -580,7 +591,7 @@ enum NotificationFlowComponent {
  * API names are based on:
  * vendor/google_clockwork_partners/packages/WearServices/src/com/google/wear/services/notification/api/NotificationApiImpl.java
  *
- * Next ID: 20
+ * Next ID: 21
  */
 enum NotificationApiName {
   // Unknown value for backward compatibility
@@ -612,6 +623,8 @@ enum NotificationApiName {
   NOTIFICATION_API_NAME_MUTE_APP = 15;
   NOTIFICATION_API_NAME_UNMUTE_APP = 16;
   NOTIFICATION_API_NAME_CAN_MUTE_APP = 17;
+
+  NOTIFICATION_API_NAME_SUBSCRIBE_FOR_NOTIFICATION_UPDATES = 20;
 }
 
 
@@ -966,7 +979,7 @@ enum RemoteInteractionsState {
 }
 
 // This enum depicts different components of the bugreport flow
-// Next ID: 5
+// Next ID: 7
 enum BugreportComponent {
   // Depicts an unknown component
   BUGREPORT_COMPONENT_UNKNOWN = 0;
@@ -982,6 +995,12 @@ enum BugreportComponent {
 
   // Atoms created by WCS auto upload feature
   BUGREPORT_COMPONENT_WCS_AUTO_UPLOAD = 4;
+
+  // Depicts the WearServices bugreport API
+  BUGREPORT_COMPONENT_WEAR_SERVICES_API = 5;
+
+  // Depicts the local feedback app on the watch
+  BUGREPORT_COMPONENT_LOCAL_FEEDBACK_APP = 6;
 }
 
 // This enum depicts the result of the bugreport
@@ -1001,7 +1020,7 @@ enum BugreportResult {
 }
 
 // This enum depicts a bugreport event
-// Next ID: 12
+// Next ID: 14
 enum BugreportEvent {
   EVENT_BUGREPORT_UNKNOWN = 0;
   EVENT_BUGREPORT_REQUESTED = 1;
@@ -1029,6 +1048,8 @@ enum BugreportEvent {
   // Companion's cross stack logs are received by WearServices,
   // when the bugreport is triggered via BugreportManager.
   EVENT_BUGREPORT_CROSS_STACK_LOGS_RECEIVED = 11;
+  EVENT_BUGREPORT_CANCELED = 12;
+  EVENT_BUGREPORT_SENT = 13;
 
 }
 
@@ -1065,4 +1086,109 @@ enum BugreportFailureReason {
   BUGREPORT_FAILURE_REASON_ATTACHMENT_UPLOAD_FAILED = 11;
   // The bug report upload was canceled before it finished.
   BUGREPORT_FAILURE_REASON_CANCELED = 12;
+}
+
+/**
+* Indicates the status of showing the blocking app update notification.
+*/
+enum BlockingAppUpdateNotificationShownStatus {
+  NOTIFICATION_SHOWN_STATUS_UNSPECIFIED = 0;
+  NOTIFICATION_SHOWN = 1;
+  NOTIFICATION_NOT_SHOWN = 2;
+}
+
+/**
+* Indicates the reason for not showing the blocking app update notification.
+*/
+enum BlockingAppUpdateNotificationFailureReason {
+  FAILURE_REASON_UNSPECIFIED = 0;
+  FAILURE_REASON_PLAY_STORE_INTENT_NULL = 1;
+}
+
+
+// Defines the type of notification subscription content type.
+// Next ID: 4
+enum NotificationSubscriptionContentType {
+  // Unknown value.
+  SUBSCRIPTION_CONTENT_TYPE_UNKNOWN = 0;
+  // All content types.
+  SUBSCRIPTION_CONTENT_TYPE_ALL = 1;
+  // Status bar icon.
+  SUBSCRIPTION_CONTENT_TYPE_STATUS_BAR_ICON = 2;
+  // Status bar text.
+  SUBSCRIPTION_CONTENT_TYPE_STATUS_BAR_TEXT = 3;
+}
+
+// Defines the response type of a notification subscription request.
+// Next ID: 4
+enum NotificationSubscriptionResponseType {
+  // Unknown value.
+  SUBSCRIPTION_RESPONSE_TYPE_UNKNOWN = 0;
+  // Subscription is already up to date.
+  SUBSCRIPTION_RESPONSE_TYPE_ALREADY_UP_TO_DATE = 1;
+  // Subscription is not up to date and a refresh request was sent.
+  SUBSCRIPTION_RESPONSE_TYPE_REFRESH_REQUESTED = 2;
+  // Notification is not found.
+  SUBSCRIPTION_RESPONSE_TYPE_NOTIFICATION_NOT_FOUND = 3;
+}
+
+// Defines the operations and queries performed on the notification database.
+// Next ID: 104
+enum NotificationDbOperation {
+  // Unknown value.
+  NOTIFICATION_DB_OPERATION_OP_UNKNOWN = 0;
+  // DISMISS_ALL
+  NOTIFICATION_DB_OPERATION_OP_DISMISS_ALL = 1;
+  // DISMISS_MULTIPLE_ITEMS_FROM_UI
+  NOTIFICATION_DB_OPERATION_OP_DISMISS_MULTIPLE_ITEMS_FROM_UI = 2;
+  // DISMISS_ITEM_FROM_UI
+  NOTIFICATION_DB_OPERATION_OP_DISMISS_ITEM_FROM_UI = 3;
+  // SET_COLLECTED_ITEMS
+  NOTIFICATION_DB_OPERATION_OP_SET_COLLECTED_ITEMS = 4;
+  // SET_ITEM
+  NOTIFICATION_DB_OPERATION_OP_SET_ITEM = 5;
+  // REMOVE_ITEM
+  NOTIFICATION_DB_OPERATION_OP_REMOVE_ITEM = 6;
+  // UPDATE_FILTERING
+  NOTIFICATION_DB_OPERATION_OP_UPDATE_FILTERING = 7;
+  // DISMISS_ITEM_FROM_MCU_UI
+  NOTIFICATION_DB_OPERATION_OP_DISMISS_ITEM_FROM_MCU_UI = 8;
+  // BATCHED_CHANGE
+  NOTIFICATION_DB_OPERATION_OP_BATCHED_CHANGE = 9;
+  // UPDATE_ALL_ITEM_STATES
+  NOTIFICATION_DB_OPERATION_OP_UPDATE_ALL_ITEM_STATES = 10;
+  // UPDATE_ITEM_STATES
+  NOTIFICATION_DB_OPERATION_OP_UPDATE_ITEM_STATES = 11;
+  // FLUSH_NOTIFICATIONS
+  NOTIFICATION_DB_OPERATION_OP_FLUSH_NOTIFICATIONS = 12;
+
+  // getTopLevelItems
+  NOTIFICATION_DB_OPERATION_QUERY_GET_TOP_LEVEL_ITEMS = 100;
+  // getItems
+  NOTIFICATION_DB_OPERATION_QUERY_GET_ITEMS = 101;
+  // getItemById
+  NOTIFICATION_DB_OPERATION_QUERY_GET_ITEM_BY_ID = 102;
+  // dumpState
+  NOTIFICATION_DB_OPERATION_QUERY_DUMP_STATE = 103;
+}
+
+// Defines the common types of exceptions that can be thrown or caught.
+// Next ID: 8
+enum ExceptionType {
+  // Unknown value.
+  EXCEPTION_TYPE_UNKNOWN = 0;
+  // Other exceptions
+  EXCEPTION_TYPE_OTHER = 1;
+  // NullPointerException
+  EXCEPTION_TYPE_NULL_POINTER = 2;
+  // IllegalStateException
+  EXCEPTION_TYPE_ILLEGAL_STATE = 3;
+  // InvalidParameterException
+  EXCEPTION_TYPE_INVALID_PARAMETER = 4;
+  // IllegalArgumentException
+  EXCEPTION_TYPE_ILLEGAL_ARGUMENT = 5;
+  // IndexOutOfBoundsException
+  EXCEPTION_TYPE_INDEX_OUT_OF_BOUNDS = 6;
+  // SecurityException
+  EXCEPTION_TYPE_SECURITY = 7;
 }

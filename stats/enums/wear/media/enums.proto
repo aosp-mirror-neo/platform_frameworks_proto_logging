@@ -51,3 +51,45 @@ enum LaunchSource {
   RECENT_APPS = 4;
   COMPLICATION = 5;
 }
+
+// Indicates the media screen for the usecase
+enum MediaScreen {
+  // This is the default value when the media screen is not set.
+  MEDIA_SCREEN_UNKNOWN_SCREEN = 0;
+  // This is the player screen, showing playback controls.
+  MEDIA_SCREEN_PLAYER_SCREEN = 1;
+  // The is the overflow screen, showing additional actions.
+  MEDIA_SCREEN_OVERFLOW_SCREEN = 2;
+  // The is the queue screen, showing the current playlist or queue.
+  MEDIA_SCREEN_QUEUE_SCREEN = 3;
+  // The is the volume screen, showing the volume controls.
+  MEDIA_SCREEN_VOLUME_SCREEN = 4;
+}
+
+// Indicates different types of custom routes.
+enum CustomRouteType {
+  TYPE_UNKNOWN = 0;
+  TYPE_BUILTIN_SPEAKER = 1;
+  TYPE_BLUETOOTH_A2DP = 2;
+  TYPE_REMOTE_SPEAKER = 3;
+  TYPE_REMOTE_TV = 4;
+  TYPE_GROUP = 5;
+  TYPE_USB_DEVICE = 6;
+  TYPE_USB_HEADSET = 7;
+  TYPE_USB_ACCESSORY = 8;
+  TYPE_WIRED_HEADSET = 9;
+  TYPE_WIRED_HEADPHONES = 10;
+  TYPE_REMOTE_TABLET_DOCKED = 11;
+  TYPE_HDMI = 12;
+  TYPE_HDMI_ARC = 13;
+  TYPE_HDMI_EARC = 14;
+  TYPE_REMOTE_TABLET = 15;
+  TYPE_REMOTE_COMPUTER = 16;
+  TYPE_REMOTE_GAME_CONSOLE = 17;
+  TYPE_REMOTE_CAR = 18;
+  TYPE_REMOTE_SMARTWATCH = 19;
+  TYPE_REMOTE_SMARTPHONE = 20;
+  TYPE_ADVANCE_BLUETOOTH = 21;
+  TYPE_SASS = 22;
+  TYPE_BLE_HEADSET = 23;
+}

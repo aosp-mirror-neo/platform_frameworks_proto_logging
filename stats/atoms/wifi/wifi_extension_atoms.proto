@@ -29,43 +29,77 @@ option java_multiple_files = true;
 
 extend Atom {
     // Push metrics
-    optional WifiAwareNdpReported wifi_aware_ndp_reported = 638 [(module) = "wifi"];
-    optional WifiAwareAttachReported wifi_aware_attach_reported = 639 [(module) = "wifi"];
-    optional WifiSelfRecoveryTriggered wifi_self_recovery_triggered = 661 [(module) = "wifi"];
-    optional SoftApStarted soft_ap_started = 680 [(module) = "wifi"];
-    optional SoftApStopped soft_ap_stopped = 681 [(module) = "wifi"];
-    optional WifiLockReleased wifi_lock_released = 687 [(module) = "wifi"];
-    optional WifiLockDeactivated wifi_lock_deactivated = 688 [(module) = "wifi"];
-    optional WifiConfigSaved wifi_config_saved = 689 [(module) = "wifi"];
-    optional WifiAwareResourceUsingChanged wifi_aware_resource_using_changed
-        = 690 [(module) = "wifi"];
-    optional WifiAwareHalApiCalled wifi_aware_hal_api_called = 691 [(module) = "wifi"];
-    optional WifiLocalOnlyRequestReceived wifi_local_only_request_received
-        = 692 [(module) = "wifi"];
-    optional WifiLocalOnlyRequestScanTriggered wifi_local_only_request_scan_triggered
-        = 693 [(module) = "wifi"];
-    optional WifiThreadTaskExecuted wifi_thread_task_executed = 694 [(module) = "wifi"];
-    optional WifiStateChanged wifi_state_changed = 700 [(module) = "wifi"];
-    optional PnoScanStarted pno_scan_started = 719 [(module) = "wifi"];
-    optional PnoScanStopped pno_scan_stopped = 720 [(module) = "wifi"];
-    optional WifiIsUnusableReported wifi_is_unusable_reported = 722 [(module) = "wifi"];
-    optional WifiApCapabilitiesReported wifi_ap_capabilities_reported= 723 [(module) = "wifi"];
-    optional SoftApStateChanged soft_ap_state_changed = 805 [(module) = "wifi"];
-    optional ScorerPredictionResultReported scorer_prediction_result_reported = 884 [(module) = "wifi"];
-    optional WifiSoftApCallbackOnClientsDisconnected wifi_soft_ap_callback_on_clients_disconnected
-        = 1010 [(module) = "wifi"];
-    optional WifiNetworkValidationReport wifi_network_validation_report = 1057 [(module) = "wifi"];
-    optional WifiPeriodicScanReport wifi_periodic_scan_report = 1128 [(module) = "wifi"];
-    optional WifiQosPoliciesFromAccessPointRequested wifi_qos_policies_from_access_point_requested = 1148 [(module) = "wifi"];
-    optional WifiQosPoliciesFromApplicationRequested wifi_qos_policies_from_application_requested = 1158 [(module) = "wifi"];
-    optional SoftApInfoChanged soft_ap_info_changed = 1166 [(module) = "wifi"];
+    optional WifiAwareNdpReported wifi_aware_ndp_reported = 638
+        [(module_name) = "wifi"];
+    optional WifiAwareAttachReported wifi_aware_attach_reported = 639
+        [(module_name) = "wifi"];
+    optional WifiSelfRecoveryTriggered wifi_self_recovery_triggered = 661
+        [(module_name) = "wifi"];
+    optional SoftApStarted soft_ap_started = 680 [(module_name) = "wifi"];
+    optional SoftApStopped soft_ap_stopped = 681 [(module_name) = "wifi"];
+    optional WifiLockReleased wifi_lock_released = 687 [(module_name) = "wifi"];
+    optional WifiLockDeactivated wifi_lock_deactivated = 688
+        [(module_name) = "wifi"];
+    optional WifiConfigSaved wifi_config_saved = 689 [(module_name) = "wifi"];
+    optional WifiAwareResourceUsingChanged wifi_aware_resource_using_changed =
+        690 [(module_name) = "wifi"];
+    optional WifiAwareHalApiCalled wifi_aware_hal_api_called = 691
+        [(module_name) = "wifi"];
+    optional WifiLocalOnlyRequestReceived wifi_local_only_request_received = 692
+        [(module_name) = "wifi"];
+    optional WifiLocalOnlyRequestScanTriggered
+        wifi_local_only_request_scan_triggered = 693 [(module_name) = "wifi"];
+    optional WifiThreadTaskExecuted wifi_thread_task_executed = 694
+        [(module_name) = "wifi"];
+    optional WifiStateChanged wifi_state_changed = 700 [(module_name) = "wifi"];
+    optional PnoScanStarted pno_scan_started = 719 [(module_name) = "wifi"];
+    optional PnoScanStopped pno_scan_stopped = 720 [(module_name) = "wifi"];
+    optional WifiIsUnusableReported wifi_is_unusable_reported = 722
+        [(module_name) = "wifi"];
+    optional WifiApCapabilitiesReported wifi_ap_capabilities_reported = 723
+        [(module_name) = "wifi"];
+    optional SoftApStateChanged soft_ap_state_changed = 805
+        [(module_name) = "wifi"];
+    optional ScorerPredictionResultReported scorer_prediction_result_reported =
+        884 [(module_name) = "wifi"];
+    optional WifiSoftApCallbackOnClientsDisconnected
+        wifi_soft_ap_callback_on_clients_disconnected = 1010
+        [(module_name) = "wifi"];
+    optional WifiNetworkValidationReport wifi_network_validation_report = 1057
+        [(module_name) = "wifi"];
+    optional WifiPeriodicScanReport wifi_periodic_scan_report = 1128
+        [(module_name) = "wifi"];
+    optional WifiQosPoliciesFromAccessPointRequested
+        wifi_qos_policies_from_access_point_requested = 1148
+        [(module_name) = "wifi"];
+    optional WifiQosPoliciesFromApplicationRequested
+        wifi_qos_policies_from_application_requested = 1158
+        [(module_name) = "wifi"];
+    optional SoftApInfoChanged soft_ap_info_changed = 1166
+        [(module_name) = "wifi"];
+    optional WifiPowerStatsReported wifi_power_stats_reported = 1194
+        [(module_name) = "wifi"];
+    optional WifiNl80211CommandResultReported
+        wifi_nl80211_command_result_reported = 1198 [(module_name) = "wifi"];
+    optional WifiAwarePeerFoundReported wifi_aware_peer_found_reported = 1222
+        [(module_name) = "wifi"];
+    optional WifiContinuousRangingStartReported wifi_continuous_ranging_start_reported = 1314
+        [(module_name) = "wifi"];
+    optional WifiContinuousRangingStopReported
+        wifi_continuous_ranging_stop_reported = 1315
+        [(module_name) = "wifi"];
+    optional WifiContinuousRangingDistanceReported wifi_continuous_ranging_distance_reported = 1325
+        [(module_name) = "wifi"];
 
     // Pull metrics
-    optional WifiAwareCapabilities wifi_aware_capabilities = 10190 [(module) = "wifi"];
-    optional WifiModuleInfo wifi_module_info = 10193 [(module) = "wifi"];
-    optional WifiSettingInfo wifi_setting_info = 10194 [(module) = "wifi"];
-    optional WifiComplexSettingInfo wifi_complex_setting_info = 10195 [(module) = "wifi"];
-    optional WifiConfiguredNetworkInfo wifi_configured_network_info = 10198 [(module) = "wifi"];
+    optional WifiAwareCapabilities wifi_aware_capabilities = 10190
+        [(module_name) = "wifi"];
+    optional WifiModuleInfo wifi_module_info = 10193 [(module_name) = "wifi"];
+    optional WifiSettingInfo wifi_setting_info = 10194 [(module_name) = "wifi"];
+    optional WifiComplexSettingInfo wifi_complex_setting_info = 10195
+        [(module_name) = "wifi"];
+    optional WifiConfiguredNetworkInfo wifi_configured_network_info = 10198
+        [(module_name) = "wifi"];
 }
 
 /**
@@ -496,6 +530,16 @@ message WifiSettingInfo {
         QOS_NETWORK_CENTRIC = 10;
         // QoS feature initiated by an application
         QOS_APPLICATION_CENTRIC = 11;
+        // Whether mobility state is set
+        MOBILITY_STATE_AVAILABLE = 12;
+        // Whether the wificond migration enabled overlay is set
+        WIFICOND_MIGRATION_ENABLED = 13;
+        // Whether the 802.11az supported overlay is set
+        WIFI_80211AZ_SUPPORTED = 14;
+        // Whether USD publisher is supported
+        WIFI_USD_PUBLISHER_SUPPORTED = 15;
+        // Whether USD subscriber is supported
+        WIFI_USD_SUBSCRIBER_SUPPORTED = 16;
     }
 
     // Name of the Wifi setting
@@ -540,6 +584,12 @@ message WifiIsUnusableReported {
       TYPE_FIRMWARE_ALERT = 4;
       // IP Manager lost reachability to network neighbors
       TYPE_IP_REACHABILITY_LOST = 5;
+      // There is a data stall from tx failures when VOIP is on
+      TYPE_DATA_STALL_BAD_TX_VOIP = 6;
+      // There is a data stall from rx failures when VOIP is on
+      TYPE_DATA_STALL_TX_WITHOUT_RX_VOIP = 7;
+      // There is a data stall from both tx and rx failures when VOIP is on
+      TYPE_DATA_STALL_BOTH_VOIP = 8;
    }
    // Type of this report
    optional ReportType type = 1;
@@ -646,6 +696,8 @@ message WifiApCapabilitiesReported {
     optional android.net.wifi.TriState is_secure_he_ltf_supported = 29;
     // Whether AP requires ranging frame protection
     optional android.net.wifi.TriState is_ranging_frame_protection_required = 30;
+    // Whether AP supports BSS color
+    optional bool is_bss_color_enabled = 31;
 }
 
 /*
@@ -903,6 +955,9 @@ message WifiNetworkValidationReport {
 
     // Device connect to a captive portal network
     optional bool captive_portal_detected = 4;
+
+    // last rssi from scan result
+    optional int32 rssi = 5;
 }
 
 
@@ -1118,4 +1173,254 @@ message SoftApInfoChanged {
 
     // Wi-Fi standard of the connection
     optional android.net.wifi.WifiStandard standard = 4;
+}
+
+/* Logs when:
+* 1. Battery decreased by 1% - In betterystats
+* 2. Connection state changes for STA, P2P (GC)
+* 3. Interface enable/disabled for SoftAP, P2P (GO), NAN
+*
+* Estimated Logging Rate:
+*  Peak: 300 times per device per day.
+*  Avg: 100 times per device per day.
+*
+* Logged from:
+*      service/java/com/android/server/wifi/ClientModeImpl.java
+*/
+message WifiPowerStatsReported {
+    // Members ref to go/wifi-chip-power-stats
+
+    // Main core, Aux core …etc
+    optional int32 core_index = 1;
+
+    // duration of the radio is on (unit: ms)
+    optional int32 radio_on_time_ms = 2;
+
+    // Tx time (unit: ms) within reporting_event, all packets including mgnt/data/action frame.
+    optional int32 tx_time_ms = 3;
+
+    // Rx timne (unit: ms) within reporting_event, all packets including mgnt/data/action frame.
+    optional int32 rx_time_ms = 4;
+
+    // Reserved field for future use
+    optional int32 reserved_field = 5 [deprecated = true];
+
+    // The number of receiving idle/listening levels which is basically defined by band and bandwidth combinations of the chip capability
+    optional int32 rx_listening_levels_num = 6;
+
+    // An array of duration of the radio in the receiving idle/listening state
+    repeated int32 rx_listening_time_per_levels = 7;
+
+    // Tx index representing a specific data rate
+    repeated int32 tx_rate_index = 8;
+
+    // Tx operating band
+    repeated int32 tx_band = 9;
+
+    // Tx bandwidth
+    repeated int32 tx_bw = 10;
+
+    // Tx number of spatial streams
+    repeated int32 tx_nss = 11;
+
+    // Tx number of times a transmit occurred. Need to analyze with tx_rate_index.
+    repeated int32 tx_count = 12;
+
+     // Rx index representing a specific data rate
+    repeated int32 rx_rate_index = 13;
+
+    // Rx operating band
+    repeated int32 rx_band = 14;
+
+    // Rx bandwidth
+    repeated int32 rx_bw = 15;
+
+    // Rx number of spatial streams
+    repeated int32 rx_nss = 16;
+
+    // Rx number of times a reception occurred. Need to analyze with rx_rate_index.
+    repeated int32 rx_count = 17;
+
+    // The total time the chip is powered on (unit: ms) during reporting_event.
+    optional int32 wlan_pwr_on_time_ms = 18;
+
+    // The number of sleep levels.
+    optional int32 sleep_levels_num = 19;
+
+    // An array of the total time the chip is in this sleep level (unit: milliseconds). The index starts by the deepest sleep level.
+    repeated int32 sleep_time_per_levels = 20;
+
+    // Sequence number of reporting
+    optional int32 reporting_sequence = 21;
+
+    // The working wifi role(s) while reporting
+    optional int32 wifi_role = 22;
+
+    // Event that triggers reporting
+    optional android.net.wifi.WifiPowerStatsReportedEvent reporting_event = 23;
+}
+
+/**
+ * Logged when Wifi NL802.11 command is called
+ *
+ * Logged From: packages/modules/Wifi/service/java/com/android/server/wifi/nl80211/Nl80211Proxy.java
+ * Estimated Logging Rate:
+ *  Peak: 50 times per device per day.
+ *  Avg: 10 times per device per day.
+ */
+message WifiNl80211CommandResultReported {
+    // NL commands defined in {@link com.android.server.wifi.nl80211.NetlinkConstants#NetlinkConstants}
+    optional android.net.wifi.Nl80211CommandId command_id = 1;
+
+    // The result of calling the API
+    optional android.net.wifi.Nl80211CommandReasonCode reason_code = 2;
+}
+
+/**
+ * Logged when Wifi Aware found peeer
+ *
+ * Logged From: packages/modules/Wifi/service/java/com/android/server/wifi/aware/WifiAwareStateManager.java
+ * Estimated Logging Rate:
+ *  Peak: 10 times per device per day.
+ *  Avg: 1 times per device per day.
+ */
+message WifiAwarePeerFoundReported {
+    enum Result {
+        RESULT_UNKNOWN = 0;
+        PEER_FOUND = 1;
+        EXPIRED = 2;
+        SESSION_TERMINATED = 3;
+    }
+    enum Role {
+        UNKNOWN = 0;
+        PUBLISH = 1;
+        SUBSCRIBE = 2;
+    }
+
+    // The AttributionNode to identify the caller
+    repeated AttributionNode attribution_node = 1;
+
+    // public or subscribe
+    optional Role role = 2;
+
+    // peer is fouund or not
+    optional Result result = 3;
+
+    // Duration start from publish or subscribe until reported
+    optional int64 from_pubsub_ms = 4;
+
+    // Duration start from discovery reported
+    optional int64 from_discovery_ms = 5;
+
+    // Whether to indicate Wifi Aware ranging
+    optional int32 ranging_indication = 6;
+
+    // Wifi STA is connected or disconnected
+    optional bool is_sta_connected = 7;
+
+    // Wifi STA connected frequency
+    optional int32 sta_frquency = 8;
+
+    // Is 5G band supported
+    optional bool is_5g_supported = 9;
+
+    // has screen ever turned off since attach
+    optional bool has_ever_screen_off = 10;
+}
+
+/**
+ * Logged when Wifi continuous ranging started
+ *
+ * Logged From: packages/modules/Wifi/service/java/com/android/server/wifi/rtt/RttServiceImpl.java
+ * Estimated Logging Rate:
+ *  Peak: 10 times per device per day.
+ *  Avg: 1 times per device per day.
+ */
+message WifiContinuousRangingStartReported {
+    enum Status {
+        FAILURE_REASON_UNKNOWN = 0;
+        SUCCESS = 1;
+        FAILURE_REASON_NOT_AVAILABLE = 3;
+        FAILURE_REASON_RTT_BUSY = 4;
+        FAILURE_REASON_RTT_PD_NEGOTIATION_FAILED = 5;
+    }
+
+    enum PreambleType {
+        UNKNOWN = 0;
+        LEGACY = 1;
+        HT = 2;
+        VHT = 3;
+        HE = 4;
+        EHT = 5;
+    }
+
+    // Start status of a continuous ranging session
+    optional Status status = 1;
+
+    // Is the responder supporting 802.11mc
+    repeated bool supports_80211mc = 2;
+
+    // Is the responder supporting 802.11az Non-TB
+    repeated bool supports_80211az_ntb = 3;
+
+    // Bandwidtg used for ranging
+    repeated android.net.wifi.WifiChannelWidth channel_width_mhz = 4;
+
+    // Frequency used for ranging
+    repeated int32 frequency = 5;
+
+    // Center frequency used for ranging
+    repeated int32 center_freq0 = 6;
+
+    // Another center frequency used for ranging
+    repeated int32 center_freq1 = 7;
+
+    // Preamble type
+    repeated PreambleType preamble = 8;
+
+    // Is the responder discovered by Out-of-bound techonology
+    repeated bool is_discovered_by_oob = 9;
+}
+
+/**
+ * Logged when Wifi continuous ranging stopped
+ *
+ * Logged From: packages/modules/Wifi/service/java/com/android/server/wifi/rtt/RttServiceImpl.java
+ * Estimated Logging Rate:
+ *  Peak: 10 times per device per day.
+ *  Avg: 1 times per device per day.
+ */
+message WifiContinuousRangingStopReported {
+    enum Reason {
+        UNKNOWN = 0;
+        TIMEOUT = 1;
+        USER_REQUEST = 2;
+        ABORT_CONCURRENCY = 3;
+        RECEIVED_RTT_TERMINATE = 4;
+    }
+
+    // Reason of stopping a continuous ranging session
+    optional Reason reason = 1;
+
+    // Duration of the continuous ranging session in milliseconds
+    optional int32 duration_ms = 2[(unit) = UNIT_MILLISECONDS];
+
+    // Interval between two ranging opertations in milliseconds
+    optional int32 interval_ms = 3[(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logged when Wifi continuous ranging reports distance result
+ *
+ * Logged From: packages/modules/Wifi/service/java/com/android/server/wifi/rtt/RttServiceImpl.java
+ * Estimated Logging Rate:
+ *  Peak: 10 times per device per day.
+ *  Avg: 1 times per device per day.
+ */
+message WifiContinuousRangingDistanceReported {
+    // Distance standard deviation in mm
+    optional int32 distance_sd_mm = 1;
+
+    // Distance average in mm
+    optional int32 distance_avg_mm = 2;
 }

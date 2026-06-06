@@ -25,12 +25,17 @@ import "frameworks/proto_logging/stats/attribution_node.proto";
 option java_package = "com.android.os.statsd";
 
 extend Atom {
-    optional TestExtensionAtomReported test_extension_atom_reported =
-            660 [(module) = "cts", (module) = "statsdtest"];
-    optional TestRestrictedAtomReported test_restricted_atom_reported = 672
-    [(module) = "cts", (restriction_category) = RESTRICTION_DIAGNOSTIC];
-    optional StatsSocketLossReported stats_socket_loss_reported =
-            752 [(module) = "statsdsocket", (module) = "statsd", (module) = "statsdtest"];
+  optional TestExtensionAtomReported test_extension_atom_reported = 660
+      [(module_name) = "cts", (module_name) = "statsdtest"];
+  optional TestRestrictedAtomReported test_restricted_atom_reported = 672
+      [(module_name) = "cts", (restriction_category) = RESTRICTION_DIAGNOSTIC];
+  optional StatsSocketLossReported stats_socket_loss_reported = 752 [
+    (module_name) = "statsdsocket",
+    (module_name) = "statsd",
+    (module_name) = "statsdtest"
+  ];
+  optional TestGenericVendorAtomReported test_generic_vendor_atom_reported =
+      349999 [(android.os.statsd.module_name) = "generic-vendor-test"];
 }
 
 message TestExtensionAtomNestedMessage {
@@ -147,4 +152,12 @@ message StatsSocketLossReported {
     repeated int32 tags = 6;
 
     repeated int32 counts = 7;
+}
+
+/**
+ * Used for stats-log-api-gen tests
+ */
+message TestGenericVendorAtomReported {
+    optional string reverse_domain_name = 1;
+    optional int32 int_value = 2;
 }

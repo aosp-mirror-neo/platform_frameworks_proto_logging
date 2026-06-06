@@ -26,14 +26,125 @@ option java_package = "com.android.os.telephony";
 option java_multiple_files = true;
 
 extend Atom {
-    optional CellularRadioPowerStateChanged cellular_radio_power_state_changed = 713 [(module) = "telephony"];
-    optional EmergencyNumbersInfo emergency_numbers_info = 10180 [(module) = "telephony"];
-    optional DataNetworkValidation data_network_validation = 10207 [(module) = "telephony"];
-    optional DataRatStateChanged data_rat_state_changed = 854 [(module) = "telephony"];
-    optional ConnectedChannelChanged connected_channel_changed = 882 [(module) = "telephony"];
-    optional SmsOtpRedacted sms_otp_redacted = 1136 [(module) = "telephony"];
-    optional SmsOtpEvaluation sms_otp_evaluation = 1137 [(module) = "telephony"];
-    // 10208 is reserved due to removing the old atom.
+  optional CellularRadioPowerStateChanged cellular_radio_power_state_changed =
+      713 [(module_name) = "telephony"];
+  optional EmergencyNumbersInfo emergency_numbers_info = 10180
+      [(module_name) = "telephony"];
+  optional DataNetworkValidation data_network_validation = 10207
+      [(module_name) = "telephony"];
+  optional DataRatStateChanged data_rat_state_changed = 854
+      [(module_name) = "telephony"];
+  optional ConnectedChannelChanged connected_channel_changed = 882
+      [(module_name) = "telephony"];
+  optional SmsOtpRedacted sms_otp_redacted = 1136 [(module_name) = "telephony"];
+  optional SmsOtpEvaluation sms_otp_evaluation = 1137
+      [(module_name) = "telephony"];
+  optional CarrierPrivilegesReported carrier_privileges_reported = 1252
+      [(module_name) = "telephony"];
+  optional CarrierServiceConfigOverridesReported
+      carrier_service_config_overrides_reported = 1270
+      [(module_name) = "telephony"];
+  optional MessageUpgradeResolved message_upgrade_resolved = 1345
+    [(module_name) = "telephony"];
+  optional MessageUpgradeIntentCached message_upgrade_intent_cached = 1346
+    [(module_name) = "telephony"];
+  // 1348 reserved - MessagingReadRestrictionReported was removed.
+  optional StoredMessageSendRequested stored_message_send_requested = 1350
+    [(module_name) = "telephony"];
+  // 10208 is reserved due to removing the old atom.
+  optional MessagingDbOperationStats messaging_db_operation_stats = 1351
+      [(module_name) = "telephony"];
+  optional MessagingDbLockContentionStats messaging_db_lock_contention_stats = 1352
+      [(module_name) = "telephony"];
+  optional MessagingReadRestrictionInfo messaging_read_restriction_info
+       = 10273 [(module_name) = "telephony"];
+}
+
+message CarrierPrivilegesReported {
+    // The carrier id of the SIM.
+    optional int32 sim_carrier_id = 1;
+    // The number of packages granted carrier privileges by the SIM.
+    optional int32 sim_privileged_package_count = 2;
+    // The number of packages granted carrier privileges by device configuration.
+    optional int32 config_privileged_package_count = 3;
+}
+
+
+/**
+ *
+ * Logged from
+ * packages/services/Telephony/src/com/android/phone/CarrierConfigLoader.java
+ * Logs during phone event EVENT_CONNECTED_TO_CARRIER.
+ * Fires during device boot or sim card change for minority of users.
+ *
+ * Estimated Logging Rate:
+ * Peak: < 0.1 per device per day
+ */
+
+message CarrierServiceConfigOverridesReported {
+    // The carrier id of the SIM.
+    optional int32 carrier_id = 1;
+    // The package uid of the carrier service app attempting to override.
+    optional int32 carrier_service_package_uid = 2 [(is_uid) = true];
+    // The package uids of the apps which could receive extra privileges.
+    repeated int32 package_uids = 3 [(is_uid) = true];
+}
+
+/**
+ * Logs aggregated daily statistics for Messaging DB operations.
+ */
+message MessagingDbOperationStats {
+    enum Operation {
+        UNKNOWN_OP = 0;
+        QUERY = 1;
+        INSERT = 2;
+        UPDATE = 3;
+        DELETE = 4;
+        BULK_INSERT = 5;
+        BACKUP = 6;
+        RESTORE = 7;
+        OPEN_FILE = 8;
+    }
+    optional Operation operation = 1;
+
+    enum TargetUri {
+        UNKNOWN_URI = 0;
+        CONVERSATIONS = 1;
+        SMS = 2;
+        MMS = 3;
+        THREADS = 4;
+        THREAD_ID_RESOLUTION = 5;
+        PART = 6;
+    }
+    optional TargetUri target_uri = 2;
+
+    optional int32 min_latency_micros = 3 [(unit) = UNIT_MICROSECONDS];
+    optional int32 max_latency_micros = 4 [(unit) = UNIT_MICROSECONDS];
+    optional int32 avg_latency_micros = 5 [(unit) = UNIT_MICROSECONDS];
+    optional int32 total_operations = 6;
+    // Log the caller's package details to help debug SQLite Busy exceptions
+    optional string calling_package_name = 7;
+}
+
+/**
+ * Logs aggregated daily statistics for when a messaging database operation fails
+ * because the database is locked (SQLiteBusyException).
+ */
+message MessagingDbLockContentionStats {
+    optional MessagingDbOperationStats.Operation operation = 1;
+    optional MessagingDbOperationStats.TargetUri target_uri = 2;
+
+    // The package that was trying to access the DB and got the SQLiteBusyException
+    optional string victim_package_name = 3;
+
+    // The package(s) that were actively executing write operations at the exact time of the exception
+    optional string blocking_package_name = 4;
+
+    // Number of telephony provider processes running during the contention
+    optional int32 running_telephony_process_count = 5;
+
+    // Number of times this specific contention happened in the aggregation period
+    optional int32 count = 6;
 }
 
 message CellularRadioPowerStateChanged {
@@ -214,4 +325,129 @@ message SmsOtpEvaluation {
     optional android.telephony.SmsOtpRedactionAlgorithm redaction_algorithm = 3;
     // The place where redaction took place
     optional android.telephony.SmsOtpRedactionLocation redaction_location = 4;
+}
+
+/**
+ *
+ * Logged from
+ * opt/telephony/src/java/com/android/internal/telephony/SMSDispatcher.java and
+ * services/Mms/src/com/android/mms/service/MmsService.java
+ * When SMS/MMS are evaluated to see if an upgrade should be performed and either succeeds,
+ * fails, or skips the operation.
+ *
+ * Estimated Logging Rate:
+ * Peak: 1 time per SMS/MMS message per device
+ */
+message MessageUpgradeResolved {
+
+    // The entity that initiated the upgrade request
+    optional android.telephony.SourceType source_type = 1;
+
+    // The type of the original message attempting the upgrade
+    optional android.telephony.OriginalMessageType original_message_type = 2;
+
+    enum Status {
+        STATUS_UNKNOWN = 0;
+        // Feature not available or supported for this request
+        STATUS_NOT_SUPPORTED = 1;
+        // Upgrade was successful, and the intent was sent
+        STATUS_SUCCEEDED = 2;
+        // Upgrade was attempted but failed for some reason
+        STATUS_FAILED = 3;
+    }
+    // The outcome of the upgrade attempt
+    optional Status status = 3;
+
+    // Latency from the start of the upgrade check to this resolution event, in milliseconds.
+    optional int32 upgrade_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
+
+    // UID of the app package that is currently set as the default SMS role holder.
+    optional int32 default_sms_app_uid = 5 [(is_uid) = true];
+}
+
+/**
+ *
+ * Logged from
+ * base/telephony/java/android/telephony/MessageUpgradeWorker.java
+ * When a PendingIntent for a message upgrade request is added to the local cache,
+ * and subsequently when it is removed (either because it was successfully dispatched or
+ * evicted due to the cache reaching its size limit.
+ *
+ * Estimated Logging Rate:
+ * Peak: 2 times per SMS/MMS message per device (once on addition, once on removal).
+ */
+message MessageUpgradeIntentCached {
+    // The entity that initiated the upgrade request
+    optional android.telephony.SourceType source_type = 1;
+    // The type of the original message to upgrade
+    optional android.telephony.OriginalMessageType upgrade_type = 2;
+
+    enum CacheEvent {
+        CACHE_EVENT_UNKNOWN = 0;
+        // Intent was added to the cache
+        CACHE_EVENT_ADDED = 1;
+        // Intent was removed because it was successfully dispatched
+        CACHE_EVENT_REMOVED_DISPATCHED = 2;
+        // Intent was removed because the upgrade request was rejected or failed
+        CACHE_EVENT_REMOVED_REJECTED = 3;
+        // Intent was removed because the cache reached its size limit
+        CACHE_EVENT_REMOVED_EVICTED = 4;
+    }
+    // The lifecycle event being reported
+    optional CacheEvent cache_event = 3;
+
+    enum IntentType {
+        UPGRADE_INTENT_UNKNOWN = 0;
+        UPGRADE_INTENT_SENT = 1;
+        UPGRADE_INTENT_DELIVERY = 2;
+    }
+
+    // The type of the intent being reported
+    optional IntentType intent_type = 4;
+
+    // Time this intent spent in the cache, in milliseconds.
+    // Only populated if cache_event is a REMOVED state (DISPATCHED or EVICTED).
+    optional int32 time_in_cache_ms = 5 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ *
+ * Logged from
+ * packages/providers/TelephonyProvider/src/com/android/providers/telephony/SmsProvider.java
+ * packages/providers/TelephonyProvider/src/com/android/providers/telephony/MmsService.java
+ * The event count is aggregated for the combination of caller_uid, app_op_mode,
+ * message_type, and event_type over 24 hours.
+ *
+ * Estimated Logging Rate:
+ * Peak: 8 (2 message types * 4 event types) events per day per uid per device.
+ */
+message MessagingReadRestrictionInfo {
+    // The UID of the app package that is querying the database.
+    optional int32 caller_uid = 1 [(is_uid) = true];
+    // The content provider that reported the event.
+    optional android.telephony.ContentProvider content_provider = 2;
+    // The AppOp mode of the caller for READ_RESTRICTED_MESSAGES.
+    optional android.telephony.AppOpMode read_restricted_messages_app_op_mode = 3;
+    // The event type of the message being inserted or updated.
+    optional android.telephony.MessagingReadRestrictionEventType event_type = 4;
+    // The number of events that were reported in the last 24 hours for the
+    // combination of caller_uid, message_type, and event_type.
+    optional int32 count = 5;
+}
+
+/**
+ *
+ * Logged from
+ * base/telephony/java/android/telephony/SmsManager.java
+ * When one of sendStoredTextMessage or sendStoredMultipartTextMessage is called.
+ *
+ * Estimated Logging Rate:
+ * Peak: 1 time per SMS message.
+ */
+message StoredMessageSendRequested {
+    // The UID of the caller
+    optional int32 calling_uid = 1 [(is_uid) = true];
+
+    // The type of the message being sent (SMS or SMS_MULTIPART)
+    optional android.telephony.OriginalMessageType message_type = 2;
 }

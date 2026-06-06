@@ -10,8 +10,10 @@ option java_package = "com.android.os.art";
 option java_multiple_files = true;
 
 extend Atom {
-    optional BackgroundDexoptJobEnded background_dexopt_job_ended = 467 [(module) = "art"];
-    optional PreRebootDexoptJobEnded prereboot_dexopt_job_ended = 883 [(module) = "art"];
+  optional BackgroundDexoptJobEnded background_dexopt_job_ended = 467
+      [(module_name) = "art"];
+  optional PreRebootDexoptJobEnded prereboot_dexopt_job_ended = 883
+      [(module_name) = "art"];
 }
 
 /**
@@ -115,6 +117,18 @@ extend Atom {
     }
 
     optional Pass pass = 8;
+
+    // True if this run is the first run since boot, not counting cancelled runs.
+    optional bool is_first_run = 9;
+
+    // The latency of the job, in milliseconds, including time spent in sleep.
+    //
+    // This value is the elapsed time until the start time of this job run, from one of the
+    // following two events:
+    // 1. The completion time of the last finished (either completed or failed, not cancelled) run
+    //    since boot, if `is_first_run` is `false`.
+    // 2. The time the job was scheduled, if `is_first_run` is `true`.
+    optional int64 job_latency_ms = 10;
 }
 
 /**
@@ -138,6 +152,10 @@ message PreRebootDexoptJobEnded {
         // Package counts may or may not be available, depending on whether the
         // job was interrupted before or after the package scanning.
         STATUS_STARTED = 5;
+        // In the hybrid mode, the synchronous part of the job is finished, but the asynchronous
+        // part was scheduled and was never run before the reboot.
+        // Package counts are available.
+        STATUS_PARTIALLY_FINISHED = 9;
         // The job failed in an unexpected way.
         // Package counts may or may not be available, depending on whether the
         // job failed before or after the package scanning.
@@ -158,6 +176,7 @@ message PreRebootDexoptJobEnded {
         // The job was not scheduled because a job scheduler failure occurred.
         STATUS_NOT_SCHEDULED_JOB_SCHEDULER = 8;
     }
+
     optional Status status = 1;
 
     // Number of packages successfully optimized.
@@ -169,13 +188,16 @@ message PreRebootDexoptJobEnded {
     // Total number of packages scanned.
     optional int32 total_package_count = 5;
 
-    // Duration of the job run (delta between when then job is started and when
-    // the job is finished or failed), in milliseconds, in wall time.
+    // The cumulative time spent executing all runs within this job (sum of each run's duration), in
+    // milliseconds, in wall time.
     optional int64 job_duration_millis = 6;
-    // Latency of the job run (delta between when the job is scheduled and when
-    // the job is started the first time), in milliseconds.
+    // The latency of the asynchronous part of the job (the time elapsed between scheduling of the
+    // asynchronous part and the start of the first asynchronous run), in milliseconds.
     optional int64 job_latency_millis = 7;
-    // The number of times the job is run due to retries.
+    // The number of runs for this job, including the initial run and any subsequent retries (due to
+    // cancellations).
+    // For a hybrid job, this represents the initial synchronous run plus any additional
+    // asynchronous runs.
     optional int32 job_run_count = 10;
 
     // Number of packages that have Pre-reboot Dexopt artifacts before the
@@ -203,6 +225,7 @@ message PreRebootDexoptJobEnded {
         JOB_TYPE_OTA = 1;
         JOB_TYPE_MAINLINE = 2;
     }
+
     optional JobType job_type = 12;
 
     // The reason for the failure. Only applicable when `status` is `STATUS_FAILED`.
@@ -218,4 +241,51 @@ message PreRebootDexoptJobEnded {
     }
 
     optional FailureReason failure_reason = 13;
+
+    // The end status of Pre-reboot Dexopt artifacts.
+    enum ArtifactsEndStatus {
+        // Should not be used, not even in unexpected cases.
+        END_STATUS_UNSPECIFIED = 0;
+        // The artifacts were committed.
+        END_STATUS_COMMITTED = 1;
+        // Pre-reboot Dexopt was not enabled or enabled but not started, or artifacts were
+        // unexpectedly lost for whatever reason. Combine this with `status` to find out the exact
+        // case.
+        END_STATUS_MISSING = 2;
+        // Failed to check the status. Should normally not happen.
+        END_STATUS_ERROR = 3;
+        // The artifacts had not been committed within a configured period of time and were cleaned
+        // up.
+        END_STATUS_EXPIRED = 4;
+        // The artifacts were created for one update while the device applied (i.e., committed) a
+        // different update, so the artifacts were no longer relevant and were cleaned up.
+        END_STATUS_OBSOLETE = 5;
+        // The artifacts were created for one update while the device installed (i.e., staged) a
+        // different update, so the artifacts were no longer relevant and were cleaned up.
+        END_STATUS_SUPERSEDED = 6;
+    }
+
+    optional ArtifactsEndStatus artifacts_end_status = 14;
+
+    // The time elapsed in milliseconds between when the artifacts were created (typically when
+    // the job was started the first time) and when this atom was reported (typically when the
+    // artifacts were committed or cleaned up), or 0 if not applicable.
+    optional int64 artifacts_age_millis = 15;
+
+    // The synchronicity of the job.
+    enum JobSynchronicity {
+        // Should not be used, not even in unexpected cases.
+        JOB_SYNCHRONICITY_UNSPECIFIED = 0;
+        // The job was run synchronously. The call was blocked until the entire job was done.
+        JOB_SYNCHRONICITY_SYNC = 1;
+        // The job was run asynchronously, when the device was idle and charging and the battery was
+        // not low. The call was non-blocking.
+        JOB_SYNCHRONICITY_ASYNC = 2;
+        // The job was run synchronously for a period of time, and finished the rest of the work
+        // asynchronously, when the device was idle and charging and the battery was not low. The
+        // call was blocked until the synchronous phase was done.
+        JOB_SYNCHRONICITY_HYBRID = 3;
+    }
+
+    optional JobSynchronicity job_synchronicity = 16;
 }

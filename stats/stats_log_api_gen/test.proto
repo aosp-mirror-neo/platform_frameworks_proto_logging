@@ -129,13 +129,13 @@ message BadSkippedFieldMultiple {
     }
 }
 
-message BadAttributionNodePositionAtom {
+message AttributionNodeCustomPositionAtom {
   optional int32 field1 = 1;
   repeated android.os.statsd.AttributionNode attribution = 2;
 }
 
-message BadAttributionNodePosition {
-  oneof pushed { BadAttributionNodePositionAtom bad = 1; }
+message AttributionNodeCustomPosition {
+  oneof pushed { AttributionNodeCustomPositionAtom field1 = 1; }
 }
 
 message GoodEventWithBinaryFieldAtom {
@@ -308,12 +308,14 @@ message NoModuleAtom {
 
 message ModuleAtoms {
     oneof pushed {
-        ModuleOneAtom module_one_atom = 1 [(android.os.statsd.module) = "module1"];
-        ModuleTwoAtom module_two_atom = 2 [(android.os.statsd.module) = "module2"];
+        ModuleOneAtom module_one_atom = 1 [(android.os.statsd.module_name) = "module1"];
+        ModuleTwoAtom module_two_atom = 2 [(android.os.statsd.module_name) = "module2"];
         ModuleOneAndTwoAtom module_one_and_two_atom = 3 [
-                (android.os.statsd.module) = "module1", (android.os.statsd.module) = "module2"
+            (android.os.statsd.module_name) = "module1",
+            (android.os.statsd.module_name) = "module2"
         ];
         NoModuleAtom no_module_atom = 4;
+        ModuleOneAtom module_name_one_atom = 5 [(android.os.statsd.module_name) = "module1"];
     }
 }
 
@@ -331,6 +333,11 @@ message PushedAndPulledAtoms {
 message VendorAtoms {
     optional IntAtom pushed_atom_100000 = 100000;
     optional AnotherIntAtom pulled_atom_199999 = 199999;
+}
+
+message GenericVendorPulledAtom {
+  optional IntAtom pushed_atom_1 = 1;
+  optional AnotherIntAtom pulled_atom_350000 = 350000;
 }
 
 message GoodRestrictedAtoms {

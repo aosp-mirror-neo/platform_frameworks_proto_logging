@@ -22,6 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
+// Next ID: 2168
 enum Action {
 
     // Reserved for biometrics
@@ -2600,13 +2601,249 @@ enum Action {
     // Action: Measures the entire duration of the location fetch process, from start to finish.
     // CATEGORY: SETTINGS
     ACTION_TRANSIT_ONBOARDING_LOCATION_FETCH_LATENCY_TOTAL = 2110;
+
+    // ACTION: Settings > System -> Touchpad -> Use
+    // Tracks the package name of the app the user choose to launch with three finger tap
+    // CATEGORY: SETTINGS
+    ACTION_TOUCHPAD_THREE_FINGER_TAP_LAUNCHING_APP = 2111;
+
+    // ACTION: Settings > Network & internet > Airplane mode > Airplane mode sync toggle
+    //   SUBTYPE: 0 is off, 1 is on
+    // CATEGORY: SETTINGS
+    ACTION_AIRPLANE_MODE_SYNC_TOGGLE = 2112;
+
+    // ACTION: Settings > Parental controls > Manage your PIN
+    //                                      > Verify your email
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_VERIFY_RECOVERY_SUCCESS = 2113;
+
+    // ACTION: Settings > Parental controls > Controls for this phone Set up PIN
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_ADD_RECOVERY_ON_SETUP_SUCCESS = 2114;
+
+    // ACTION: Settings > Parental controls > Manage your PIN
+    //                                      > Add recovery email
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_ADD_RECOVERY_POST_SETUP_SUCCESS = 2115;
+
+    // ACTION: Settings -> System -> Reset Options -> Erase emoney services
+    // CATEGORY: SETTINGS
+    ACTION_ERASE_EMONEY_SERVICES = 2116;
+
+    // Custom tag to log the result of erasing emoney services
+    // CATEGORY: SETTINGS
+    ACTION_ERASE_EMONEY_SERVICES_RESULT = 2117;
+
+    // ACTION: Transit onboarding
+    // Tracks whether Maps background location is already enabled when the user
+    // starts the onboarding flow.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_BACKGROUND_LOCATION_INITIAL_ON = 2118;
+
+    // ACTION: Transit onboarding
+    // Tracks whether the location history is already enabled when the user
+    // starts the onboarding flow.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_LOCATION_HISTORY_INITIAL_ON = 2119;
+
+    // ACTION: Transit onboarding
+    // Tracks whether the Transit mode is already setup when the user starts
+    // the onboarding flow.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_INITIAL_SETUP = 2120;
+
+    // ACTION: Transit onboarding
+    // Tracks the count of DNS error retries.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_DNS_ERROR_RETRY = 2121;
+
+    // ACTION: Settings > System > Languages > System Languages > Move language up
+    // CATEGORY: SETTINGS
+    // OS: V
+    ACTION_MOVE_LANGUAGE_UP = 2122;
+
+    // ACTION: Settings > System > Languages > System Languages > Move language down
+    // CATEGORY: SETTINGS
+    // OS: V
+    ACTION_MOVE_LANGUAGE_DOWN = 2123;
+
+    // ACTION: Settings > System > Languages > System Languages > Move language to top
+    // CATEGORY: SETTINGS
+    // OS: V
+    ACTION_MOVE_LANGUAGE_TOP = 2124;
+
+    // ACTION: Settings > System > Languages > System Languages > Position of system language
+    // CATEGORY: SETTINGS
+    // OS: V
+    ACTION_GET_SYSTEM_LANGUAGE_POSITION = 2125;
+
+    // ACTION: Settings > System > Languages > System Languages > Size of language list
+    // CATEGORY: SETTINGS
+    // OS: V
+    ACTION_GET_LANGUAGE_LIST_SIZE = 2126;
+
+    // ACTION: Settings > Parental controls > Set up a parental controls PIN
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_SET_UP_PIN_ENTRY = 2127;
+
+    // ACTION: Settings > Parental controls > Enable supervision through
+    //         SetupSupervisionActivity
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_ENABLE_SUPERVISION = 2128;
+
+    // ACTION: Log which application the user used to complete the onboarding flow.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_COMPLETE_ENTRY_SOURCE = 2129;
+
+    // ACTION: Settings > Parental controls > Manage your PIN
+    //                                      > Delete PIN & turn off controls option
+    // Tracks when a user only has platform supervision enabled and can only
+    // disable supervision due to other users on the device requiring the
+    // platform credential.
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_MULTIPLE_USERS_DISABLE_SUPERVISION = 2130;
+
+    // ACTION: Settings > Parental controls > Manage your PIN
+    //                                      > Delete PIN option
+    // Tracks when a user has multiple providers and confirms the dialog to
+    // delete the platform credential.
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_MULTIPLE_PROVIDERS_DELETE_PIN = 2131;
+
+    // ACTION: TRANSIT onboarding > Introduction > Set home & work locations
+    //         > Confirm location settings > Set up Transit mode
+    // Tracks the user's sound setting when exiting the page
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_SOUND_EXIT = 2132;
+
+    // ACTION: TRANSIT onboarding > Introduction > Set home & work locations
+    //         > Confirm location settings > Set up Transit mode
+    // Tracks the user's bluetooth setting when exiting the page
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_BLUETOOTH_EXIT = 2133;
+
+    // ACTION: Settings > System > Reset Options
+    //         > Erase all data (factory reset) > Erase emoney services
+    // CATEGORY: SETTINGS
+    ACTION_FACTORY_RESET_ERASE_EMONEY_SERVICES = 2134;
+
+    // Custom tag to log the result of erasing emoney services
+    // in factory reset flow
+    // CATEGORY: SETTINGS
+    ACTION_FACTORY_RESET_ERASE_EMONEY_SERVICES_RESULT = 2135;
+
+    // ACTION: User added the Satellite Quick Settings tile
+    // CATEGORY: SETTINGS
+    QS_SATELLITE_TILE_ADDED = 2136;
+
+    // ACTION: User removed the Satellite Quick Settings tile
+    // CATEGORY: SETTINGS
+    QS_SATELLITE_TILE_REMOVED = 2137;
+
+    // ACTION: A notification prompting the user to add the satellite tile was shown
+    // CATEGORY: SETTINGS
+    ACTION_SATELLITE_NOTIFICATION_SHOWN = 2138;
+
+    // ACTION: User clicked 'Add Tile' from the satellite onboarding notification
+    // CATEGORY: SETTINGS
+    ACTION_SATELLITE_NOTIFICATION_ADD_TILE = 2139;
+
+    // ACTION: User clicked a satellite-enabled app from the landing page app list
+    // CATEGORY: SETTINGS
+    ACTION_SATELLITE_APP_CLICK = 2140;
+
+    // ACTION: User clicked 'Try a demo' on the satellite landing page
+    // CATEGORY: SETTINGS
+    ACTION_SATELLITE_DEMO_CLICK = 2141;
+
+    // ACTION: Logged when the satellite landing page loads, indicating the variant
+    // CATEGORY: SETTINGS
+    // SUBTYPE: 1 for NB-NTN, 2 for LTE
+    ACTION_SATELLITE_LANDING_PAGE_VARIANT = 2142;
+
+    // ACTION: Dream reordered by drag-and-drop
+    // CATEGORY: SETTINGS
+    ACTION_DREAM_MOVE_ORDER = 2143;
+
+    // ACTION: Settings > Parental controls > Set up PIN through
+    //         SetupSupervisionActivity
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_PIN_SET_UP = 2144;
+
+    // ACTION: Settings > Parental controls > Set up PIN through
+    //         SetupSupervisionActivity > Skip recovery info setup
+    // CATEGORY: SETTINGS
+    ACTION_SUPERVISION_SKIP_PIN_RECOVERY = 2152;
+
+    // ACTION: Settings > Battery > Battery usage >
+    //         BatteryAdvancedInfoDialog > Click button
+    // CATEGORY: SETTINGS
+    ACTION_DIALOG_BATTERY_ADVANCED_INFO = 2153;
+
+    // ACTION: Settings > Battery > Battery usage >
+    //         BatteryAdvancedInfoSettings > Main toggle
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_SETTINGS = 2154;
+
+    // Custom tag to log the when battery usage chart is on hold.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_USAGE_CHART_ON_HOLD = 2155;
+
+    // Custom tag to log the start of the connection to the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_START_CONNECTION = 2156;
+
+    // Custom tag to log the successful connection to the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_CONNECTED = 2157;
+
+    // Custom tag to log the failed connection to the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_CONNECTION_FAILED = 2158;
+
+    // Custom tag to log the start of the pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_START_PRE_CHECK = 2159;
+
+    // Custom tag to log the successful pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PRE_CHECK_SUCCESS = 2160;
+
+    // Custom tag to log the updating pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PRE_CHECK_UPDATING = 2161;
+
+    // Custom tag to log the failed pre check for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PRE_CHECK_FAILED = 2162;
+
+    // Custom tag to log the start of the request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_START_REQUEST = 2163;
+
+    // Custom tag to log the successful request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_REQUEST_SUCCESS = 2164;
+
+    // Custom tag to log the failed request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_REQUEST_FAILED = 2165;
+
+    // Custom tag to log the when battery advanced info is on hold.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_ON_HOLD = 2166;
+
+    // Custom tag to log the failed process request for the battery advanced info.
+    // CATEGORY: SETTINGS
+    ACTION_BATTERY_ADVANCED_INFO_PROCESS_REQUEST_FAILED = 2167;
 }
 
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
+// Next ID: 2220
 enum PageId {
-    reserved 2123 to 2130;
+    reserved 2123 to 2130, 2185, 2205;
 
     // Unknown page. Should not be used in production code.
     PAGE_UNKNOWN = 0;
@@ -2747,6 +2984,21 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: 6.0
     DATE_TIME = 38;
+
+    // OPEN: Settings > Date & time > Home time zone
+    // CATEGORY: SETTINGS
+    // OS: D
+    DATE_TIME_HOME_TIME_ZONE = 2199;
+
+    // OPEN: Settings > Date & time > Time format
+    // CATEGORY: SETTINGS
+    // OS: C
+    DATE_TIME_TIME_FORMAT = 2202;
+
+    // OPEN: Settings > Date & time > Notifications
+    // CATEGORY: SETTINGS
+    // OS: C
+    DATE_TIME_NOTIFICATIONS = 2203;
 
     // OPEN: Settings > Developer options
     // CATEGORY: SETTINGS
@@ -4055,7 +4307,7 @@ enum PageId {
     // OS: Q
     FACE = 1511;
 
-   // OPEN: Settings > Acessibility > HearingAid pairing instructions dialog
+    // OPEN: Settings > Acessibility > HearingAid pairing instructions dialog
     // CATEGORY: SETTINGS
     // OS: Q
     DIALOG_ACCESSIBILITY_HEARINGAID = 1512;
@@ -6074,6 +6326,14 @@ enum PageId {
     // CATEGORY: SETTINGS
     SUPERVISION_WEB_CONTENT_FILTERS = 2174;
 
+    // Settings > Parental controls > Web content filters > Websites - On x apps
+    // CATEGORY: SETTINGS
+    SUPERVISION_WEB_CONTENT_FILTERS_BROWSER_SUPPORTED_APPS = 2186;
+
+    // Settings > Parental controls > Web content filters > Search results - On x apps
+    // CATEGORY: SETTINGS
+    SUPERVISION_WEB_CONTENT_FILTERS_SEARCH_SUPPORTED_APPS = 2187;
+
     // OPEN: Settings > Display > HDR brightness
     // CATEGORY: SETTINGS
     HDR_BRIGHTNESS_SETTINGS = 2175;
@@ -6090,6 +6350,152 @@ enum PageId {
     // OPEN: Settings > System -> Mouse
     // CATEGORY: SETTINGS
     ACTION_CORNERS = 2178;
+
+    // Settings > Parental controls > App store filters
+    // CATEGORY: SETTINGS
+    SUPERVISION_APP_STORE_FILTERS = 2179;
+
+    // OPEN: Settings > Accessibility > Hearing devices > Send feedback (when user uses ASHA type hearing aids)
+    // CATEGORY: SETTINGS
+    // OS: B
+    ACCESSIBILITY_HEARING_DEVICES_ASHA_FEEDBACK = 2180;
+
+    // OPEN: Settings > Accessibility > Hearing devices > Send feedback (when user uses HAP type hearing aids)
+    // CATEGORY: SETTINGS
+    // OS: B
+    ACCESSIBILITY_HEARING_DEVICES_HAP_FEEDBACK = 2181;
+
+    // Settings > Connected Device > External displays
+    // CATEGORY: SETTINGS
+    SETTINGS_EXTERNAL_DISPLAY_CATEGORY = 2182;
+
+    // Settings > Accounts and backup
+    // CATEGORY: SETTINGS
+    ACCOUNTS_AND_BACKUP = 2183;
+
+    // OPEN: Settings > Network & internet > Airplane mode
+    // CATEGORY: SETTINGS
+    AIRPLANE_MODE_SETTINGS = 2184;
+
+    // OPEN: Settings > System > Multi user > User > Delete user
+    // OPEN: Settings > System > Multi user > User > Make this user an admin (off)
+    // CATEGORY: SETTINGS
+    DIALOG_CANNOT_REMOVE_LAST_ADMIN_USER = 2188;
+
+    // OPEN: Settings > Accessibility > System controls > Power button ends call
+    // CATEGORY: SETTINGS
+    ACTION_POWER_BUTTON_ENDS_CALL = 2189;
+
+    // OPEN: Settings > Connected devices > Device > Game Controller Settings
+    // CATEGORY: SETTINGS
+    SETTINGS_GAME_CONTROLLER = 2190;
+
+    // OPEN: SUW Welcome screen > Accessibility > Vision Settings > Color inversion
+    // CATEGORY: SETTINGS
+    SUW_ACCESSIBILITY_TOGGLE_SCREEN_COLOR_INVERSION = 2191;
+
+    // OPEN: Settings > Device
+    // CATEGORY: SETTINGS
+    SETTINGS_DEVICE_CATEGORY = 2192;
+
+    // OPEN: Intent: android.settings.VPN_APP_EXCLUSION_SETTINGS
+    // CATEGORY: SETTINGS
+    VPN_APP_EXCLUSION = 2193;
+
+    // OPEN: Settings > Network & internet > Mobile network security
+    // CATEGORY: SETTINGS
+    DIALOG_NETWORK_PROTECTION = 2194;
+
+    // OPEN: Settings > System > Light Animations
+    // CATEGORY: SETTINGS
+    LIGHT_ANIMATIONS_FRAGMENT = 2195;
+
+    // OPEN: Settings > Security and privacy > More security and privacy > Protect SIM card
+    // CATEGORY: Settings
+    AUTOMATIC_SIM_PIN_MANAGEMENT = 2196;
+
+    // OPEN: Satellite Quick Settings Tile (clicked) > Satellite Landing Page
+    // CATEGORY: SETTINGS
+    SATELLITE_LANDING_PAGE = 2197;
+
+    // ACTION: Settings > Sound & vibration > Assistant Volume
+    // CATEGORY: SETTINGS
+    ACTION_ASSISTANT_VOLUME = 2198;
+
+    // OPEN: Settings > Network & Internet > Internet
+    // CATEGORY: SETTINGS
+    TROUBLESHOOTING_WIFI_SELECTION = 2200;
+
+    // OPEN: Settings > Network & Internet > Internet
+    // CATEGORY: SETTINGS
+    TROUBLESHOOTING_WIFI_AUTO_CONNECTION = 2201;
+
+    // OPEN: Settings > Connected devices > USB > (click on the USB device in the connected devices list)
+    // CATEGORY: SETTINGS
+    // OS: C
+    USB_DEVICE_DETAILS_PAGE = 2204;
+
+    // OPEN: Settings > Developer options > Bluetooth
+    // CATEGORY: SETTINGS
+    DEVELOPMENT_BLUETOOTH = 2206;
+
+    // OPEN: Settings > Notifications > Notification intelligence
+    // CATEGORY: SETTINGS
+    NOTIFICATION_INTELLIGENCE = 2207;
+
+    // OPEN: Settings > Notifications > Notification intelligence > Notification organizer
+    // CATEGORY: SETTINGS
+    NOTIFICATION_ORGANIZER = 2208;
+
+    // OPEN: Settings > Notifications > Notification intelligence > Highlight notifications
+    // CATEGORY: SETTINGS
+    NOTIFICATION_SYSTEM_HIGHLIGHT = 2209;
+
+    // Action: Settings > Sound & vibration > Vibration & haptics > Keyboard vibration intensity
+    // VALUE: vibration intensity
+    // OS: W
+    ACTION_KEYBOARD_VIBRATION_INTENSITY_CHANGED = 2210;
+
+    // Settings > Parental controls > App limits
+    // CATEGORY: SETTINGS
+    SUPERVISION_MANAGE_ALL_APPS = 2211;
+
+    // OPEN: Settings > Security & Privacy > More security & privacy > Android OS Verification
+    // CATEGORY: SETTINGS
+    // OS: C
+    ANDROID_OS_VERIFICATION = 2212;
+
+    // OPEN: Settings > Battery > Battery usage > BatteryAdvancedInfoSettings
+    // CATEGORY: SETTINGS
+    // OS: C
+    BATTERY_ADVANCED_INFO_SETTINGS = 2213;
+
+    // OPEN: Settings > System > Contextual Cursor
+    // CATEGORY: SETTINGS
+    // OS: W
+    CONTEXTUAL_CURSOR_SETTINGS = 2214;
+
+    // Action: Settings > Battery > Battery usage > Periodic Job load slot database
+    // CATEGORY: SETTINGS
+    // OS: C
+    ACTION_BATTERY_USAGE_PERIODIC_JOB_LOAD_SLOTS_DB = 2215;
+
+    // Action: Settings > Battery > Battery usage > Periodic Job re-calculate
+    // CATEGORY: SETTINGS
+    // OS: C
+    ACTION_BATTERY_USAGE_PERIODIC_JOB_RECALCULATE_SLOTS = 2216;
+
+    // OPEN: Settings > Bluetooth > Select Device > Pair Device Confirmation
+    DIALOG_BLUETOOTH_DEVICE_TYPE = 2217;
+
+    // OPEN: Settings > Parental controls > App limits > App limit editor
+    // CATEGORY: SETTINGS
+    SUPERVISION_APP_LIMIT_EDITOR = 2218;
+
+    // OPEN: Settings > Security & Privacy > Privacy > App Lock
+    // CATEGORY: SETTINGS
+    // OS: CQPR2
+    APP_LOCK_SETTINGS = 2219;
 }
 
 // Battery Saver schedule types.
@@ -6200,6 +6606,10 @@ enum OnboardingScreen {
     SCREEN_CONFIRMATION = 4;
     SCREEN_CAPYBARA_EDUCATION = 5;
     SCREEN_CAPYBARA_SCANNER = 6;
+    SCREEN_CHOOSE_LOCK_GENERIC = 7;
+    SCREEN_CHOOSE_LOCK_PATTERN = 8;
+    SCREEN_CHOOSE_LOCK_PASSWORD = 9;
+    SCREEN_CHOOSE_LOCK_PIN = 10;
 }
 
 // Actions during the biometrics onboarding flow
@@ -6221,4 +6631,49 @@ enum OnboardingAction {
     ACTION_FACE_SKIP_LOCK_SCREEN_OFF = 14;
     ACTION_FACE_ENROLL_TRY_AGAIN = 15;
     ACTION_FACE_TRY_FAST_ENROLL = 16;
+    ACTION_OK = 17;
+    ACTION_CLEAR = 18;
+    ACTION_CONFIRM = 19;
+    ACTION_CHOOSE_LOCK_NONE = 20;
+    ACTION_CHOOSE_LOCK_SWIPE = 21;
+    ACTION_CHOOSE_LOCK_PATTERN = 22;
+    ACTION_CHOOSE_LOCK_PIN = 23;
+    ACTION_CHOOSE_LOCK_PASSWORD = 24;
+    ACTION_SCREEN_LOCK_OPTION_DIALOG_SHOWN = 25;
+    ACTION_SCREEN_LOCK_OPTION_DIALOG_CANCEL = 26;
+    ACTION_MAKE_PATTERN_VISIBLE_ON = 27;
+    ACTION_MAKE_PATTERN_VISIBLE_OFF = 28;
+    ACTION_LOCK_AFTER_SCREEN_TIMEOUT = 29;
+    ACTION_POWER_BTN_INSTANT_LOCKS_ON = 30;
+    ACTION_POWER_BTN_INSTANT_LOCKS_OFF = 31;
+    ACTION_ENHANCED_PIN_PRIVACY_ON = 32;
+    ACTION_ENHANCED_PIN_PRIVACY_OFF = 33;
+    ACTION_AUTO_CONFIRM_UNLOCK_ON = 34;
+    ACTION_AUTO_CONFIRM_UNLOCK_OFF = 35;
+    ACTION_SKIP_DIALOG_SKIP = 36;
+    ACTION_SKIP_DIALOG_CANCEL = 37;
+    ACTION_REMOVE_LOCK_DIALOG_SHOWN = 38;
+    ACTION_REMOVE_LOCK_DIALOG_OK = 39;
+    ACTION_REMOVE_LOCK_DIALOG_CANCEL = 40;
+    ACTION_FIRST_CHOICE_VALID = 41;
+    ACTION_FIRST_CHOICE_INVALID = 42;
+    ACTION_CHOICE_TOO_SHORT = 43;
+    ACTION_CHOICE_CONFIRMED = 44;
+    ACTION_CHOICE_CONFIRM_WRONG = 45;
+}
+
+// Settings AppFunction identifiers
+enum AppFunctionIdentifier {
+  UNKNOWN_APP_FUNCTION = 0;
+  APP_FUNCTION_GET_UNCATEGORIZED = 1;
+  APP_FUNCTION_GET_STORAGE = 2;
+  APP_FUNCTION_GET_BATTERY = 3;
+  APP_FUNCTION_GET_MOBILE_DATA = 4;
+  APP_FUNCTION_GET_NOTIFICATIONS = 5;
+  APP_FUNCTION_GET_APPS = 6;
+  APP_FUNCTION_GET_METADATA = 7;
+  APP_FUNCTION_SET_DEVICE_STATE = 8;
+  APP_FUNCTION_ADJUST_DEVICE_STATE_BY_PERCENTAGE = 9;
+  APP_FUNCTION_OFFSET_DEVICE_STATE_BY_VALUE = 10;
+  APP_FUNCTION_GET_DEVICE_STATE = 11;
 }

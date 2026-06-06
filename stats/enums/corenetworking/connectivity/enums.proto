@@ -124,6 +124,44 @@ enum TerribleErrorType {
   TYPE_TETHER_WIFIP2P_TYPE_MISMATCH = 13;
   // Indicate Wi-Fi report firmware support APF version 0.
   TYPE_WIFI_REPORT_APF_VERSION_ZERO = 14;
+  // Indicate BPF shim not initialized, it should be kernel uapi bug mentioned in b/438099891.
+  TYPE_BPF_COORDINATOR_SHIM_INIT_ERROR = 15;
+  // Indicate an unexpected reflection error occurred in specifier redaction methods (e.g.
+  // redact(long) and getApplicationRedactions()).
+  TYPE_SPECIFIER_REDACTION_REFLECTION_ERROR = 16;
+  // Indicates IP address unexpectedly still remains in LinkProperties when
+  // entering IpClient#ClearingIpAddressesState. The only way this can happen
+  // is an RTM_NEWADDR message was processed by IpClient in the brief window
+  // between the LinkProperties reset in the IpClient#StoppedState and the
+  // transition to this state. This enum tracks how often this rare race
+  // condition occurs.
+  TYPE_IP_ADDRESS_LEFT_IN_LINKPROPERTIES = 17;
+  // Indicate BPF UBSAN kernel bug mentioned in b/240347583
+  TYPE_BPF_UBSAN_KERNEL_BUG_ERROR = 18;
+  // Indicates there were too many active low power standby ports.
+  TYPE_TOO_MANY_LOW_POWER_STANDBY_PORTS = 19;
+  // Indicate invalid network permission is sent to netd
+  TYPE_INVALID_NET_PERM_SENT_TO_NETD = 20;
+  // Failed to read network stats from storage.
+  TYPE_NETWORK_STATS_READ_ERROR = 21;
+  // Failed to write network stats to storage.
+  TYPE_NETWORK_STATS_WRITE_ERROR = 22;
+  // Failed to remove UID stats from storage.
+  TYPE_NETWORK_STATS_REMOVE_UID_ERROR = 23;
+  // Failed to remove old data from network stats storage.
+  TYPE_NETWORK_STATS_REMOVE_DATA_ERROR = 24;
+  // Failed to create persistent counters for FastDataInput feature.
+  TYPE_NETWORK_STATS_FAST_DATA_INPUT_COUNTERS_CREATE_ERROR = 25;
+  // Failed to read persistent counters for FastDataInput feature.
+  TYPE_NETWORK_STATS_FAST_DATA_INPUT_COUNTERS_READ_ERROR = 26;
+  // Failed to load collection for FastDataInput feature.
+  TYPE_NETWORK_STATS_FAST_DATA_INPUT_COLLECTION_LOAD_ERROR = 27;
+  // Failed to update persistent counters for FastDataInput feature.
+  TYPE_NETWORK_STATS_FAST_DATA_INPUT_COUNTERS_UPDATE_ERROR = 28;
+  // Failed to read legacy stats for data migration.
+  TYPE_NETWORK_STATS_LEGACY_STATS_READ_ERROR = 29;
+  // Comparison between imported and legacy stats failed.
+  TYPE_NETWORK_STATS_COMPARISON_ERROR = 30;
 }
 
 // Type of critical bytes event.
@@ -147,6 +185,64 @@ enum CriticalCountsEventType {
   CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_LOST_ACCESS = 2;
   // Counts QUIC connection closures when the socket is destroyed.
   CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_SOCKET_DESTROY = 3;
+  // Counts the number of app ids with permission UNINSTALLED sent to netd.
+  CRITICAL_COUNTS_EVENT_TYPE_NETD_SET_PERMISSION_UNINSTALLED = 4;
+  // Counts the number of app ids with permission NONE sent to netd.
+  CRITICAL_COUNTS_EVENT_TYPE_NETD_SET_PERMISSION_NONE = 5;
+  // Counts the number of app ids with permission INTERNET sent to netd.
+  CRITICAL_COUNTS_EVENT_TYPE_NETD_SET_PERMISSION_INTERNET = 6;
+  // Counts the number of app ids with permission UPDATE_DEVICE_STATS sent to netd.
+  CRITICAL_COUNTS_EVENT_TYPE_NETD_SET_PERMISSION_UPDATE_DEVICE_STATS = 7;
+  // Counts the number of times the long-deprecated requestRouteToHost* methods succeeded.
+  CRITICAL_COUNTS_EVENT_TYPE_REQUESTROUTETOHOST_OK = 8;
+  // Counts the number of times the long-deprecated requestRouteToHost* methods fails.
+  CRITICAL_COUNTS_EVENT_TYPE_REQUESTROUTETOHOST_FAIL = 9;
+  // Counts the number of times captive portal app is not found by NetworkMonitor.
+  CRITICAL_COUNTS_EVENT_TYPE_CAPTIVE_APP_NOT_FOUND = 10;
+  // The NsdManager picker sent back a service type with invalid format
+  CRITICAL_COUNTS_EVENT_TYPE_INVALID_SERVICE_TYPE_FROM_NSD_PICKER = 11;
+  // Counts the number of times an app accessed the local network.
+  CRITICAL_COUNTS_EVENT_TYPE_LOCAL_NETWORK_ACCESS = 12;
+  // Counts the number of times the notification for private DNS broken is shown.
+  CRITICAL_COUNTS_EVENT_TYPE_PRIVATE_DNS_BROKEN_NOTIFICATION = 13;
+  // Persisted network stats history contains negative values.
+  CRITICAL_COUNTS_EVENT_TYPE_NETWORK_STATS_NEGATIVE_HISTORY_ERROR = 14;
+  // NetworkMonitor entered EvaluatingBandwidthState.
+  CRITICAL_COUNTS_EVENT_TYPE_NETWORK_MONITOR_ENTER_EVALUATING_BANDWIDTH = 15;
+  // DHCPv4 client quit early.
+  CRITICAL_COUNTS_EVENT_TYPE_DHCP_CLIENT_EARLY_QUIT = 16;
+  // DHCPv6 client quit early.
+  CRITICAL_COUNTS_EVENT_TYPE_DHCP6_CLIENT_EARLY_QUIT = 17;
+  // BPF map update failed with ENOMEM for LNP net trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_NET_ENOMEM = 18;
+  // BPF map update failed with ENOSPC for LNP net trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_NET_ENOSPC = 19;
+  // BPF map update failed with ENOSPC for LNP host trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_HOST_ENOSPC = 20;
+  // BPF map update failed with an error other than ENOMEM or ENOSPC for LNP net trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_NET_ERROR = 21;
+  // BPF map update failed with an error other than ENOMEM or ENOSPC for LNP host trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_HOST_ERROR = 22;
+  // BPF map update failed with ENOMEM for LNP host trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_HOST_ENOMEM = 23;
+  // BPF map update succeeded for LNP net trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_NET_OK = 24;
+  // BPF map update succeeded for LNP host trie map
+  CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_HOST_OK = 25;
+}
+
+// Type of critical duration event.
+enum CriticalDurationEventType {
+  CRITICAL_DURATION_EVENT_TYPE_UNKNOWN = 0;
+  // Total BPF objects loaded time in milliseconds.
+  CRITICAL_DURATION_EVENT_TYPE_BPF_TOTAL_OBJECTS_LOAD_TIME_MILLISECONDS = 1;
+  // Total duration in milliseconds that a OTT call app was active for slicing.
+  CRITICAL_DURATION_EVENT_TYPE_OTT_SESSION_DURATION_MS = 2;
+  // Total duration of the ConnectivityService#systemReady.
+  CRITICAL_DURATION_EVENT_TYPE_CONNECTIVITY_SYSTEM_READY_TOTAL_MS = 3;
+  // Duration ConnectivityService#systemReady was blocked waiting for
+  // handler processing (e.g., PermissionMonitor initialization).
+  CRITICAL_DURATION_EVENT_TYPE_CONNECTIVITY_SYSTEM_READY_BLOCKED_MS = 4;
 }
 
 // Type of NetworkRequest. See android.net.NetworkRequest.
@@ -159,4 +255,46 @@ enum NetworkRequestType {
     NETWORK_REQUEST_TYPE_TRACK_SYSTEM_DEFAULT =5;
     NETWORK_REQUEST_TYPE_LISTEN_FOR_BEST = 6;
     NETWORK_REQUEST_TYPE_RESERVATION = 7;
+}
+
+enum LoopbackAccessResult {
+    LOOPBACK_ACCESS_RESULT_UNSPECIFIED = 0;
+    LOOPBACK_ACCESS_RESULT_ALLOWED = 1;
+    LOOPBACK_ACCESS_RESULT_BLOCKED = 2;
+}
+
+// Result of an HTTPS endpoint query.
+enum HttpsEndpointResult {
+  HTTPS_ENDPOINT_RESULT_UNKNOWN = 0;
+  // A/AAAA/HTTPS records all successfully returned with no errors
+  HTTPS_ENDPOINT_RESULT_SUCCESS = 1;
+  HTTPS_ENDPOINT_RESULT_FAILURE = 2;
+  // Only A/AAAA records were returned, no valid HTTPS records returned
+  HTTPS_ENDPOINT_RESULT_ONLY_ADDRESS_RECORDS = 3;
+}
+
+// Failure reason of an HTTPS endpoint query.
+enum HttpsEndpointFailureReason {
+  HTTPS_ENDPOINT_FAILURE_REASON_UNSPECIFIED = 0;
+  HTTPS_ENDPOINT_FAILURE_REASON_PARSE_EXCEPTION = 1;
+  HTTPS_ENDPOINT_FAILURE_REASON_UNKNOWN_HOST = 2;
+  HTTPS_ENDPOINT_FAILURE_REASON_UNEXPECTED_ANSWER_TYPE = 3;
+  // User cancellation signal was triggered.
+  HTTPS_ENDPOINT_FAILURE_REASON_USER_CANCELLATION = 4;
+  // DnsResolver itself timed out with ETIMEDOUT.
+  HTTPS_ENDPOINT_FAILURE_REASON_RECORD_TIMEOUT = 5;
+  // Multi-CDN case where HTTPS RR domains don't match A/AAAA domains.
+  HTTPS_ENDPOINT_FAILURE_REASON_MISMATCHED_DOMAIN = 6;
+  // onError() was called.
+  HTTPS_ENDPOINT_FAILURE_REASON_FATAL_ERROR = 7;
+}
+
+// Special non-fatal response conditions from an HTTPS endpoint query.
+// i.e. if the server response has errors that still allows for a successful user callback.
+enum HttpsEndpointResponseFlag {
+  HTTPS_ENDPOINT_RESPONSE_FLAG_UNSPECIFIED = 0;
+  // If the target query count reached, even if not all address info was received.
+  HTTPS_ENDPOINT_RESPONSE_FLAG_NOT_ENOUGH_ADDRESS_INFO = 1;        // 1 << 0
+  // If the HTTPS record was missing mandatory keys and was filtered out.
+  HTTPS_ENDPOINT_RESPONSE_FLAG_MISSING_MANDATORY_KEYS = 2;         // 1 << 1
 }

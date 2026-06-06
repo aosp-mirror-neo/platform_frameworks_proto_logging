@@ -32,26 +32,35 @@ option java_multiple_files = true;
  */
 
 extend Atom {
-  optional  WearSetupWizardDeviceStatusReported wear_setup_wizard_device_status_reported
-    = 953 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardPairingCompleted wear_setup_wizard_pairing_completed
-    = 954 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardConnectionEstablished wear_setup_wizard_connection_established
-    = 955 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardCheckinCompleted wear_setup_wizard_checkin_completed
-    = 956 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardCompanionTimeReported wear_setup_wizard_companion_time_reported
-    = 957 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardStatusReported wear_setup_wizard_status_reported
-    = 958 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardHeartbeatReported wear_setup_wizard_heartbeat_reported
-    = 959 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardFrpTriggered wear_setup_wizard_frp_triggered
-    = 960 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardSystemUpdateTriggered wear_setup_wizard_system_update_triggered
-    = 961 [(module) = "wear_setupwizard"];
-  optional  WearSetupWizardPhoneSwitchTriggered wear_setup_wizard_phone_switch_triggered
-    = 962 [(module) = "wear_setupwizard"];
+  optional WearSetupWizardDeviceStatusReported
+      wear_setup_wizard_device_status_reported = 953
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardPairingCompleted wear_setup_wizard_pairing_completed =
+      954 [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardConnectionEstablished
+      wear_setup_wizard_connection_established = 955
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardCheckinCompleted wear_setup_wizard_checkin_completed =
+      956 [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardCompanionTimeReported
+      wear_setup_wizard_companion_time_reported = 957
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardStatusReported wear_setup_wizard_status_reported = 958
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardHeartbeatReported
+      wear_setup_wizard_heartbeat_reported = 959
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardFrpTriggered wear_setup_wizard_frp_triggered = 960
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardSystemUpdateTriggered
+      wear_setup_wizard_system_update_triggered = 961
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardPhoneSwitchTriggered
+      wear_setup_wizard_phone_switch_triggered = 962
+      [(module_name) = "wear_setupwizard"];
+  optional WearSetupWizardBlockingAppUpdateResultReported
+      wear_setup_wizard_blocking_app_update_result_reported = 1227
+      [(module_name) = "wear_setupwizard"];
 }
 
 /**
@@ -106,6 +115,9 @@ message WearSetupWizardConnectionEstablished {
   // Connection status between watch and companion
   // either NOT_ESTABLISHED (comms in progress) or ESTABLISHED
   optional com.google.android.clockwork.setup.ConnectionStatus connection_status = 1;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 2;
 }
 
 /**
@@ -118,6 +130,9 @@ message WearSetupWizardCheckinCompleted {
   // Watch checkin status
   // either NOT_COMPLETED (checkin in progress) or COMPLETED
   optional com.google.android.clockwork.setup.CheckinStatus checkin_status = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -129,6 +144,9 @@ message WearSetupWizardCompanionTimeReported {
 
   // Watch current time expressed in ms
   optional int64 watch_time_ms = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -142,6 +160,9 @@ message WearSetupWizardStatusReported {
   // Status of the message sent or received
   // Refer to frameworks/proto_logging/stats/atoms/wear/setupwizard atoms.proto file for possible message status types
   optional com.google.android.clockwork.setup.MessageStatus message_status = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -156,6 +177,9 @@ message WearSetupWizardHeartbeatReported {
   // Either REQUEST, RESPONSE, or UNSUPPORTED_COMMAND
   optional com.google.android.clockwork.setup.HeartbeatMessageType
     heartbeat_message_type = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }
 
 /**
@@ -169,6 +193,9 @@ message WearSetupWizardFrpTriggered {
   // Statuses encountered during FRP
   // Refer to frameworks/proto_logging/stats/atoms/wear/setupwizard atoms.proto file for possible frp status types
   optional com.google.android.clockwork.setup.FrpStatus frp_status = 1;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 2;
 }
 
 /**
@@ -189,6 +216,9 @@ message WearSetupWizardSystemUpdateTriggered {
   // either NOT_COMPLETED (system update in progress) or COMPLETED
   optional com.google.android.clockwork.setup.SystemUpdateProgressStatus
     system_update_progress_status = 3;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 4;
 }
 
 /**
@@ -210,4 +240,16 @@ message WearSetupWizardPhoneSwitchTriggered {
   // Either ANDROID_TO_ANDROID, IOS_TO_ANDROID, or IOS_TO_IOS
   optional com.google.android.clockwork.setup.PhoneSwitchingCompanionOsTypeChange
     phone_switching_companion_os_type_change = 3;
+}
+
+// Atom to log the result of the blocking app update flow during setup.
+message WearSetupWizardBlockingAppUpdateResultReported {
+  // The final state of the blocking app update process.
+  optional com.google.android.clockwork.setup.BlockingAppUpdateFinalStatus status = 1;
+
+  // The type of exception that occurred outside of Play Services.
+  optional com.google.android.clockwork.setup.BlockingAppUpdateExceptionType exception_type = 2;
+
+  // The setup session UUID
+  optional string setup_session_uuid = 3;
 }

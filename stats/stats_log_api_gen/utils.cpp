@@ -16,10 +16,12 @@
 
 #include "utils.h"
 
+#include <inttypes.h>
 #include <stdio.h>
 
 #include <algorithm>
 #include <cctype>
+#include <cstdint>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -27,6 +29,7 @@
 #include <map>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "Collation.h"
@@ -152,6 +155,23 @@ static int write_java_histogram_helper(FILE* out, const string& atomName, const 
     return errorCount;
 }
 
+static void write_header_histogram_sources(FILE* out, const Atoms& atoms, bool includeExtraSrcs) {
+    const bool hasHistograms = has_histograms(atoms.decls);
+    if (includeExtraSrcs) {
+#ifdef CC_INCLUDE_HDRS_DIR
+        const vector<string> excludeList =
+                hasHistograms ? vector<string>{} : vector<string>{HISTOGRAM_STEM};
+        write_cc_srcs_classes(out, CC_INCLUDE_HDRS_DIR, excludeList);
+#endif
+    } else if (hasHistograms) {
+        fprintf(out, "using namespace android::util::statslogapigen;\n\n");
+    }
+
+    if (hasHistograms) {
+        write_native_histogram_helper_declarations(out, atoms.decls);
+    }
+}
+
 static int write_src_header(FILE* out, const fs::path& filePath) {
     ifstream fileStream(filePath);
     if (!fileStream.is_open()) {
@@ -220,6 +240,39 @@ static int write_srcs_bodies(FILE* out, const char* path, int indent,
     }
 
     return errors;
+}
+
+static int write_cpp_sources(FILE* out, const Atoms& atoms, const string& cppNamespace,
+                             bool includeExtraSrcs) {
+    const bool hasHistograms = has_histograms(atoms.decls);
+#ifdef CC_INCLUDE_SRCS_DIR
+    const vector<string> excludeList =
+            hasHistograms ? vector<string>{} : vector<string>{HISTOGRAM_STEM};
+    if (includeExtraSrcs) {
+        write_srcs_header(out, CC_INCLUDE_SRCS_DIR, excludeList);
+    }
+#endif
+
+    write_namespace(out, cppNamespace);
+
+    int ret = 0;
+#ifdef CC_INCLUDE_SRCS_DIR
+    if (includeExtraSrcs) {
+        ret = write_cc_srcs_classes(out, CC_INCLUDE_SRCS_DIR, excludeList);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+#endif
+
+    // Write histogram helper definitions if any histogram annotations are present.
+    if (hasHistograms) {
+        ret = write_native_histogram_helper_definitions(out, atoms.decls);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    return ret;
 }
 
 static bool make_java_class_static(string& line) {
@@ -360,6 +413,74 @@ string snake_to_pascal(const string& snake) {
     return pascal;
 }
 
+vector<AtomField> get_enum_fields(const AtomDecl& atomDecl) {
+    vector<AtomField> enum_fields;
+    for (const auto& field : atomDecl.fields) {
+        if (field.javaType == JAVA_TYPE_ENUM || field.javaType == JAVA_TYPE_ENUM_ARRAY) {
+            enum_fields.push_back(field);
+        }
+    }
+    return enum_fields;
+}
+
+int get_enum_types(const AtomDecl& atomDecl, map<string, AtomField>& enums) {
+    for (const auto& field : get_enum_fields(atomDecl)) {
+        // There might be N fields with the same enum type
+        // avoid duplication definitions
+        const auto& result = enums.insert(std::make_pair(field.enumTypeName, field));
+        if (!result.second) {
+            // test if fully qualified name is also the same
+            const auto& existingEnumTypeNameFull = result.first->second.enumTypeNameFull;
+            if (existingEnumTypeNameFull != field.enumTypeNameFull) {
+                fprintf(stderr, "Duplicated enum type name detected %s vs %s\n",
+                        existingEnumTypeNameFull.c_str(), field.enumTypeNameFull.c_str());
+                fprintf(stderr,
+                        "Unsupported fully qualified type names generation. "
+                        "Vote up for http://b/460830603\n");
+                return 1;
+            }
+            continue;
+        };
+    }
+    return 0;
+}
+
+string to_cpp_typesafe_name(const AtomField& field) {
+    switch (field.javaType) {
+        case JAVA_TYPE_BOOLEAN:
+            return "bool";
+        case JAVA_TYPE_INT:
+            return "int32_t";
+        case JAVA_TYPE_ENUM:
+            return field.enumTypeName;
+        case JAVA_TYPE_LONG:
+            return "int64_t";
+        case JAVA_TYPE_FLOAT:
+            return "float";
+        case JAVA_TYPE_DOUBLE:
+            return "double";
+        case JAVA_TYPE_STRING:
+            return "std::string";
+        case JAVA_TYPE_BYTE_ARRAY:
+        case JAVA_TYPE_BOOLEAN_ARRAY:
+            return "std::vector<uint8_t>";
+        case JAVA_TYPE_INT_ARRAY:
+            return "std::vector<int32_t>";
+        case JAVA_TYPE_ENUM_ARRAY:
+            return "std::vector<" + field.enumTypeName + ">";
+        case JAVA_TYPE_LONG_ARRAY:
+            return "std::vector<int64_t>";
+        case JAVA_TYPE_FLOAT_ARRAY:
+            return "std::vector<float>";
+        case JAVA_TYPE_STRING_ARRAY:
+            return "std::vector<std::string>";
+        case JAVA_TYPE_DOUBLE_ARRAY:
+            return "std::vector<double>";
+        default:
+            return "UNKNOWN";
+    }
+}
+
 const char* cpp_type_name(java_type_t type, bool isVendorAtomLogging) {
     switch (type) {
         case JAVA_TYPE_BOOLEAN:
@@ -454,6 +575,15 @@ static bool contains_repeated_field(const vector<java_type_t>& signature) {
     return false;
 }
 
+bool contains_repeated_field(const vector<AtomField>& atomFields) {
+    for (const auto& field : atomFields) {
+        if (is_repeated_field(field.javaType)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool is_primitive_field(java_type_t type) {
     switch (type) {
         case JAVA_TYPE_BOOLEAN:
@@ -473,7 +603,7 @@ bool is_primitive_field(java_type_t type) {
 void write_namespace(FILE* out, const string& cppNamespaces) {
     const vector<string> cppNamespaceVec = Split(cppNamespaces, ",");
     for (const string& cppNamespace : cppNamespaceVec) {
-        fprintf(out, "namespace %s {\n", cppNamespace.c_str());
+        fprintf(out, "namespace %s {\n\n", cppNamespace.c_str());
     }
 }
 
@@ -547,6 +677,46 @@ void write_native_atom_constants(FILE* out, const Atoms& atoms, const AtomDecl& 
     fprintf(out, "\n");
 }
 
+// Writes the default value for a field, handling C++ vs Java specifics.
+// Returns 0 on success, 1 on error.
+int write_field_default_value(FILE* out, const AtomField& field, bool isJava) {
+    if (field.defaultValue.index() == 0) {
+        if (!isJava) {  // C++ requires explicit default initialization for some types.
+            fprintf(out, " = {}");
+        }
+        return 0;
+    }
+
+    fprintf(out, " = ");
+    if (get_if<string>(&field.defaultValue) != nullptr) {
+        fprintf(out, "\"%s\"", get<string>(field.defaultValue).c_str());
+    } else if (get_if<bool>(&field.defaultValue) != nullptr) {
+        fprintf(out, "%s", get<bool>(field.defaultValue) ? "true" : "false");
+    } else if (get_if<int32_t>(&field.defaultValue) != nullptr) {
+        fprintf(out, "%d", get<int32_t>(field.defaultValue));
+    } else if (get_if<int64_t>(&field.defaultValue) != nullptr) {
+        if (isJava) {
+            fprintf(out, "%" PRId64 "L", get<int64_t>(field.defaultValue));
+        } else {
+            fprintf(out, "%" PRId64, get<int64_t>(field.defaultValue));
+        }
+    } else if (get_if<float>(&field.defaultValue) != nullptr) {
+        fprintf(out, "%ff", get<float>(field.defaultValue));
+    } else if (get_if<AtomField::EnumValueConst>(&field.defaultValue) != nullptr) {
+        if (isJava) {
+            fprintf(out, "%s", get<AtomField::EnumValueConst>(field.defaultValue).name.c_str());
+        } else {
+            fprintf(out, "%s::%s", to_cpp_typesafe_name(field).c_str(),
+                    get<AtomField::EnumValueConst>(field.defaultValue).name.c_str());
+        }
+    } else {
+        fprintf(stderr, "[WARN] Unsupported default value type (%d)\n",
+                static_cast<int>(field.defaultValue.index()));
+        return 1;
+    }
+    return 0;
+}
+
 void write_native_atom_enums(FILE* out, const Atoms& atoms) {
     // Print constants for the enum values.
     fprintf(out, "//\n");
@@ -572,10 +742,94 @@ void write_native_atom_enums(FILE* out, const Atoms& atoms) {
     }
 }
 
+static int write_native_atom_enums_typesafe(FILE* out, const AtomDecl& atomFields) {
+    map<string, AtomField> enums;
+    if (get_enum_types(atomFields, enums) != 0) {
+        return 1;
+    }
+
+    for (const auto& [_, field] : enums) {
+        fprintf(out, "  enum %s {\n", field.enumTypeName.c_str());
+        size_t i = 0;
+        for (const auto& [val, name] : field.enumValues) {
+            fprintf(out, "    %s = %d", make_constant_name(name).c_str(), val);
+            char const* const comma = (i == field.enumValues.size() - 1) ? "" : ",";
+            fprintf(out, "%s\n", comma);
+            i++;
+        }
+
+        fprintf(out, "  };\n\n");
+    }
+    return 0;
+}
+
+int write_native_atom_types(FILE* out, const Atoms& atoms, const char* pushedApiName,
+                            bool includeFields) {
+    for (const auto& atomDecl : atoms.decls) {
+        // skip struct definition if no fields needed and no enums
+        if (!includeFields && get_enum_fields(*atomDecl).empty()) {
+            continue;
+        }
+
+        if (includeFields && pushedApiName != nullptr) {
+            // generate usage comments only when there is going to be a generated API for
+            // the atom struct
+            if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
+                fprintf(out, "// Usage: %s(const %s& atom);\n", pushedApiName,
+                        atomDecl->message.c_str());
+            } else {
+                fprintf(out,
+                        "// Usage: addAStatsEvent(AStatsEventList* pulled_data, const %s& atom);\n",
+                        atomDecl->message.c_str());
+            }
+        }
+
+        fprintf(out, "struct %s final {\n", atomDecl->message.c_str());
+
+        // write enum definitions
+        if (write_native_atom_enums_typesafe(out, *atomDecl) != 0) {
+            return 1;
+        }
+
+        // write fields
+        for (const auto& field : atomDecl->fields) {
+            if (field.javaType == JAVA_TYPE_ATTRIBUTION_CHAIN) {
+                fprintf(out, "  std::vector<AttributionNode> %s;\n", field.name.c_str());
+            } else {
+                // printing field type & its name
+                fprintf(out, "  %s %s", to_cpp_typesafe_name(field).c_str(), field.name.c_str());
+
+                // printing field default value if provided & supported
+                if (write_field_default_value(out, field, false /* isJava */) != 0) {
+                    return 1;
+                }
+                fprintf(out, ";\n");
+            }
+        }
+
+        fprintf(out, "  constexpr static int kAtomId = %d;\n", static_cast<int>(atomDecl->code));
+
+        fprintf(out, "  constexpr static int kFieldsCount = %d;\n",
+                static_cast<int>(atomDecl->fields.size()));
+
+        if (includeFields && pushedApiName != nullptr &&
+            string(pushedApiName) == "createVendorAtom" && atomDecl->atomType == ATOM_TYPE_PUSHED) {
+            fprintf(out, "\n");
+            fprintf(out,
+                    "  static std::optional<%s> fromVendorAtom(const "
+                    "::aidl::android::frameworks::stats::VendorAtom& atom);\n",
+                    atomDecl->message.c_str());
+        }
+
+        fprintf(out, "};\n\n");
+    }
+    return 0;
+}
+
 void write_native_method_signature(FILE* out, const string& signaturePrefix,
-                                          const vector<java_type_t>& signature,
-                                          const AtomDecl& attributionDecl, const string& closer,
-                                          bool isVendorAtomLogging) {
+                                   const vector<java_type_t>& signature,
+                                   const AtomDecl& attributionDecl, const string& closer,
+                                   bool isVendorAtomLogging) {
     fprintf(out, "%sint32_t code", signaturePrefix.c_str());
     int argIndex = 1;
     for (vector<java_type_t>::const_iterator arg = signature.begin(); arg != signature.end();
@@ -605,54 +859,68 @@ void write_native_method_signature(FILE* out, const string& signaturePrefix,
 }
 
 void write_native_method_header(FILE* out, const string& methodName,
-                                       const SignatureInfoMap& signatureInfoMap,
-                                       const AtomDecl& attributionDecl,
-                                       bool isVendorAtomLogging) {
+                                const SignatureInfoMap& signatureInfoMap,
+                                const AtomDecl& attributionDecl, bool isVendorAtomLogging) {
     for (const auto& [signature, _] : signatureInfoMap) {
-        string closer = contains_repeated_field(signature) ?
-                            "\n__INTRODUCED_IN(__ANDROID_API_T__);" : ";";
+        const string closer =
+                contains_repeated_field(signature) ? "\n__INTRODUCED_IN(__ANDROID_API_T__);" : ";";
         write_native_method_signature(out, methodName, signature, attributionDecl, closer,
                                       isVendorAtomLogging);
     }
 }
 
-void write_native_header_preamble(FILE* out, const string& cppNamespace, bool includePull,
-                                  bool includeHistogram, bool bootstrap, bool isVendorAtomLogging) {
+void write_native_header_preamble(FILE* out, const Atoms& atoms, const string& cppNamespace,
+                                  InterfaceApi interfaceApi, bool includeExtraSrcs) {
+    const bool includePull =
+            !atoms.pulledAtomsSignatureInfoMap.empty() && interfaceApi != InterfaceApi::BOOTSTRAP;
+    const bool includeHistogram = has_histograms(atoms.decls);
+
     // Print prelude
     fprintf(out, "// This file is autogenerated\n");
     fprintf(out, "\n");
     fprintf(out, "#pragma once\n");
     fprintf(out, "\n");
-    fprintf(out, "#include <stdint.h>\n");
-    fprintf(out, "#include <vector>\n");
-    fprintf(out, "#include <map>\n");
-    fprintf(out, "#include <set>\n");
-    fprintf(out, "#include <memory>\n");
-    if (includePull) {
-        fprintf(out, "#include <stats_pull_atom_callback.h>\n");
+
+    if (interfaceApi != InterfaceApi::VENDOR) {
+        fprintf(out, "#include <stdint.h>\n");
+        fprintf(out, "#include <vector>\n");
+        fprintf(out, "#include <map>\n");
+        fprintf(out, "#include <set>\n");
+        fprintf(out, "#include <memory>\n");
+        if (includePull) {
+            fprintf(out, "#include <stats_pull_atom_callback.h>\n");
+        }
     }
 
+    switch (interfaceApi) {
+        case InterfaceApi::PLATFORM:
+            fprintf(out, "#include <stddef.h>\n");
+            fprintf(out, "\n");
+            fprintf(out, "#ifndef __ANDROID_API_T__\n");
+            fprintf(out, "#define __ANDROID_API_T__ 33\n");
+            fprintf(out, "#endif\n");
+            fprintf(out, "#ifndef __INTRODUCED_IN\n");
+            fprintf(out, "#define __INTRODUCED_IN(api_level)\n");
+            fprintf(out, "#endif\n");
+            break;
+        case InterfaceApi::VENDOR:
+            fprintf(out, "#include <aidl/android/frameworks/stats/VendorAtom.h>\n");
+            fprintf(out, "#include <optional>\n");
+            break;
+        default:
+            break;
+    }
+
+    if (includeExtraSrcs) {  // Inline headers from CC_INCLUDE_HDRS_DIR like StatsHistogram.h
 #ifdef CC_INCLUDE_HDRS_DIR
-    const vector<string> excludeList =
-            includeHistogram ? vector<string>{} : vector<string>{HISTOGRAM_STEM};
-    write_srcs_header(out, CC_INCLUDE_HDRS_DIR, excludeList);
-#else
-    (void)includeHistogram;  // suppress unused parameter error
+        const vector<string> excludeList =
+                includeHistogram ? vector<string>{} : vector<string>{HISTOGRAM_STEM};
+        write_srcs_header(out, CC_INCLUDE_HDRS_DIR, excludeList);
 #endif
+    } else if (includeHistogram) {  // StatsHistogram is linked via a lib.
+        fprintf(out, "#include <StatsHistogram.h>\n");
+    }
 
-    if (isVendorAtomLogging) {
-        fprintf(out, "#include <aidl/android/frameworks/stats/VendorAtom.h>\n");
-    }
-    if (!bootstrap && !isVendorAtomLogging) {
-        fprintf(out, "#include <stddef.h>\n");
-        fprintf(out, "\n");
-        fprintf(out, "#ifndef __ANDROID_API_T__\n");
-        fprintf(out, "#define __ANDROID_API_T__ 33\n");
-        fprintf(out, "#endif\n");
-        fprintf(out, "#ifndef __INTRODUCED_IN\n");
-        fprintf(out, "#define __INTRODUCED_IN(api_level)\n");
-        fprintf(out, "#endif\n");
-    }
     fprintf(out, "\n");
 
     write_namespace(out, cppNamespace);
@@ -660,15 +928,64 @@ void write_native_header_preamble(FILE* out, const string& cppNamespace, bool in
     fprintf(out, "/*\n");
     fprintf(out, " * API For logging statistics events.\n");
     fprintf(out, " */\n");
-    fprintf(out, "\n");
+
+    write_header_histogram_sources(out, atoms, includeExtraSrcs);
 }
 
 void write_native_header_epilogue(FILE* out, const string& cppNamespace) {
     write_closing_namespace(out, cppNamespace);
 }
 
+int write_native_source_preamble(FILE* out, const Atoms& atoms, const string& importHeader,
+                                 const int minApiLevel, const string& cppNamespace,
+                                 InterfaceApi interfaceApi, bool includeExtraSrcs) {
+    // Print prelude
+    fprintf(out, "// This file is autogenerated\n");
+    fprintf(out, "\n");
+
+    fprintf(out, "#include <%s>\n", importHeader.c_str());
+    switch (interfaceApi) {
+        case InterfaceApi::PLATFORM:
+            if (minApiLevel == API_Q) {
+                fprintf(out, "#include <StatsEventCompat.h>\n");
+            } else {
+                fprintf(out, "#include <stats_event.h>\n");
+            }
+
+            if (minApiLevel > API_R) {
+                fprintf(out, "#include <stats_annotations.h>\n");
+            }
+
+            if (minApiLevel > API_Q && !atoms.pulledAtomsSignatureInfoMap.empty()) {
+                fprintf(out, "#include <stats_pull_atom_callback.h>\n");
+            }
+            break;
+        case InterfaceApi::BOOTSTRAP:
+            fprintf(out, "#include <StatsBootstrapAtomClient.h>\n");
+            fprintf(out, "#include <android/os/StatsBootstrapAtom.h>\n");
+            fprintf(out, "#include <utils/String16.h>\n");
+            break;
+        case InterfaceApi::VENDOR:
+            fprintf(out, "#include <aidl/android/frameworks/stats/VendorAtom.h>\n\n");
+
+            fprintf(out, "using namespace aidl::android::frameworks::stats;\n");
+            fprintf(out, "using std::make_optional;\n");
+            fprintf(out, "using std::optional;\n");
+            fprintf(out, "using std::vector;\n");
+            fprintf(out, "using std::string;\n\n");
+
+            break;
+        default:
+            fprintf(stderr, "Encountered unsupported InterfaceApi (%d)",
+                    static_cast<int>(interfaceApi));
+            return 1;
+    }
+
+    return write_cpp_sources(out, atoms, cppNamespace, includeExtraSrcs);
+}
+
 // Java
-void write_java_atom_codes(FILE* out, const Atoms& atoms) {
+void write_java_atom_codes(FILE* out, const Atoms& atoms, const bool supportWorkSource) {
     fprintf(out, "    // Constants for atom codes.\n");
 
     std::map<int, AtomDeclSet::const_iterator> atom_code_to_non_chained_decl_map;
@@ -681,10 +998,15 @@ void write_java_atom_codes(FILE* out, const Atoms& atoms) {
         fprintf(out, "\n");
         fprintf(out, "    /**\n");
         fprintf(out, "     * %s %s<br>\n", (*atomIt)->message.c_str(), (*atomIt)->name.c_str());
-        write_java_usage(out, "write", constant, **atomIt);
+        write_java_usage(out, "write", constant, **atomIt, /*supportWorkSource=*/false);
+        if (supportWorkSource) {
+            write_java_usage(out, "write", constant, **atomIt,
+                             /*supportWorkSource=*/true);
+        }
         auto non_chained_decl = atom_code_to_non_chained_decl_map.find((*atomIt)->code);
         if (non_chained_decl != atom_code_to_non_chained_decl_map.end()) {
-            write_java_usage(out, "write_non_chained", constant, **(non_chained_decl->second));
+            write_java_usage(out, "write_non_chained", constant, **(non_chained_decl->second),
+                             /*supportWorkSource=*/false);
         }
         fprintf(out, "     */\n");
         fprintf(out, "    public static final int %s = %d;\n", constant.c_str(), (*atomIt)->code);
@@ -737,13 +1059,17 @@ int write_java_method_signature(FILE* out, const vector<java_type_t>& signature,
 }
 
 void write_java_usage(FILE* out, const string& method_name, const string& atom_code_name,
-                      const AtomDecl& atom) {
+                      const AtomDecl& atom, const bool supportWorkSource) {
     fprintf(out, "     * Usage: StatsLog.%s(StatsLog.%s", method_name.c_str(),
             atom_code_name.c_str());
     for (vector<AtomField>::const_iterator field = atom.fields.begin(); field != atom.fields.end();
          field++) {
         if (field->javaType == JAVA_TYPE_ATTRIBUTION_CHAIN) {
-            fprintf(out, ", android.os.WorkSource workSource");
+            if (supportWorkSource) {
+                fprintf(out, ", android.os.WorkSource workSource");
+            } else {
+                fprintf(out, ", int[] uid, java.lang.String[] tag");
+            }
         } else if (field->javaType == JAVA_TYPE_BYTE_ARRAY) {
             fprintf(out, ", byte[] %s", field->name.c_str());
         } else {
@@ -898,20 +1224,18 @@ int get_max_requires_api_level(int minApiLevel, const AtomDeclSet* atomDeclSet,
     return 0;
 }
 
-AtomDeclSet get_annotations(int argIndex,
-                            const FieldNumberToAtomDeclSet& fieldNumberToAtomDeclSet) {
-    const FieldNumberToAtomDeclSet::const_iterator fieldNumberToAtomDeclSetIt =
-            fieldNumberToAtomDeclSet.find(argIndex);
-    if (fieldNumberToAtomDeclSet.end() == fieldNumberToAtomDeclSetIt) {
-        return AtomDeclSet();
-    }
-    return fieldNumberToAtomDeclSetIt->second;
-}
-
 bool has_histograms(const AtomDeclSet& decls) {
-    return std::find_if_not(decls.begin(), decls.end(), [](shared_ptr<AtomDecl> decl) {
+    return std::find_if_not(decls.begin(), decls.end(), [](const shared_ptr<AtomDecl>& decl) {
                return decl->fieldNameToHistBinOption.empty();
            }) != decls.end();
+}
+
+bool has_attribution_node(const AtomDeclSet& decls) {
+    return std::any_of(decls.cbegin(), decls.cend(), [](const shared_ptr<AtomDecl>& decl) {
+        return std::any_of(decl->fields.cbegin(), decl->fields.cend(), [](const AtomField& field) {
+            return field.javaType == JAVA_TYPE_ATTRIBUTION_CHAIN;
+        });
+    });
 }
 
 void write_native_histogram_helper_declarations(FILE* out, const AtomDeclSet& atomDeclSet) {
@@ -967,6 +1291,15 @@ int write_java_histogram_helpers(FILE* out, const AtomDeclSet& atomDeclSet,
         }
     }
     return errors;
+}
+
+string replace_all(string str, const string& from, const string& to) {
+    size_t start = 0;
+    while ((start = str.find(from, start)) != string::npos) {
+        str.replace(start, from.length(), to);
+        start += to.length();
+    }
+    return str;
 }
 
 }  // namespace stats_log_api_gen

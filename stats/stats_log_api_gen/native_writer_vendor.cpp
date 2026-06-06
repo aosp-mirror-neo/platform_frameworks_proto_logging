@@ -18,7 +18,6 @@
 
 #include <stdio.h>
 
-#include <set>
 #include <string>
 #include <vector>
 
@@ -29,6 +28,10 @@ namespace android {
 namespace stats_log_api_gen {
 
 using std::string;
+
+static int fieldNumberToValueIndex(int fieldNumber) {
+    return fieldNumber - 2;
+}
 
 static void write_native_vendor_annotation_header(FILE* out, const string& annotationName,
                                                   const char* indent) {
@@ -45,7 +48,7 @@ static void write_native_vendor_annotation_footer(FILE* out, const char* indent)
 static void write_native_vendor_annotation_int(FILE* out, const string& annotationName, int value,
                                                const char* indent) {
     write_native_vendor_annotation_header(out, annotationName, indent);
-    fprintf(out, "%sannotation.value.set<AnnotationValue::intValue>(%d);\n", indent, value);
+    fprintf(out, "%s    annotation.value.set<AnnotationValue::intValue>(%d);\n", indent, value);
     write_native_vendor_annotation_footer(out, indent);
 }
 
@@ -53,7 +56,7 @@ static void write_native_vendor_annotation_int_constant(FILE* out, const string&
                                                         const string& constantName,
                                                         const char* indent) {
     write_native_vendor_annotation_header(out, annotationName, indent);
-    fprintf(out, "%sannotation.value.set<AnnotationValue::intValue>(%s);\n", indent,
+    fprintf(out, "%s    annotation.value.set<AnnotationValue::intValue>(%s);\n", indent,
             constantName.c_str());
     write_native_vendor_annotation_footer(out, indent);
 }
@@ -61,12 +64,66 @@ static void write_native_vendor_annotation_int_constant(FILE* out, const string&
 static void write_native_vendor_annotation_bool(FILE* out, const string& annotationName, bool value,
                                                 const char* indent) {
     write_native_vendor_annotation_header(out, annotationName, indent);
-    fprintf(out, "%sannotation.value.set<AnnotationValue::boolValue>(%s);\n", indent,
+    fprintf(out, "%s    annotation.value.set<AnnotationValue::boolValue>(%s);\n", indent,
             value ? "true" : "false");
     write_native_vendor_annotation_footer(out, indent);
 }
 
-static void write_native_annotations_vendor_for_field(FILE* out, int argIndex,
+/**
+ * Writes field annotations
+ */
+static void write_field_annotations(FILE* out, const AnnotationSet& annotations,
+                                    const char* fieldName, const char* indent) {
+    static const map<AnnotationId, AnnotationStruct>& ANNOTATION_ID_CONSTANTS =
+            get_annotation_id_constants(ANNOTATION_CONSTANT_NAME_VENDOR_NATIVE_PREFIX);
+
+    int resetState = -1;
+    int defaultState = -1;
+
+    for (const shared_ptr<Annotation>& annotation : annotations) {
+        const AnnotationStruct& annotationConstant =
+                ANNOTATION_ID_CONSTANTS.at(annotation->annotationId);
+        switch (annotation->type) {
+            case ANNOTATION_TYPE_INT:
+                switch (annotation->annotationId) {
+                    case ANNOTATION_ID_TRIGGER_STATE_RESET:
+                        resetState = annotation->value.intValue;
+                        break;
+                    case ANNOTATION_ID_DEFAULT_STATE:
+                        defaultState = annotation->value.intValue;
+                        break;
+                    case ANNOTATION_ID_RESTRICTION_CATEGORY:
+                        write_native_vendor_annotation_int_constant(
+                                out, annotationConstant.name,
+                                get_restriction_category_str(annotation->value.intValue), indent);
+                        break;
+                    default:
+                        write_native_vendor_annotation_int(out, annotationConstant.name,
+                                                           annotation->value.intValue, indent);
+                        break;
+                }
+                break;
+            case ANNOTATION_TYPE_BOOL:
+                write_native_vendor_annotation_bool(out, annotationConstant.name,
+                                                    annotation->value.boolValue, indent);
+                break;
+            default:
+                break;
+        }
+    }
+
+    if (defaultState != -1 && resetState != -1) {
+        const string nextIndentString = string(indent) + "    ";
+        const char* nextIndent = nextIndentString.c_str();
+        const AnnotationStruct& annotationConstant =
+                ANNOTATION_ID_CONSTANTS.at(ANNOTATION_ID_TRIGGER_STATE_RESET);
+        fprintf(out, "%sif (static_cast<int32_t>(%s) == %d) {\n", indent, fieldName, resetState);
+        write_native_vendor_annotation_int(out, annotationConstant.name, defaultState, nextIndent);
+        fprintf(out, "%s}\n", indent);
+    }
+}
+
+static void write_native_annotations_vendor_for_field(FILE* out, int fieldIndex,
                                                       const AtomDeclSet& atomDeclSet) {
     if (atomDeclSet.empty()) {
         return;
@@ -76,65 +133,23 @@ static void write_native_annotations_vendor_for_field(FILE* out, int argIndex,
     const char* indent2 = "        ";
     const char* indent3 = "            ";
 
-    const int valueIndex = argIndex - 2;
-
-    const map<AnnotationId, AnnotationStruct>& ANNOTATION_ID_CONSTANTS =
-            get_annotation_id_constants(ANNOTATION_CONSTANT_NAME_VENDOR_NATIVE_PREFIX);
+    const int valueIndex = fieldNumberToValueIndex(fieldIndex);
 
     for (const shared_ptr<AtomDecl>& atomDecl : atomDeclSet) {
         const string atomConstant = make_constant_name(atomDecl->name);
         fprintf(out, "%sif (%s == code) {\n", indent, atomConstant.c_str());
 
-        if (argIndex == ATOM_ID_FIELD_NUMBER) {
+        if (fieldIndex == ATOM_ID_FIELD_NUMBER) {
             fprintf(out, "%sstd::vector<std::optional<Annotation>> annotations;\n", indent2);
         } else {
             fprintf(out, "%sstd::vector<Annotation> annotations;\n", indent2);
         }
 
-        const AnnotationSet& annotations = atomDecl->fieldNumberToAnnotations.at(argIndex);
-        int resetState = -1;
-        int defaultState = -1;
-        for (const shared_ptr<Annotation>& annotation : annotations) {
-            const AnnotationStruct& annotationConstant =
-                    ANNOTATION_ID_CONSTANTS.at(annotation->annotationId);
-            switch (annotation->type) {
-                case ANNOTATION_TYPE_INT:
-                    if (ANNOTATION_ID_TRIGGER_STATE_RESET == annotation->annotationId) {
-                        resetState = annotation->value.intValue;
-                    } else if (ANNOTATION_ID_DEFAULT_STATE == annotation->annotationId) {
-                        defaultState = annotation->value.intValue;
-                    } else if (ANNOTATION_ID_RESTRICTION_CATEGORY == annotation->annotationId) {
-                        fprintf(out, "%s{\n", indent2);
-                        write_native_vendor_annotation_int_constant(
-                                out, annotationConstant.name,
-                                get_restriction_category_str(annotation->value.intValue), indent3);
-                        fprintf(out, "%s}\n", indent2);
-                    } else {
-                        fprintf(out, "%s{\n", indent2);
-                        write_native_vendor_annotation_int(out, annotationConstant.name,
-                                                           annotation->value.intValue, indent3);
-                        fprintf(out, "%s}\n", indent2);
-                    }
-                    break;
-                case ANNOTATION_TYPE_BOOL:
-                    fprintf(out, "%s{\n", indent2);
-                    write_native_vendor_annotation_bool(out, annotationConstant.name,
-                                                        annotation->value.boolValue, indent3);
-                    fprintf(out, "%s}\n", indent2);
-                    break;
-                default:
-                    break;
-            }
-        }
-        if (defaultState != -1 && resetState != -1) {
-            const AnnotationStruct& annotationConstant =
-                    ANNOTATION_ID_CONSTANTS.at(ANNOTATION_ID_TRIGGER_STATE_RESET);
-            fprintf(out, "%sif (arg%d == %d) {\n", indent2, argIndex, resetState);
-            write_native_vendor_annotation_int(out, annotationConstant.name, defaultState, indent3);
-            fprintf(out, "%s}\n", indent2);
-        }
+        const string fieldName = string("arg") + std::to_string(fieldIndex);
+        const AnnotationSet& annotations = atomDecl->fieldNumberToAnnotations.at(fieldIndex);
+        write_field_annotations(out, annotations, fieldName.c_str(), indent2);
 
-        if (argIndex == ATOM_ID_FIELD_NUMBER) {
+        if (fieldIndex == ATOM_ID_FIELD_NUMBER) {
             fprintf(out, "%satomAnnotations = std::move(annotations);\n", indent2);
         } else {
             fprintf(out, "%sif (annotations.size() > 0) {\n", indent2);
@@ -174,13 +189,9 @@ static int write_native_create_vendor_atom_methods(FILE* out,
         for (int argIndex = 2; argIndex <= signature.size(); argIndex++) {
             const java_type_t& argType = signature[argIndex - 1];
 
-            const int atomValueIndex = argIndex - 2;
+            const int atomValueIndex = fieldNumberToValueIndex(argIndex);
 
             switch (argType) {
-                case JAVA_TYPE_ATTRIBUTION_CHAIN: {
-                    fprintf(stderr, "Found attribution chain - not supported.\n");
-                    return 1;
-                }
                 case JAVA_TYPE_BYTE_ARRAY:
                     fprintf(out,
                             "    "
@@ -240,19 +251,19 @@ static int write_native_create_vendor_atom_methods(FILE* out,
                     fprintf(out, "    }\n");
                     break;
                 default:
-                    // Unsupported types: OBJECT, DOUBLE
-                    fprintf(stderr, "Encountered unsupported type.\n");
+                    // Unsupported types: OBJECT, DOUBLE, JAVA_TYPE_ATTRIBUTION_CHAIN
+                    fprintf(stderr, "Encountered unsupported type(%d)\n", argType);
                     return 1;
             }
         }
         fprintf(out, "    atom.values = std::move(values);\n");  // end method body.
 
         // check will be there an atom for this signature with atom level annotations
-        const AtomDeclSet atomAnnotations =
-                get_annotations(ATOM_ID_FIELD_NUMBER, fieldNumberToAtomDeclSet);
-        if (atomAnnotations.size()) {
+        const auto& atomAnnotations =
+                get_annotations<AtomDeclSet>(ATOM_ID_FIELD_NUMBER, fieldNumberToAtomDeclSet);
+        if (atomAnnotations) {
             fprintf(out, "    std::vector<std::optional<Annotation>> atomAnnotations;\n");
-            write_native_annotations_vendor_for_field(out, ATOM_ID_FIELD_NUMBER, atomAnnotations);
+            write_native_annotations_vendor_for_field(out, ATOM_ID_FIELD_NUMBER, *atomAnnotations);
             fprintf(out, "    if (atomAnnotations.size() > 0) {\n");
             fprintf(out, "        atom.atomAnnotations = std::move(atomAnnotations);\n");
             fprintf(out, "    }\n\n");
@@ -260,20 +271,22 @@ static int write_native_create_vendor_atom_methods(FILE* out,
 
         // Create fieldsAnnotations instance only in case if there is an atom fields with annotation
         // for this signature
-        bool atomWithFieldsAnnotation = false;
+        bool atomHasFieldsAnnotation = false;
         for (int argIndex = 2; argIndex <= signature.size(); argIndex++) {
-            if (get_annotations(argIndex, fieldNumberToAtomDeclSet).size() > 0) {
-                atomWithFieldsAnnotation = true;
+            if (get_annotations<AtomDeclSet>(argIndex, fieldNumberToAtomDeclSet)) {
+                atomHasFieldsAnnotation = true;
                 break;
             }
         }
 
-        if (atomWithFieldsAnnotation) {
+        if (atomHasFieldsAnnotation) {
             fprintf(out, "    std::vector<std::optional<AnnotationSet>> fieldsAnnotations;\n");
             for (int argIndex = 2; argIndex <= signature.size(); argIndex++) {
-                const AtomDeclSet fieldAnnotations =
-                        get_annotations(argIndex, fieldNumberToAtomDeclSet);
-                write_native_annotations_vendor_for_field(out, argIndex, fieldAnnotations);
+                const auto& fieldAnnotations =
+                        get_annotations<AtomDeclSet>(argIndex, fieldNumberToAtomDeclSet);
+                if (fieldAnnotations) {
+                    write_native_annotations_vendor_for_field(out, argIndex, *fieldAnnotations);
+                }
             }
             fprintf(out, "    if (fieldsAnnotations.size() > 0) {\n");
             fprintf(out, "        atom.valuesAnnotations = std::move(fieldsAnnotations);\n");
@@ -287,46 +300,376 @@ static int write_native_create_vendor_atom_methods(FILE* out,
     return 0;
 }
 
-int write_stats_log_cpp_vendor(FILE* out, const Atoms& atoms, const AtomDecl& attributionDecl,
-                               const string& cppNamespace, const string& importHeader) {
-    // Print prelude
-    fprintf(out, "// This file is autogenerated\n");
-    fprintf(out, "\n");
+static int write_native_vendor_method_body_typesafe(FILE* out, const AtomDecl& atomDecl) {
+    const char* indent2 = "        ";
 
-    fprintf(out, "#include <%s>\n", importHeader.c_str());
-    fprintf(out, "#include <aidl/android/frameworks/stats/VendorAtom.h>\n");
+    fprintf(out, "VendorAtom createVendorAtom(const %s& atom) {\n", atomDecl.message.c_str());
+    fprintf(out, "    VendorAtom result;\n");
 
-#ifdef CC_INCLUDE_SRCS_DIR
-    const bool hasHistograms = has_histograms(atoms.decls);
-    const vector<string> excludeList =
-            hasHistograms ? vector<string>{} : vector<string>{HISTOGRAM_STEM};
-    write_srcs_header(out, CC_INCLUDE_SRCS_DIR, excludeList);
-#endif
+    // Write method body.
+    fprintf(out, "    result.atomId = %s::kAtomId;\n", atomDecl.message.c_str());
+    fprintf(out, "    result.reverseDomainName = atom.reverse_domain_name;\n");
 
-    fprintf(out, "\n");
-    write_namespace(out, cppNamespace);
-    fprintf(out, "\n");
-    fprintf(out, "using namespace aidl::android::frameworks::stats;\n");
-    fprintf(out, "using std::make_optional;\n");
-    fprintf(out, "using std::optional;\n");
-    fprintf(out, "using std::vector;\n");
-    fprintf(out, "using std::string;\n");
+    // Exclude first field - which is reverseDomainName
+    fprintf(out, "    vector<VendorAtomValue> values(%d);\n",
+            static_cast<int>(atomDecl.fields.size()) - 1);
 
-    int ret = 0;
-#ifdef CC_INCLUDE_SRCS_DIR
-    ret = write_cc_srcs_classes(out, CC_INCLUDE_SRCS_DIR, excludeList);
-    if (ret != 0) {
-        return ret;
+    bool atomHasFieldsAnnotation = false;
+    // looping over atomDecl->fields due to we need to have access to field names
+    for (const auto& field : atomDecl.fields) {
+        // Exclude first field - which is reverseDomainName
+        if (field.fieldNumber == 1) {
+            continue;
+        }
+        const char* fName = field.name.c_str();
+        const int atomValueIndex = fieldNumberToValueIndex(field.fieldNumber);
+
+        switch (field.javaType) {
+            case JAVA_TYPE_BYTE_ARRAY:
+                fprintf(out,
+                        "    "
+                        "values[%d].set<VendorAtomValue::byteArrayValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_BOOLEAN:
+                fprintf(out, "    values[%d].set<VendorAtomValue::boolValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_INT:
+                [[fallthrough]];
+            case JAVA_TYPE_ENUM:
+                fprintf(out,
+                        "    "
+                        "values[%d].set<VendorAtomValue::intValue>(static_cast<int>(atom.%s));\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_FLOAT:
+                fprintf(out, "    values[%d].set<VendorAtomValue::floatValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_LONG:
+                fprintf(out, "    values[%d].set<VendorAtomValue::longValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_STRING:
+                fprintf(out, "    values[%d].set<VendorAtomValue::stringValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_BOOLEAN_ARRAY:
+                fprintf(out, "    {\n");
+                fprintf(out, "        vector<bool> arrayValue(atom.%s.begin(), atom.%s.end());\n",
+                        fName, fName);
+                fprintf(out,
+                        "        "
+                        "values[%d].set<VendorAtomValue::repeatedBoolValue>(std::move(arrayValue));"
+                        "\n",
+                        atomValueIndex);
+                fprintf(out, "    }\n");
+                break;
+            case JAVA_TYPE_INT_ARRAY:
+                fprintf(out, "    values[%d].set<VendorAtomValue::repeatedIntValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_ENUM_ARRAY:
+                fprintf(out, "    {\n");
+                fprintf(out, "        vector<int> arrayValue(atom.%s.size());\n", fName);
+                fprintf(out, "        for (int i = 0; i < atom.%s.size(); i++) {\n", fName);
+                fprintf(out, "            arrayValue[i] = static_cast<int>(atom.%s[i]);\n", fName);
+                fprintf(out, "        }\n");
+                fprintf(out,
+                        "        "
+                        "values[%d].set<VendorAtomValue::repeatedIntValue>(std::move(arrayValue));"
+                        "\n",
+                        atomValueIndex);
+                fprintf(out, "    }\n");
+                break;
+            case JAVA_TYPE_FLOAT_ARRAY:
+                fprintf(out, "    values[%d].set<VendorAtomValue::repeatedFloatValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_LONG_ARRAY:
+                fprintf(out, "    values[%d].set<VendorAtomValue::repeatedLongValue>(atom.%s);\n",
+                        atomValueIndex, fName);
+                break;
+            case JAVA_TYPE_STRING_ARRAY:
+                fprintf(out, "    {\n");
+                fprintf(out, "        vector<optional<string>> arrayValue(\n");
+                fprintf(out, "            atom.%s.begin(), atom.%s.end());\n", fName, fName);
+                fprintf(out,
+                        "        "
+                        "values[%d].set<VendorAtomValue::repeatedStringValue>(std::move("
+                        "arrayValue));\n",
+                        atomValueIndex);
+                fprintf(out, "    }\n");
+                break;
+
+            default:
+                // Unsupported types: OBJECT, DOUBLE, JAVA_TYPE_ATTRIBUTION_CHAIN
+                fprintf(stderr, "Encountered unsupported type(%d) for field \"%s::%s\".\n",
+                        field.javaType, atomDecl.message.c_str(), fName);
+                return -1;
+        }
+        atomHasFieldsAnnotation = atomHasFieldsAnnotation ||
+                                  get_annotations<AnnotationSet>(field.fieldNumber,
+                                                                 atomDecl.fieldNumberToAnnotations);
     }
 
-    // Write histogram helper definitions if any histogram annotations are present.
-    if (hasHistograms) {
-        ret = write_native_histogram_helper_definitions(out, atoms.decls);
+    fprintf(out, "    result.values = std::move(values);\n");
+
+    // Create fieldsAnnotations instance only in case if there are fields with annotations
+    // for this atom
+    if (atomHasFieldsAnnotation) {
+        fprintf(out, "    // fields level annotations\n");
+        fprintf(out, "    std::vector<std::optional<AnnotationSet>> fieldsAnnotations;\n");
+        for (int fieldIdx = 1; fieldIdx < atomDecl.fields.size(); fieldIdx++) {
+            const int fieldProtoNumber = atomDecl.fields[fieldIdx].fieldNumber;
+            const auto& fieldAnnotations = get_annotations<AnnotationSet>(
+                    fieldProtoNumber, atomDecl.fieldNumberToAnnotations);
+            if (fieldAnnotations) {
+                const int valueIndex = fieldNumberToValueIndex(fieldProtoNumber);
+                fprintf(out, "    {\n");
+                fprintf(out, "        std::vector<Annotation> annotations;\n");
+                const string atomWithfieldName = string("atom.") + atomDecl.fields[fieldIdx].name;
+                write_field_annotations(out, *fieldAnnotations, atomWithfieldName.c_str(), indent2);
+                fprintf(out, "        AnnotationSet fieldAnnotations;\n");
+                fprintf(out, "        fieldAnnotations.valueIndex = %d;\n", valueIndex);
+                fprintf(out, "        fieldAnnotations.annotations = std::move(annotations);\n");
+                fprintf(out, "        fieldsAnnotations.push_back(std::move(fieldAnnotations));\n");
+                fprintf(out, "    }\n");
+            }
+        }
+        fprintf(out, "    result.valuesAnnotations = std::move(fieldsAnnotations);\n");
+    }
+
+    const auto& atomAnnotations =
+            get_annotations<AnnotationSet>(ATOM_ID_FIELD_NUMBER, atomDecl.fieldNumberToAnnotations);
+    if (atomAnnotations) {
+        fprintf(out, "    // atom level annotations\n");
+        fprintf(out, "    {\n");
+        fprintf(out, "        std::vector<std::optional<Annotation>> annotations;\n");
+        write_field_annotations(out, *atomAnnotations, "", indent2);
+        fprintf(out, "        result.atomAnnotations = std::move(annotations);\n");
+        fprintf(out, "    }\n");
+    }
+
+    fprintf(out, "    return result;\n");
+    fprintf(out, "}\n\n");
+    return 0;
+}
+
+// For examples of code-gen see http://go/paste/5576350040719360
+static int write_native_read_vendor_atom_method_typesafe(FILE* out, const AtomDecl& atomDecl) {
+    fprintf(out, "std::optional<%s> %s::fromVendorAtom(const VendorAtom& atom) {\n",
+            atomDecl.message.c_str(), atomDecl.message.c_str());
+    fprintf(out, "    if (atom.atomId != %s::kAtomId) {\n", atomDecl.message.c_str());
+    fprintf(out, "        return std::nullopt;\n");
+    fprintf(out, "    }\n");
+
+    fprintf(out, "    %s result;\n", atomDecl.message.c_str());
+    fprintf(out, "    result.reverse_domain_name = atom.reverseDomainName;\n");
+
+    fprintf(out, "    if (atom.values.size() != %s::kFieldsCount - 1) {\n",
+            atomDecl.message.c_str());
+    fprintf(out, "        return std::nullopt;\n");
+    fprintf(out, "    }\n");
+
+    for (auto& field : atomDecl.fields) {
+        if (field.fieldNumber == 1) continue;
+
+        const int atomValueIndex = fieldNumberToValueIndex(field.fieldNumber);
+        const char* fName = field.name.c_str();
+
+        switch (field.javaType) {
+            case JAVA_TYPE_BYTE_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::byteArrayValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::byteArrayValue>().value_or(std::"
+                        "vector<uint8_t>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_BOOLEAN:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::boolValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    result.%s = atom.values[%d].get<VendorAtomValue::boolValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_INT:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::intValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    result.%s = atom.values[%d].get<VendorAtomValue::intValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_ENUM:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::intValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "static_cast<decltype(result.%s)>(atom.values[%d].get<VendorAtomValue::"
+                        "intValue>());\n",
+                        fName, fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_FLOAT:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::floatValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = atom.values[%d].get<VendorAtomValue::floatValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_LONG:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::longValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    result.%s = atom.values[%d].get<VendorAtomValue::longValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_STRING:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::stringValue) return "
+                        "std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = atom.values[%d].get<VendorAtomValue::stringValue>();\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_BOOLEAN_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedBoolValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    {\n");
+                fprintf(out,
+                        "        const auto& arrayValue = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedBoolValue>().value_or(std::"
+                        "vector<bool>());\n",
+                        atomValueIndex);
+                fprintf(out, "        result.%s.assign(arrayValue.begin(), arrayValue.end());\n",
+                        fName);
+                fprintf(out, "    }\n");
+                break;
+            case JAVA_TYPE_INT_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedIntValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedIntValue>().value_or(std::"
+                        "vector<int32_t>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_ENUM_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedIntValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    {\n");
+                fprintf(out,
+                        "        const auto& arrayValue = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedIntValue>().value_or(std::"
+                        "vector<int32_t>());\n",
+                        atomValueIndex);
+                fprintf(out, "        result.%s.resize(arrayValue.size());\n", fName);
+                fprintf(out, "        for (size_t i = 0; i < arrayValue.size(); i++) {\n");
+                fprintf(out,
+                        "            result.%s[i] = static_cast<typename "
+                        "decltype(result.%s)::value_type>(arrayValue[i]);\n",
+                        fName, fName);
+                fprintf(out, "        }\n");
+                fprintf(out, "    }\n");
+                break;
+            case JAVA_TYPE_FLOAT_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedFloatValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedFloatValue>().value_or(std::"
+                        "vector<float>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_LONG_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedLongValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out,
+                        "    result.%s = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedLongValue>().value_or(std::"
+                        "vector<int64_t>());\n",
+                        fName, atomValueIndex);
+                break;
+            case JAVA_TYPE_STRING_ARRAY:
+                fprintf(out,
+                        "    if (atom.values[%d].getTag() != VendorAtomValue::repeatedStringValue) "
+                        "return std::nullopt;\n",
+                        atomValueIndex);
+                fprintf(out, "    {\n");
+                fprintf(out,
+                        "        const auto& arrayValue = "
+                        "atom.values[%d].get<VendorAtomValue::repeatedStringValue>().value_or(std::"
+                        "vector<std::optional<std::string>>());\n",
+                        atomValueIndex);
+                fprintf(out, "        result.%s.reserve(arrayValue.size());\n", fName);
+                fprintf(out, "        for (const auto& str : arrayValue) {\n");
+                fprintf(out, "            result.%s.push_back(str.value_or(\"\"));\n", fName);
+                fprintf(out, "        }\n");
+                fprintf(out, "    }\n");
+                break;
+            default:
+                fprintf(stderr, "Encountered unsupported type(%d) for field \"%s::%s\".\n",
+                        field.javaType, atomDecl.message.c_str(), fName);
+                return -1;
+        }
+    }
+
+    fprintf(out, "    return result;\n");
+    fprintf(out, "}\n\n");
+    return 0;
+}
+
+static int write_native_create_vendor_atom_methods_typesafe(FILE* out, const Atoms& atoms) {
+    for (const auto& atomDecl : atoms.decls) {
+        const int ret = write_native_vendor_method_body_typesafe(out, *atomDecl);
         if (ret != 0) {
             return ret;
         }
     }
-#endif
+
+    for (auto& atomDecl : atoms.decls) {
+        if (atomDecl->atomType == ATOM_TYPE_PUSHED) {
+            const int ret = write_native_read_vendor_atom_method_typesafe(out, *atomDecl);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+
+    return 0;
+}
+
+int write_stats_log_cpp_vendor(FILE* out, const Atoms& atoms, const AtomDecl& attributionDecl,
+                               const string& cppNamespace, const string& importHeader,
+                               bool includeExtraSrcs) {
+    // Print prelude
+    int ret = write_native_source_preamble(out, atoms, importHeader, API_LEVEL_CURRENT,
+                                           cppNamespace, InterfaceApi::VENDOR, includeExtraSrcs);
+    if (ret != 0) {
+        return ret;
+    }
 
     ret = write_native_create_vendor_atom_methods(out, atoms.signatureInfoMap, attributionDecl);
     if (ret != 0) {
@@ -340,62 +683,20 @@ int write_stats_log_cpp_vendor(FILE* out, const Atoms& atoms, const AtomDecl& at
 }
 
 int write_stats_log_header_vendor(FILE* out, const Atoms& atoms, const AtomDecl& attributionDecl,
-                                  const string& cppNamespace) {
-    const bool hasHistograms = has_histograms(atoms.decls);
-    write_native_header_preamble(out, cppNamespace, /*includePull=*/false, hasHistograms,
-                                 /*bootstrap=*/false, /*isVendorAtomLogging=*/true);
+                                  const string& cppNamespace, bool includeExtraSrcs) {
+    write_native_header_preamble(out, atoms, cppNamespace, InterfaceApi::VENDOR, includeExtraSrcs);
     write_native_atom_constants(out, atoms, attributionDecl, "createVendorAtom(",
                                 /*isVendorAtomLogging=*/true);
 
-#ifdef CC_INCLUDE_HDRS_DIR
-    const vector<string> excludeList =
-            hasHistograms ? vector<string>{} : vector<string>{HISTOGRAM_STEM};
-    write_cc_srcs_classes(out, CC_INCLUDE_HDRS_DIR, excludeList);
+    // Print Atom classes definitions including enums
+    fprintf(out, "//\n");
+    fprintf(out, "// Atom definitions including enums\n");
+    fprintf(out, "//\n");
 
-    // Write histogram helper declarations if any histogram annotations are present.
-    if (hasHistograms) {
-        write_native_histogram_helper_declarations(out, atoms.decls);
-    }
-#endif
-
-    for (AtomDeclSet::const_iterator atomIt = atoms.decls.begin(); atomIt != atoms.decls.end();
-         atomIt++) {
-        set<string> processedEnums;
-
-        for (vector<AtomField>::const_iterator field = (*atomIt)->fields.begin();
-             field != (*atomIt)->fields.end(); field++) {
-            if (field->javaType == JAVA_TYPE_ENUM || field->javaType == JAVA_TYPE_ENUM_ARRAY) {
-                // There might be N fields with the same enum type
-                // avoid duplication definitions
-                if (processedEnums.find(field->enumTypeName) != processedEnums.end()) {
-                    continue;
-                }
-
-                if (processedEnums.empty()) {
-                    fprintf(out, "class %s final {\n", (*atomIt)->message.c_str());
-                    fprintf(out, "public:\n\n");
-                }
-
-                processedEnums.insert(field->enumTypeName);
-
-                fprintf(out, "enum %s {\n", field->enumTypeName.c_str());
-                size_t i = 0;
-                for (map<int, string>::const_iterator value = field->enumValues.begin();
-                     value != field->enumValues.end(); value++) {
-                    fprintf(out, "    %s = %d", make_constant_name(value->second).c_str(),
-                            value->first);
-                    char const* const comma = (i == field->enumValues.size() - 1) ? "" : ",";
-                    fprintf(out, "%s\n", comma);
-                    i++;
-                }
-
-                fprintf(out, "};\n");
-            }
-        }
-        if (!processedEnums.empty()) {
-            fprintf(out, "};\n\n");
-        }
-    }
+    if (write_native_atom_types(out, atoms, /*pushedApiName*/ nullptr, /*includeFields*/ false) !=
+        0) {
+        return 1;
+    };
 
     fprintf(out, "using ::aidl::android::frameworks::stats::VendorAtom;\n");
 
@@ -407,6 +708,55 @@ int write_stats_log_header_vendor(FILE* out, const Atoms& atoms, const AtomDecl&
                                attributionDecl,
                                /*isVendorAtomLogging=*/true);
     fprintf(out, "\n");
+
+    write_native_header_epilogue(out, cppNamespace);
+
+    return 0;
+}
+
+int write_stats_log_cpp_vendor_typesafe(FILE* out, const Atoms& atoms, const string& cppNamespace,
+                                        const string& importHeader, bool includeExtraSrcs) {
+    int ret = write_native_source_preamble(out, atoms, importHeader, API_LEVEL_CURRENT,
+                                           cppNamespace, InterfaceApi::VENDOR, includeExtraSrcs);
+    if (ret != 0) {
+        return ret;
+    }
+
+    ret = write_native_create_vendor_atom_methods_typesafe(out, atoms);
+    if (ret != 0) {
+        return ret;
+    }
+
+    // Print footer
+    write_closing_namespace(out, cppNamespace);
+
+    return 0;
+}
+
+int write_stats_log_header_vendor_typesafe(FILE* out, const Atoms& atoms,
+                                           const string& cppNamespace, bool includeExtraSrcs) {
+    write_native_header_preamble(out, atoms, cppNamespace, InterfaceApi::VENDOR, includeExtraSrcs);
+
+    // Print Atom classes definitions including enums
+    fprintf(out, "//\n");
+    fprintf(out, "// Atom definitions including enums\n");
+    fprintf(out, "//\n");
+
+    if (write_native_atom_types(out, atoms, "createVendorAtom", /*includeFields*/ true) != 0) {
+        return 1;
+    };
+
+    fprintf(out, "using ::aidl::android::frameworks::stats::VendorAtom;\n");
+
+    // Print write methods
+    fprintf(out, "//\n");
+    fprintf(out, "// Write methods\n");
+    fprintf(out, "//\n");
+
+    for (const auto& atomDecl : atoms.decls) {
+        fprintf(out, "VendorAtom createVendorAtom(const %s& atom);\n",
+                atomDecl->message.c_str());
+    }
 
     write_native_header_epilogue(out, cppNamespace);
 
