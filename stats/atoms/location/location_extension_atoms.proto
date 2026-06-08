@@ -187,4 +187,6 @@ message LocationMlsViolationObserved {
   optional bool is_in_emergency = 15;
   // Whether MLS is enabled
   optional bool is_mls_enabled = 16;
+  // The sampling rate used to filter the event.
+  optional float sampling_rate = 17;
 }
