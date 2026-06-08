@@ -28,6 +28,8 @@ option java_multiple_files = true;
 extend Atom {
   optional CellbroadcastUxReported cellbroadcast_ux_reported = 1187
       [(module_name) = "cellbroadcast"];
+  optional CellbroadcastDynamicConfigUpdated cellbroadcast_dynamic_config_updated = 1385
+      [(module_name) = "cellbroadcast"];
 }
 
 /**
@@ -52,4 +54,18 @@ message CellbroadcastUxReported {
     optional android.telephony.cellbroadcast.GeoDataType map_geo_data_type = 7;
     // The result reason of map
     optional android.telephony.cellbroadcast.MapErrorType map_error_type = 8;
+}
+
+/**
+ * Logs the outcome and status of the CellBroadcast dynamic config update process.
+ * Logged from:
+ *     packages/apps/CellBroadcastReceiver/src/com/android/cellbroadcastreceiver/
+ */
+message CellbroadcastDynamicConfigUpdated {
+    // Outcome of the update process
+    optional android.telephony.cellbroadcast.ConfigUpdateProcessOutcome outcome = 1;
+    // Presence state of the dynamic config payload
+    optional android.telephony.cellbroadcast.PayloadPresenceState payload_presence = 2;
+    // Types of failures or invalidation reasons (e.g. CRC32 mismatch, version mismatch)
+    optional android.telephony.cellbroadcast.ConfigUpdateFailureReason failure_reason = 3;
 }
