@@ -112,6 +112,8 @@ message PhotopickerApiInfoReported {
   optional bool is_transcoding_requested = 14;
   optional android.photopicker.HighlightQueryType query_highlight_type = 15;
   optional android.photopicker.ThumbnailAspectRatio thumbnail_aspect_ratio = 16;
+  optional bool is_collapsed_mode_scrolling_enabled = 17;
+  optional bool is_selection_bar_visible_in_expanded_mode = 18;
 }
 
 /*
