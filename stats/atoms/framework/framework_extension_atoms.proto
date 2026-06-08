@@ -1988,6 +1988,9 @@ message ZramWritebackEvent {
 
   // The number of uncompressed pages currently on zram disk.
   optional int64 uncompressed_pages_on_zram_disk = 11;
+
+  // The PID of the process owning the zram memory
+  optional int32 pid = 12;
 }
 
 /**
