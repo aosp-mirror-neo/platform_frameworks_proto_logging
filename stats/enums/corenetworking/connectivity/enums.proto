@@ -229,6 +229,27 @@ enum CriticalCountsEventType {
   CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_NET_OK = 24;
   // BPF map update succeeded for LNP host trie map
   CRITICAL_COUNTS_EVENT_TYPE_LNP_TRIE_HOST_OK = 25;
+  // Counts successful QUIC connection close payload registrations in QuicConnectionCloser
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_REGISTRATION_SUCCESS = 26;
+  // Counts failed QUIC connection close payload registrations in QuicConnectionCloser
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_REGISTRATION_FAILED = 27;
+  // Counts successful QUIC connection close payload unregistrations in QuicConnectionCloser
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_UNREGISTRATION_SUCCESS = 28;
+  // Counts failed QUIC connection close payload unregistrations in QuicConnectionCloser
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_UNREGISTRATION_FAILED = 29;
+  // Counts cases in QuicConnectionCloser where QUIC connection close was skipped
+  // because the network is already gone
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_SKIPPED_NETWORK_GONE = 30;
+  // Counts cases in QuicConnectionCloser where QUIC connection close was skipped
+  // because the source IP address was no longer present on the network
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_SKIPPED_SOURCE_ADDR_GONE = 31;
+  // Counts cases in QuicConnectionCloser where QUIC connection close was skipped
+  // because the UDP socket was already closed
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_SKIPPED_SOCKET_GONE = 32;
+  // Counts failures to destroy the UDP socket in QuicConnectionCloser
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_SOCKET_DESTROY_FAILED = 33;
+  // Counts failures to send the QUIC connection close payload in QuicConnectionCloser
+  CRITICAL_COUNTS_EVENT_TYPE_QUIC_CONNECTION_CLOSE_SEND_PAYLOAD_FAILED = 34;
 }
 
 // Type of critical duration event.
