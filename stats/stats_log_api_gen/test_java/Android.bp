@@ -52,6 +52,9 @@ java_test_host {
         "host/src/**/*.java",
         ":stats-log-api-gen-java-srcs",
     ],
+    libs: [
+        "hide-annotation-lib",
+    ],
     static_libs: [
         "TestParameterInjector",
         "junit",
