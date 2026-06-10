@@ -2124,6 +2124,7 @@ message Atom {
     extensions 1382; // OnsUpdateAvailableNetworksComplete ons_update_available_networks_complete
     extensions 1383; // AnomalyStatsReported anomaly_stats_reported
     extensions 1384; // DocsUiFolderEventReported docs_ui_folder_event_reported
+    extensions 1385; // CellbroadcastDynamicConfigUpdated cellbroadcast_dynamic_config_updated
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
@@ -8211,6 +8212,9 @@ message BroadcastDeliveryEventReported {
 
     /** The process name of the broadcast sender */
     optional string sender_process_name = 21;
+
+    /** Whether this is a self-broadcast (sender_process_name == receiver_process_name) */
+    optional bool is_self_broadcast = 22;
 }
 
 /**

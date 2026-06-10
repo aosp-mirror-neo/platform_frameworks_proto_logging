@@ -100,3 +100,34 @@ enum GeoDataType {
     // Multiple geometry types (e.g., polygon + circle)
     GEO_DATA_TYPE_MULTIPLE = 3;
 }
+
+enum ConfigUpdateProcessOutcome {
+    // Config update outcome unknown
+    CONFIG_UPDATE_PROCESS_OUTCOME_UNKNOWN = 0;
+    // Config update success
+    CONFIG_UPDATE_PROCESS_OUTCOME_SUCCESS = 1;
+    // Config update failure
+    CONFIG_UPDATE_PROCESS_OUTCOME_FAILURE = 2;
+}
+
+enum PayloadPresenceState {
+    // Payload presence state unknown
+    PAYLOAD_PRESENCE_STATE_UNKNOWN = 0;
+    // Payload has content
+    PAYLOAD_PRESENCE_STATE_HAS_CONTENT = 1;
+    // No content, revert to default
+    PAYLOAD_PRESENCE_STATE_NO_CONTENT_DEFAULT = 2;
+}
+
+enum ConfigUpdateFailureReason {
+    // Failure reason unknown
+    CONFIG_UPDATE_FAILURE_REASON_UNKNOWN = 0;
+    // No failure
+    CONFIG_UPDATE_FAILURE_REASON_NONE = 1;
+    // CRC32 mismatch
+    CONFIG_UPDATE_FAILURE_REASON_CRC32_MISMATCH = 2;
+    // Size discrepancy
+    CONFIG_UPDATE_FAILURE_REASON_SIZE_DISCREPANCY = 3;
+    // Version mismatch (invalidation)
+    CONFIG_UPDATE_FAILURE_REASON_VERSION_MISMATCH = 4;
+}

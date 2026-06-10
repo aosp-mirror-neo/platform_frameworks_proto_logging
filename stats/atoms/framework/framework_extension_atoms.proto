@@ -1762,6 +1762,13 @@ message BinderCallsReported {
     // Also used as a dimension along with client_uid, server_uid,
     // aidl_interface, aidl_method and blocking_main_thread.
     optional ProcessState client_process_state = 17;
+
+    // Sum of size of sampled parcels in bytes.
+    optional int64 parcel_size_sum_bytes = 18 [(unit) = UNIT_BYTES];
+    // The number of Parcels with at least 100 KiB data.
+    optional int32 parcels_with_over100kib_data = 19;
+    // The count of samples with parcel size count
+    optional int32 parcel_size_count = 20;
 }
 
 /**
