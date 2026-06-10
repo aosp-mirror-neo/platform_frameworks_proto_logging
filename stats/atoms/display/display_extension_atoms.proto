@@ -42,6 +42,10 @@ extend Atom {
       [(module_name) = "framework"];
   optional DisplaySwitchToApIssued display_switch_to_ap_issued = 1245
       [(android.os.statsd.module_name) = "framework"];
+  optional RenderSessionStateChanged render_session_state_changed = 1386
+      [(android.os.statsd.module_name) = "framework"];
+  optional DisplayOffloadResetOccurred display_offload_reset_occurred = 1387
+      [(android.os.statsd.module_name) = "framework"];
 }
 
 /* Pushed atom for vote status change */
@@ -75,19 +79,28 @@ message DisplayEventCallbackOccurred {
  *  frameworks/opt/wear/src/com/android/clockwork/displayoffload/DisplayOffloadService.java
  */
 message DisplayOffloadStateChanged {
-  // Identifies an offload cycle. A cycle begins when the display switches to an
-  // offloaded state and ends when it switches back to a de-offloaded state.
-  optional int32 cycle_id = 1;
+  // Deprecated. No longer used.
+  optional int32 cycle_id = 1 [deprecated = true];
 
-  // Dimensions for offload sessions that were present in the cycle.
-  // Sessions can persist across multiple cycles.
-  // All lists must be sorted by (UID, experience type, renderer type) tuples.
-  repeated int32 session_ids = 2;
-  repeated int32 uids = 3 [(is_uid) = true];
+  // Deprecated. No longer used.
+  repeated int32 session_ids = 2 [deprecated = true];
+
+  // Deprecated. No longer used.
+  repeated int32 uids = 3 [(is_uid) = true, deprecated = true];
+
+  // The experience type(s) of the render session(s) for system-level state
+  // change.
   repeated android.display.DisplayOffloadExperienceType experience_types = 4;
+
+  // The renderer type(s) of the render session(s) for system-level state
+  // change.
   repeated android.display.DisplayOffloadRendererType renderer_types = 5;
 
+  // The system-level state change.
   optional android.display.DisplayOffloadState offload_state = 6;
+
+  // The duration of this state change in milliseconds.
+  optional int32 state_change_time_ms = 7[(unit) = UNIT_MILLISECONDS];
 }
 
 /**
@@ -98,24 +111,38 @@ message DisplayOffloadStateChanged {
  *  frameworks/opt/wear/src/com/android/clockwork/displayoffload/DisplayOffloadService.java
  */
 message DisplayOffloadTransitionReported {
-  // Identifies an offload cycle. A cycle begins when the display switches to an
-  // offloaded state and ends when it switches back to a de-offloaded state.
-  optional int32 cycle_id = 1;
+  // Deprecated. No longer used.
+  optional int32 cycle_id = 1 [deprecated = true];
 
-  // Dimensions for offload sessions that were present in the cycle.
-  // Sessions can persist across multiple cycles.
-  // All lists must be sorted by (UID, experience type, renderer type) tuples.
-  // Session-level transitions will contain a single element in the lists.
-  repeated int32 session_ids = 2;
-  repeated int32 uids = 3 [(is_uid) = true];
-  repeated android.display.DisplayOffloadExperienceType experience_types = 4;
-  repeated android.display.DisplayOffloadRendererType renderer_types = 5;
+  // Deprecated. No longer used.
+  repeated int32 session_ids = 2 [deprecated = true];
 
-  optional android.display.DisplayOffloadAggregationLevel aggregation_level = 6;
+  // Deprecated. No longer used.
+  repeated int32 uids = 3 [(is_uid) = true, deprecated = true];
 
+  // Deprecated. No longer used.
+  repeated android.display.DisplayOffloadExperienceType experience_types = 4 [deprecated = true];
+
+  // Deprecated. No longer used.
+  repeated android.display.DisplayOffloadRendererType renderer_types = 5 [deprecated = true];
+
+  // Deprecated. No longer used.
+  optional android.display.DisplayOffloadAggregationLevel aggregation_level = 6 [deprecated = true];
+
+  // The type of the render session transition.
   optional android.display.DisplayOffloadTransitionType transition_type = 7;
+
+  // The result of the render session transition.
   optional android.display.DisplayOffloadTransitionResult transition_result = 8;
-  optional int32 transition_time_ms = 9;
+
+  // The duration of this transition in milliseconds.
+  optional int32 transition_time_ms = 9[(unit) = UNIT_MILLISECONDS];
+
+  // The experience type of the render session for session-level transitions.
+  optional android.display.DisplayOffloadExperienceType experience_type = 10;
+
+  // The renderer type of the render session for session-level transitions.
+  optional android.display.DisplayOffloadRendererType renderer_type = 11;
 }
 
 /**
@@ -406,4 +433,23 @@ message DisplayInfoChanged {
 message DisplaySwitchToApIssued {
   // Unused field, added to prevent this atom from being dropped by statsd.
   optional bool unused_field = 1;
+}
+
+/**
+ * Logs render session state changes (requested, connected, closed, failed).
+ *
+ * Logged from:
+ *   frameworks/opt/wear/src/com/android/clockwork/displayoffload/stats/OffloadStatsReporter.java
+ */
+message RenderSessionStateChanged {
+  optional android.display.DisplayOffloadRendererType renderer_type = 1;
+  optional android.display.DisplayOffloadExperienceType experience_type = 2;
+  optional android.display.RenderSessionEventType event_type = 3;
+}
+
+/**
+ * Logs display offload reset occurrences.
+ */
+message DisplayOffloadResetOccurred {
+  optional android.display.DisplayOffloadResetType reset_type = 1;
 }

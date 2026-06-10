@@ -2125,6 +2125,8 @@ message Atom {
     extensions 1383; // AnomalyStatsReported anomaly_stats_reported
     extensions 1384; // DocsUiFolderEventReported docs_ui_folder_event_reported
     extensions 1385; // CellbroadcastDynamicConfigUpdated cellbroadcast_dynamic_config_updated
+    extensions 1386; // RenderSessionStateChanged render_session_state_changed
+    extensions 1387; // DisplayOffloadResetOccurred display_offload_reset_occurred
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
