@@ -712,6 +712,7 @@ message MediaOutputOpInteractionReported {
         CONNECT_NEW_DEVICE = 9;
         SHARE_AUDIO = 10;
         RESOLVE_MISSING_PERMISSIONS = 11;
+        DISMISS_WITH_BUTTON = 12;
     }
 
     // Type of interaction.
