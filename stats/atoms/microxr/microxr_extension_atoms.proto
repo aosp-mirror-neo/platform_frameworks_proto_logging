@@ -79,6 +79,8 @@ extend Atom {
       [(module_name) = "microxr-vendor"];
   optional MicroXrApCalibrationHealthReported micro_xr_ap_calibration_health_reported = 300011
       [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuVirtualHingeReported micro_xr_mcu_virtual_hinge_reported = 300012
+      [(module_name) = "microxr-vendor"];
 }
 
 /**
@@ -892,4 +894,45 @@ message MicroXrThwartCheckReported {
 message MicroXrMediaPlaybackReported {
   // Duration of the specific playback segment, in milliseconds.
   optional int32 duration_ms = 1[(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Reports metrics for the MCU-based Virtual Hinge calibration and initialization.
+ *
+ * Logged from:
+ *   AP Rust Telemetry Service (aggregating metrics pulled from MCU).
+ */
+enum HingeId {
+  HINGE_UNKNOWN = 0;
+  HINGE_LEFT = 1;
+  HINGE_RIGHT = 2;
+}
+
+message MicroXrMcuVirtualHingeReported {
+  optional string reverse_domain_name = 1;
+
+  // The identifier of the hinge being reported.
+  optional HingeId hinge_id = 2;
+
+  // Cumulative count of successful EKF/Virtual Hinge initializations since boot.
+  optional int32 successful_initialization_count = 3;
+
+  // Cumulative count of failed EKF/Virtual Hinge initializations (timeouts) since boot.
+  optional int32 failed_initialization_count = 4;
+
+  // Total successful initialization time in milliseconds.
+  // Accumulated by MCU (only for successful initializations) and passed through by AP.
+  optional float total_initialization_time_ms = 5 [(unit) = UNIT_MILLISECONDS];
+
+  // Minimum hinge angle in degrees tracked since boot.
+  optional float min_hinge_angle_deg = 6;
+
+  // Maximum hinge angle in degrees tracked since boot.
+  optional float max_hinge_angle_deg = 7;
+
+  // Average angles in degrees between sensor axes and hinge axis during failed initialization.
+  optional float failed_init_avg_angle_frame_accel_to_hinge_deg = 8;
+  optional float failed_init_avg_angle_frame_gyro_to_hinge_deg = 9;
+  optional float failed_init_avg_angle_temple_accel_to_hinge_deg = 10;
+  optional float failed_init_avg_angle_temple_gyro_to_hinge_deg = 11;
 }
