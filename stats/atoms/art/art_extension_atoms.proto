@@ -121,6 +121,12 @@ message ArtDatumDeltaReported {
     optional ArtUffdSupport uffd_support = 13 [deprecated = true];
 }
 
+/**
+ * Logs statistics about a dex2oat (compilation) run.
+ *
+ * Logged from:
+ *   art/libartservice/service/java/com/android/server/art/Dex2OatStatsReporter.java
+ */
 message ArtDex2OatReported {
     // The UID of the app that ART is running on behalf of.
     optional int32 uid = 1 [(is_uid) = true];
@@ -154,6 +160,9 @@ message ArtDex2OatReported {
 
     // Total compilation time, in milliseconds.
     optional int32 compilation_time_millis = 11;
+
+    // Whether compilation was performed in a secure VM (CompOS).
+    optional bool use_compos = 12;
 }
 
 /**
