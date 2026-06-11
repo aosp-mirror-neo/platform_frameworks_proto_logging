@@ -114,6 +114,7 @@ message PhotopickerApiInfoReported {
   optional android.photopicker.ThumbnailAspectRatio thumbnail_aspect_ratio = 16;
   optional bool is_collapsed_mode_scrolling_enabled = 17;
   optional bool is_selection_bar_visible_in_expanded_mode = 18;
+  optional bool is_location_metadata_requested = 19;
 }
 
 /*
