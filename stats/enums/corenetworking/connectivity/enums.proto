@@ -162,6 +162,8 @@ enum TerribleErrorType {
   TYPE_NETWORK_STATS_LEGACY_STATS_READ_ERROR = 29;
   // Comparison between imported and legacy stats failed.
   TYPE_NETWORK_STATS_COMPARISON_ERROR = 30;
+  // Indicate Wi-Fi P2P external gateway was set but there is no tether state for P2P interface.
+  TYPE_TETHER_P2P_EXTERNAL_GATEWAY_WITH_NO_TETHER_STATE = 31;
 }
 
 // Type of critical bytes event.
