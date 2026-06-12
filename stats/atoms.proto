@@ -6692,6 +6692,8 @@ message AppStartOccurred {
 
     // The multi-indow launch type
     optional MultiWindowLaunchType multi_window_launch_type = 29;
+
+    optional int32 pid = 30;
 }
 
 message AppStartCanceled {
@@ -11282,6 +11284,12 @@ message AppCompactedV2 {
 
   // Reason for the OOM adj change
   optional android.app.OomChangeReasonEnum oom_change_reason = 8;
+
+  // PID of the process being compacted
+  optional int32 pid = 9;
+
+  // Name of the process. Empty if same as package name.
+  optional string process_name = 10;
 }
 
 /**
@@ -22380,6 +22388,9 @@ message AppProcessDied {
     // The exit status argument of exit() if the application calls it, or the
     // number if the application is signaled.
     optional int32 exit_status = 9;
+
+    // The PID of the dying process
+    optional int32 pid = 10;
 }
 
 // Each pull creates multiple atoms. One for each incremental package.
