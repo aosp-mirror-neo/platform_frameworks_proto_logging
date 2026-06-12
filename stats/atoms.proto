@@ -16334,6 +16334,12 @@ message CameraActionEvent {
     // Reprocessing format
     optional bool has_input_stream = 34;
     optional int32 reprocess_format = 35;
+
+    // The EXTENSION_NIGHT_MODE_INDICATOR value
+    optional int32 extension_night_mode_indicator = 36;
+
+    // The CONTROL_AE_MODE value
+    optional int32 ae_mode = 37;
 }
 
 /**
