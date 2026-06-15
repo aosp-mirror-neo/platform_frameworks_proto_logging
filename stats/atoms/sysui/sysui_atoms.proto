@@ -689,6 +689,9 @@ message MediaOutputOpSwitchReported {
 
     // The source of route ordering in Output Switcher.
     optional android.app.settings.mediaoutput.SuggestionProvider suggestion_provider = 12;
+
+    // Instance ID for the output switcher session
+    optional int32 instance_id = 13;
 }
 
 /*
@@ -729,6 +732,9 @@ message MediaOutputOpInteractionReported {
 
     // The source of route ordering in Output Switcher.
     optional android.app.settings.mediaoutput.SuggestionProvider suggestion_provider = 5;
+
+    // Instance ID for the output switcher session
+    optional int32 instance_id = 6;
 }
 
 /**
