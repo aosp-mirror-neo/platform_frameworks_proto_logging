@@ -57,6 +57,8 @@ enum Root {
     ROOT_MTP = 10;
     ROOT_THIRD_PARTY_APP = 11;
     ROOT_DOCUMENTS = 12;
+    ROOT_GOOGLE_DRIVE = 13;
+    ROOT_HOME_SCREEN = 14;
 }
 
 enum ContextScope {
