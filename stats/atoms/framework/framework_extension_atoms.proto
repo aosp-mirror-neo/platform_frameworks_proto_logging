@@ -187,6 +187,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional BinderStatsMetadataReported binder_stats_metadata_reported = 1378
       [(module_name) = "framework"];
+  optional NotifyChangeCallReported notify_change_call_reported = 1388
+      [(module_name) = "framework"];
 }
 
 /**
@@ -2346,4 +2348,27 @@ message BinderStatsMetadataReported {
     optional int32 dropped_for_service_per_min_buffer_full = 9;
     optional int32 dropped_for_libbinder_jvm_error = 10;
     optional int32 dropped_for_libbinder_reporting_failed = 11;
+}
+
+/**
+ * Logs details about notifyChange call. This allows us to determine
+ * the impact of the number of observers and the rate of notifyChange calls.
+ *
+ * Logged from:
+ *   frameworks/base/services/core/java/com/android/server/content/ContentService.java
+ *
+ * Estimated logging rate:
+ *   Worse case: 20 events per second (from spamming of notifyChange calls)
+ *   Avg: 0 to 2 event per second (driven by user interaction with apps).
+ */
+message NotifyChangeCallReported {
+  // UID of the caller making the notifyChange call
+  optional int32 calling_uid = 1 [(is_uid) = true];
+
+  // Number of URIs passed to notifyChange.
+  optional int32 num_uris = 2;
+
+  // Observer Count at the time of notifyChange call
+  // Includes observers where notifyForDescendants = true
+  optional int32 observer_count = 3;
 }
