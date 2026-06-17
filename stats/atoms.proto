@@ -11070,6 +11070,8 @@ message DocsUIRootVisitedReported {
 message DocsUIFileOperationReported {
     optional android.stats.docsui.Provider provider = 1;
     optional android.stats.docsui.FileOperation file_op = 2;
+    optional android.stats.docsui.Root source_root = 3;
+    optional android.stats.docsui.Root destination_root = 4;
 }
 
 /**
