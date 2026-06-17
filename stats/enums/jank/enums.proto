@@ -193,6 +193,7 @@ enum InteractionType {
     SHADE_BLUETOOTH_DETAILS_OPEN = 177;
     SHADE_TILE_DETAILS_OPEN = 178;
     UNLOCK_AUTH_RIPPLE = 179;
+    DESKTOP_MODE_FULLSCREEN_TO_DESK_SLIDE = 180;
 
     reserved 2;
     reserved 73 to 78; // For b/281564325.
