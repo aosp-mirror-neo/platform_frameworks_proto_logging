@@ -371,8 +371,8 @@ static int write_java_class_prelude(FILE* out, const string& javaClass, const bo
                                     const vector<string>& excludeList, bool includeExtraSrcs) {
     fprintf(out, "/**\n");
     fprintf(out, " * Utility class for logging statistics events.\n");
-    fprintf(out, " * @hide\n");
     fprintf(out, " */\n");
+    fprintf(out, "@android.annotation.Hide\n");
 
     const char* finalPrefix = staticMethods ? "final " : "";
     fprintf(out, "public %sclass %s {\n", finalPrefix, javaClass.c_str());

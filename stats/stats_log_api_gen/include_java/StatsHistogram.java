@@ -20,9 +20,7 @@ package android.util.statslogapigen;
 import java.util.Arrays;
 // HEADER_END
 
-/**
- * @hide
- **/
+@android.annotation.Hide
 // BODY_BEGIN
 public final class StatsHistogram {
     private final float[] mBins;
