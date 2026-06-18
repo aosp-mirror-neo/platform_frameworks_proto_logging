@@ -25,6 +25,10 @@ import "frameworks/proto_logging/stats/enums/stats/docsui/docsui_enums.proto";
 extend Atom {
   optional DocsUiFolderEventReported docs_ui_folder_event_reported = 1384
       [(module_name) = "docsui"];
+  optional DocsUiAiConsentStatusReported docs_ui_ai_consent_status_reported = 1389
+      [(module_name) = "docsui"];
+  optional DocsUiSummaryProviderStateReported docs_ui_summary_provider_state_reported = 1390
+      [(module_name) = "docsui"];
 }
 
 /**
@@ -37,4 +41,26 @@ extend Atom {
 message DocsUiFolderEventReported {
   optional int32 load_millis = 1 [(unit) = UNIT_MILLISECONDS];
   optional android.stats.docsui.Root folder_root = 2;
+}
+
+/**
+ * Logs whether or not the user has consented to the use of AI. Called
+ * whenever the value changes.
+ *
+ * Logged from:
+ *     package/app/DocumentsUI/src/com/android/documentsui/Metrics.java
+ */
+message DocsUiAiConsentStatusReported {
+  optional android.stats.docsui.AiConsentStatus consent_status = 1;
+}
+
+/**
+ * Logs the state of the file summary provider. Called whenever the summary
+ * provider changes state.
+ *
+ * Logged from:
+ *     package/app/DocumentsUI/src/com/android/documentsui/Metrics.java
+ */
+message DocsUiSummaryProviderStateReported {
+  optional android.stats.docsui.SummaryProviderState state = 1;
 }
