@@ -122,6 +122,7 @@ enum CopyMoveOpMode {
     MODE_PROVIDER = 1;
     MODE_CONVERTED = 2;
     MODE_CONVENTIONAL = 3;
+    MODE_SKIPPED = 4;
 }
 
 enum Authority {
