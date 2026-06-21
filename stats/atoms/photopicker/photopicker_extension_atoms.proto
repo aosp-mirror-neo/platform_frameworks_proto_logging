@@ -90,6 +90,8 @@ message PhotopickerSessionInfoReported {
   optional bool is_profile_switch_button_visible = 9;
   optional android.photopicker.PickerMode picker_mode = 10;
   optional android.photopicker.PickerCloseMethod picker_close_method = 11;
+  optional android.photopicker.LocationSharingState location_button_initial_state = 12;
+  optional android.photopicker.LocationSharingState location_button_final_state = 13;
 }
 
 /*

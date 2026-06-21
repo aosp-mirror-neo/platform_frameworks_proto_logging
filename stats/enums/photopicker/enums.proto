@@ -330,4 +330,29 @@ enum ThumbnailAspectRatio {
   THUMBNAIL_ASPECT_RATIO_PORTRAIT_9_16 = 3;
 }
 
+/*
+ Location sharing state of the location button
+ */
+enum LocationSharingState {
+  // Default/Fallback value. Used when the location metadata feature flag is disabled,
+  // or the calling app did not request location access.
+  LOCATION_SHARING_STATE_UNSPECIFIED = 0;
 
+  // Indicates that the database call to know the user's preference has not yet started.
+  LOCATION_SHARING_STATE_UNINITIALIZED = 1;
+
+  // Indicates that the database call to know the user's preference is currently in progress.
+  LOCATION_SHARING_STATE_LOADING = 2;
+
+  // Indicates that there is no user preference available yet in the database.
+  LOCATION_SHARING_STATE_NO_STATE = 3;
+
+  // Indicates that the database call to retrieve the location sharing info has failed.
+  LOCATION_SHARING_STATE_CRASH = 4;
+
+  // Indicates the user has opted to share location metadata for the session.
+  LOCATION_SHARING_STATE_ON = 5;
+
+  // Indicates the user has opted to redact location metadata for the session.
+  LOCATION_SHARING_STATE_OFF = 6;
+}
