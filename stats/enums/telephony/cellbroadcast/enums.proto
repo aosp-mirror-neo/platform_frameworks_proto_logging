@@ -55,6 +55,8 @@ enum TranslationErrorType {
     TRANSLATION_ERROR_LANGUAGE_MISSING = 12;
     // Translation is failed due to exception
     TRANSLATION_ERROR_EXCEPTION = 13;
+    // Failed to detect source language
+    TRANSLATION_ERROR_SOURCE_LANGUAGE_UNDETECTED = 14;
 }
 
 
