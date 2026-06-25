@@ -46,11 +46,11 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrThwartCheckReported micro_xr_thwart_check_reported = 1372
       [(module_name) = "microxr"];
-  optional MicroXrBtPairingReady micro_xr_bt_pairing_ready = 1373
+  optional MicroXrBtConnectable micro_xr_bt_connectable = 1373
       [(module_name) = "microxr"];
-  optional MicroXrBtConnected micro_xr_bt_connected = 1374
+  optional MicroXrBtAclConnected micro_xr_bt_acl_connected = 1374
       [(module_name) = "microxr"];
-  optional MicroXrGlassesCoreConnected micro_xr_glasses_core_connected = 1375
+  optional MicroXrEndpointsConnected micro_xr_endpoints_connected = 1375
       [(module_name) = "microxr"];
   optional MicroXrMediaPlaybackReported micro_xr_media_playback_reported = 1376
       [(module_name) = "microxr"];
@@ -585,36 +585,45 @@ message MicroXrInputLatency {
 }
 
 /**
- * Logged when the device is ready for pairing to companion device via Bluetooth.
+ * Logged when the device is ready to connect to companion device via Bluetooth.
  *
  * Estimated Logging Rate:
  *   Average on the order of tens per day at most
  */
-message MicroXrBtPairingReady {
-  // Time taken for the device to be ready for pairing, in milliseconds.
-  optional int32 bt_pairing_ready_ms = 1 [(unit) = UNIT_MILLISECONDS];
+message MicroXrBtConnectable {
+  // Time taken from bluetooth enabled to the device is ready to connect, in
+  // milliseconds.
+  optional int32 bt_connectable_ms = 1 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**
- * Logged when the device is connected to companion device via Bluetooth.
+ * Logged when the device is connected to companion device via ACL connection.
  *
  * Estimated Logging Rate:
  *   Average on the order of tens per day at most
  */
-message MicroXrBtConnected {
-  // Time taken for the device to be connected to companion device, in milliseconds.
-  optional int32 bt_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
+message MicroXrBtAclConnected {
+  // Time taken from device is connectable to the device establishing an ACL
+  // connection to companion device, in milliseconds.
+  optional int32 bt_acl_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
+
+  // Whether the device is bonded to the companion device.\
+  // True if the device is already paired and this is a reconnection.
+  // False if the device is pairing for the first time, eg. OOBE.
+  optional bool is_bonded = 2;
 }
 
 /**
- * Logged when the glasses core app is connected to the device.
+ * Logged when the endpoints are connected to the device, i.e. the earcon
+ * chime is played.
  *
  * Estimated Logging Rate:
  *   Average on the order of tens per day at most
  */
-message MicroXrGlassesCoreConnected {
-  // Time taken for the glasses core app to be connected to the device, in milliseconds.
-  optional int32 glasses_core_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
+message MicroXrEndpointsConnected {
+  // Time taken from ACL connection established to the endpoints being
+  // connected to the device, in milliseconds.
+  optional int32 endpoints_connected_ms = 1 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**
