@@ -2130,6 +2130,7 @@ message Atom {
     extensions 1388; // NotifyChangeCallReported notify_change_call_reported
     extensions 1389; // DocsUiAiConsentStatusReported docs_ui_ai_consent_status_reported
     extensions 1390; // DocsUiSummaryProviderStateReported docs_ui_summary_provider_state_reported
+    extensions 1391; // NativeRelroReservationReported native_relro_reservation_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
