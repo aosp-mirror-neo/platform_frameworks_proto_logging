@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2168
+// Next ID: 2174
 enum Action {
 
     // Reserved for biometrics
@@ -2836,6 +2836,30 @@ enum Action {
     // Custom tag to log the failed process request for the battery advanced info.
     // CATEGORY: SETTINGS
     ACTION_BATTERY_ADVANCED_INFO_PROCESS_REQUEST_FAILED = 2167;
+
+    // ACTION: High Contrast Text Migration Notification Posted
+    // CATEGORY: SETTINGS
+    ACTION_HIGH_CONTRAST_TEXT_MIGRATION_NOTIFICATION_POSTED = 2168;
+
+    // ACTION: High Contrast Text Migration Notification Dismissed
+    // CATEGORY: SETTINGS
+    ACTION_HIGH_CONTRAST_TEXT_MIGRATION_NOTIFICATION_DISMISSED = 2169;
+
+    // ACTION: High Contrast Text Migration Notification Opened Settings
+    // CATEGORY: SETTINGS
+    ACTION_HIGH_CONTRAST_TEXT_MIGRATION_NOTIFICATION_OPENED_SETTINGS = 2170;
+
+    // ACTION: Color Correction Migration Notification Posted
+    // CATEGORY: SETTINGS
+    ACTION_COLOR_CORRECTION_MIGRATION_NOTIFICATION_POSTED = 2171;
+
+    // ACTION: Color Correction Migration Notification Dismissed
+    // CATEGORY: SETTINGS
+    ACTION_COLOR_CORRECTION_MIGRATION_NOTIFICATION_DISMISSED = 2172;
+
+    // ACTION: Color Correction Migration Notification Opened Settings
+    // CATEGORY: SETTINGS
+    ACTION_COLOR_CORRECTION_MIGRATION_NOTIFICATION_OPENED_SETTINGS = 2173;
 }
 
 /**
