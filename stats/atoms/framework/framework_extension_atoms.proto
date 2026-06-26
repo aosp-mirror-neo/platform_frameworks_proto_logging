@@ -189,6 +189,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional NotifyChangeCallReported notify_change_call_reported = 1388
       [(module_name) = "framework"];
+  optional NativeRelroReservationReported native_relro_reservation_reported = 1391
+      [(module_name) = "framework"];
 }
 
 /**
@@ -2371,4 +2373,18 @@ message NotifyChangeCallReported {
   // Observer Count at the time of notifyChange call
   // Includes observers where notifyForDescendants = true
   optional int32 observer_count = 3;
+}
+
+/**
+ * Logs the outcome of reserving address space for RELRO sharing.
+ * Logged from: frameworks/base/libs/native_activity_thread/src/library_loader.rs
+ *
+ * Estimated logging rate:
+ *   Peak: 1 time per system boot.
+ *   Avg: 1 time per system boot.
+ */
+message NativeRelroReservationReported {
+  optional bool success = 1;
+  optional int32 errno_value = 2;
+  optional int64 reserved_size = 3;
 }
