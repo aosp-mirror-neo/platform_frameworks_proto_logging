@@ -9719,6 +9719,13 @@ message ProcessMemorySnapshot {
     // The process state of the process.
     // See android.app.ProcessStateEnum.
     optional android.app.ProcessStateEnum process_state = 15;
+
+    // Tracks the time since the process changed into the state reported in process_state
+    // based on uptime
+    optional int64 current_time_in_state_millis = 16 [(unit) = UNIT_MILLISECONDS];
+
+    // Tracks the duration of the process since start, based on uptime
+    optional int64 process_duration_millis = 17 [(unit) = UNIT_MILLISECONDS];
 }
 
 /*
