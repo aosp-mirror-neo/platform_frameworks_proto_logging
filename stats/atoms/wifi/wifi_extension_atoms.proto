@@ -540,6 +540,8 @@ message WifiSettingInfo {
         WIFI_USD_PUBLISHER_SUPPORTED = 15;
         // Whether USD subscriber is supported
         WIFI_USD_SUBSCRIBER_SUPPORTED = 16;
+        // Whether the device supports WFD R2 feature.
+        WIFI_DIRECT_R2_SUPPORTED = 17;
     }
 
     // Name of the Wifi setting
