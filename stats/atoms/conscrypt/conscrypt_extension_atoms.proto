@@ -58,10 +58,11 @@ message CertificateTransparencyVerificationReported {
   // Why was the verification triggered? Is it a default or opt-in by the app?
   optional VerificationReason reason = 2;
 
-  // Log list version and the compatibility version.
+  // Log list version, compatibility version, and timestamp.
   optional LogListCompatibilityVersion policy_compatibility_version = 3;
   optional int32 major_version = 4;
   optional int32 minor_version = 5;
+  optional int64 timestamp_millis = 10 [(unit) = UNIT_MILLISECONDS];
 
   // The number of SCTs found for each origin.
   optional int32 num_cert_scts = 6;
