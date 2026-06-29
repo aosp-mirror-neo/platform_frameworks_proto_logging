@@ -35,14 +35,25 @@ enum BundleTypes {
 }
 
 /**
- * Enum representing the key used for a notification adjustment.
+ * Enum representing various kinds of notification adjustments.
  *
- * Meant to be analogous to the strings defined in
+ * For use in logging opt-in/out preferences for assistant adjustments.
+ *
+ * Entries beginning with KEY_ are analogous to the strings defined in
  * frameworks/base/core/java/android/service/notification/Adjustment.java#Keys,
  * but the enum contains only the adjustment keys that are used in logging.
+ *
+ * Entries beginning with RULE_ represent a specific notification rule
+ * (for example, system highlights).
+ *
+ * FEATURE_INTELLIGENCE is a top-level indicator for whether the assistant
+ * (source of these adjustments) is permitted at all.
  */
 enum AdjustmentKey {
     KEY_UNKNOWN = 0;
     KEY_TYPE = 1;
     KEY_SUMMARIZATION = 2;
+    FEATURE_INTELLIGENCE = 3;
+    KEY_NOTIFICATION_RULES = 4;
+    RULE_IMPORTANT_NOTIFICATIONS = 5;
 }
