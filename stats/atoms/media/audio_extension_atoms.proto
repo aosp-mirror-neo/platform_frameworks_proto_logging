@@ -34,6 +34,8 @@ extend Atom {
       [(module_name) = "audio"];
   optional RingtoneRestoreReported ringtone_restore_reported = 1368
       [(module_name) = "framework"];
+  optional AudioVolumeIndexChanged audio_volume_index_changed = 1413
+      [(module_name) = "media_metrics"];
 }
 
 /**
@@ -134,4 +136,23 @@ message HfpAudioDisconnectReported {
   optional int32 uid = 1 [(is_uid) = true];
   optional android.media.audio.HfpAudioDisconnectReason reason = 2;
   optional bool is_sco_selected = 3;
+}
+
+/**
+ * Logs when the volume index of an audio stream changes.
+ * Logged from:
+ *   frameworks/av/services/mediametrics/AudioPowerUsage.cpp
+ */
+message AudioVolumeIndexChanged {
+    // The stream type (e.g. AUDIO_STREAM_MUSIC = 3)
+    optional int32 stream_type = 1;
+
+    // The output device (represented as audio_devices_t bitmask)
+    optional int32 device = 2;
+
+    // The new volume index
+    optional int32 volume_index = 3;
+
+    // The maximum volume index for this stream
+    optional int32 max_volume_index = 4;
 }
