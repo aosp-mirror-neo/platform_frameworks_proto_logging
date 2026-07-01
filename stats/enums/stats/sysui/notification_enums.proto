@@ -18,7 +18,10 @@ syntax = "proto2";
 
 package android.stats.sysui;
 
-// Enum used in NotificationReported and NotificationChannelModified atoms
+// Enum used in NotificationReported and NotificationChannelModified atoms.
+// Note that while many of these values are equivalent to the corresponding
+// notification importance constants defined in NotificationManager.java,
+// some of the values have diverged so it is not a 1-1 correspondence.
 enum NotificationImportance {  // Constants from NotificationManager.java
   IMPORTANCE_UNSPECIFIED = -1000;  // Should not occur for real notifications.
   IMPORTANCE_NONE = 0;  // No importance: does not show in the shade.
@@ -27,6 +30,7 @@ enum NotificationImportance {  // Constants from NotificationManager.java
   IMPORTANCE_DEFAULT = 3;  // Shows everywhere, makes noise, no heads-up.
   IMPORTANCE_HIGH = 4;  // Shows everywhere, makes noise, heads-up, may full-screen.
   IMPORTANCE_IMPORTANT_CONVERSATION = 5;  // High + isImportantConversation().
+  IMPORTANCE_MAX = 6;  // High + elevated prominence. Only set by the system.
 }
 
 // Enum used in NotificationMemoryUse and NotificationDismissed protos.

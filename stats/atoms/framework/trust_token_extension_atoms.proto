@@ -139,8 +139,12 @@ message RefreshTrustTokenFinished {
  * Logs the internal state in TrustTokenManagerService.
  * Pulled from
  * frameworks/base/services/core/java/com/android/server/security/talisman/TrustTokenManagerService.java
+ *
+ * Next ID: 7
  */
 message TrustTokenState {
+  // Whether the service is initialized.
+  optional bool initialized = 6;
   // Whether there's TrustTokenService on the device.
   optional bool has_provider = 1;
   // Whether the service has a valid TrustAnchor.
