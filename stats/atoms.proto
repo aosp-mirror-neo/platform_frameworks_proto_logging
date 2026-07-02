@@ -2131,6 +2131,7 @@ message Atom {
     extensions 1389; // DocsUiAiConsentStatusReported docs_ui_ai_consent_status_reported
     extensions 1390; // DocsUiSummaryProviderStateReported docs_ui_summary_provider_state_reported
     extensions 1391; // NativeRelroReservationReported native_relro_reservation_reported
+    extensions 1392; // AppLockEnabledStateChanged app_lock_enabled_state_changed
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
@@ -2564,6 +2565,7 @@ message Atom {
     extensions 10271; // Keystore2KeyOperationStreamingStats keystore2_key_operation_streaming_stats
     extensions 10272; // SlabInfo slab_info
     extensions 10273; // MessagingReadRestrictionInfo messaging_read_restriction_info
+    extensions 10274; // AppLockDailySnapshot app_lock_daily_snapshot
     extensions 99999; // Atom99999 atom_99999
 
     // }}} End pulled Android platform extension atoms.
