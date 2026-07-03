@@ -54,6 +54,8 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrMediaPlaybackReported micro_xr_media_playback_reported = 1376
       [(module_name) = "microxr"];
+  optional MicroXrAudioAmplifierStarted micro_xr_audio_amplifier_started = 1394
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -944,4 +946,40 @@ message MicroXrMcuVirtualHingeReported {
   optional float failed_init_avg_angle_frame_gyro_to_hinge_deg = 9;
   optional float failed_init_avg_angle_temple_accel_to_hinge_deg = 10;
   optional float failed_init_avg_angle_temple_gyro_to_hinge_deg = 11;
+}
+
+/**
+ * Logged at the start of a playback session when the MCU audio amplifier is
+ * successfully started/restarted. Measures the detailed latency breakdown
+ * from the Host play trigger (T0) to actual hardware sound production (T_amp).
+ *
+ * Due to AP-side mixing, multiple rapid consecutive UI sounds are mixed into
+ * a single physical stream. Consequently, only the first sound that initiates
+ * the physical stream will trigger this event; subsequent mixed-in sounds
+ * do not generate individual latency metrics.
+ *
+ * Estimated Logging Rate:
+ *   Logged once per successful physical audio stream start.
+ *   Average on the order of tens or hundreds per day at most.
+ */
+message MicroXrAudioAmplifierStarted {
+  // Unique session ID randomly generated per playback session (boot-scoped).
+  // Used to correlate the MCU hardware start event with the AP play trigger,
+  // and to deduplicate events under connection retries or mixed streams.
+  optional int64 session_id = 1;
+
+  // The total latency from Host play trigger to Amplifier started, in
+  // milliseconds. Includes Host-to-MCU IPC transport delay, MCU
+  // queueing/processing, and amplifier hardware startup.
+  optional int64 total_latency_ms = 2 [(unit) = UNIT_MILLISECONDS];
+
+  // Time spent in MCU software queueing and processing before triggering the
+  // amplifier, in milliseconds.
+  optional int64 mcu_processing_latency_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+  // The actual hardware startup, PLL lock, and calibration time of the physical
+  // amplifier chip (representing the duration of the hardware enablement and
+  // calibration sequence, e.g., audio_amplifier amp_.Start() execution),
+  // in milliseconds.
+  optional int64 amp_start_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
 }
