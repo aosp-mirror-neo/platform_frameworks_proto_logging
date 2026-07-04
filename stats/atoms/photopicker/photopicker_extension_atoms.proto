@@ -73,6 +73,9 @@ extend Atom {
   optional PhotopickerSelectionParamsReported
       photopicker_selection_params_reported = 1364
       [(module_name) = "mediaprovider"];
+  optional PhotopickerImageTranscodingDetailsLogged
+      photopicker_image_transcoding_details_logged = 1416
+      [(module_name) = "mediaprovider"];
 }
 
 /*
@@ -298,4 +301,25 @@ message PhotopickerSelectionParamsReported {
   optional int64 min_media_item_resolution_pixels = 6;
   optional android.photopicker.MediaType mime_types = 7;
   optional int64 max_selection_batch_size_bytes = 8 [(unit) = UNIT_BYTES];
+}
+
+/**
+ * Logs details about the image transcoding events.
+ *
+ * Logged from:
+ *   packages/providers/MediaProvider/photopicker/src/com/android/photopicker/features/preparemedia/MediaPreparerViewModel.kt
+ *
+ * Estimated Logging Rate:
+ *   Peak: 10 times in 1 min | Avg: <5 in 1 day
+ */
+message PhotopickerImageTranscodingDetailsLogged {
+  // Unique ID representing a single PhotoPicker session.
+  optional int32 session_id = 1;
+  // Information of the source image before transcoding.
+  optional int32 width = 2;
+  optional int32 height = 3;
+  optional int64 size_bytes = 4 [(unit) = UNIT_BYTES];
+  optional android.photopicker.ImageMimeType mime_type = 5;
+  // Information of the output image after transcoding (-1 if not transcoded yet or unavailable).
+  optional int64 transcoded_size_bytes = 6 [(unit) = UNIT_BYTES];
 }
