@@ -1,13 +1,4 @@
-jeffreyhuang@google.com
-klausecker@google.com
-monicamwang@google.com
-muhammadq@google.com
-rslawik@google.com
-singhtejinder@google.com
-stwu@google.com
-thomasallerton@google.com
-yaochen@google.com
-
+include /AMC_OWNERS
 # Settings UI
 per-file settings_enums.proto=edgarwang@google.com,chiujason@google.com,cipson@google.com
 
