@@ -757,6 +757,18 @@ message MicroXrMcuDonDoffTriggerReported {
 
   // Doff trigger by a charging case event.
   optional int64 doff_trigger_charging_case = 13;
+
+  // Doff trigger by a hall sensor folded event.
+  optional int64 doff_trigger_hall_sensor_folded = 14;
+
+  // Don trigger by a moving out of charging case event when wear detection is disabled.
+  optional int64 don_trigger_out_of_charging_case_wd_disabled = 15;
+
+  // Don trigger by a hall sensor unfolded event when wear detection is disabled.
+  optional int64 don_trigger_hall_sensor_unfolded_wd_disabled = 16;
+
+  // Whether the device has prox sensor startup calibration.
+  optional bool has_startup_calibration = 17;
 }
 
 
