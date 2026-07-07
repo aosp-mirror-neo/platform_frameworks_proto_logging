@@ -58,6 +58,7 @@ cc_library {
         include_dirs: [
             "external/protobuf/src",
         ],
+        local_include_dirs: ["."],
     },
     host_supported: true,
     device_supported: false,
