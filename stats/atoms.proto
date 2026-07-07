@@ -2134,6 +2134,7 @@ message Atom {
     extensions 1392; // AppLockEnabledStateChanged app_lock_enabled_state_changed
     extensions 1393; // DocsUiFileOpenReported docs_ui_file_open_reported
     extensions 1394; // MicroXrAudioAmplifierStarted micro_xr_audio_amplifier_started
+    extensions 1395; // PostGcNativeClassAllocationReported post_gc_native_class_allocation_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
