@@ -64,6 +64,7 @@ cc_test {
         type: "full",
         include_dirs: [
             "external/protobuf/src",
+            "frameworks/proto_logging/stats",
         ],
     },
 }

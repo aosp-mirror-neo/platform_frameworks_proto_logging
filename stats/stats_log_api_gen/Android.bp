@@ -181,6 +181,7 @@ cc_test_host {
     proto: {
         include_dirs: [
             "external/protobuf/src",
+            "frameworks/proto_logging/stats",
         ],
     },
 
@@ -231,6 +232,9 @@ cc_atomslog_library_static {
         "test_vendor_atoms.proto",
     ],
     host_supported: true,
+    proto: {
+        include_dirs: ["frameworks/proto_logging/stats"],
+    },
 }
 
 rust_test_host {
