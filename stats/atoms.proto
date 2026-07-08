@@ -11196,6 +11196,7 @@ message DocsUIPickResultReported {
     optional android.stats.docsui.Root picked_from = 5;
     optional android.stats.docsui.MimeType mime_type = 6;
     optional int32 repeatedly_pick_times = 7;
+    optional android.stats.docsui.SearchResultType search_result_type = 8;
 }
 
 /** Logs the drag and drop of files.
