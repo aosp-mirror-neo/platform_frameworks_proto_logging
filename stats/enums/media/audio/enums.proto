@@ -443,6 +443,8 @@ enum PerformanceMode {
   PERFORMANCE_MODE_POWER_SAVING = 11;
   // Reducing latency is more important than battery life.
   PERFORMANCE_MODE_LOW_LATENCY = 12;
+  // Power saving performance mode for offloaded streams (PCM offload).
+  PERFORMANCE_MODE_POWER_SAVING_OFFLOADED = 13;
 }
 
 // The mode requested for sharing the device
