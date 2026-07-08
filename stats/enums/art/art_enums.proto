@@ -69,6 +69,9 @@ enum ArtDatumDeltaId {
   // Attempts to modify app defined static final fields.
   ART_DATUM_DELTA_APP_STATIC_FINAL_FIELD_OVERWRITE_COUNT = 41;
 
+  // Attempts to modify @Stable fields.
+  ART_DATUM_DELTA_STABLE_FIELD_OVERWRITE = 42;
+
   reserved 1, 2, 4, 7, 10, 11, 12, 13, 14, 15, 18, 19, 20, 22, 23, 24, 25, 26, 27;
 }
 
