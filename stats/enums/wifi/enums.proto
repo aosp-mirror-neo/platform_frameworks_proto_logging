@@ -700,3 +700,9 @@ enum WifiPowerStatsReportedEvent {
     EVENT_P2P_GC_REMOVED = 13;
 }
 
+enum WifiPowerStatsReportedStatsSource {
+    STATS_SOURCE_UNKNOWN = 0;
+    STATS_SOURCE_LEGACY = 1;
+    STATS_SOURCE_NEW_POWER_STATS = 2;
+}
+
