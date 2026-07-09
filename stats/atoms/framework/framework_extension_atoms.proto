@@ -191,6 +191,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional NativeRelroReservationReported native_relro_reservation_reported = 1391
       [(module_name) = "framework"];
+  optional PostGcNativeClassAllocationReported post_gc_native_class_allocation_reported = 1395
+      [(module_name) = "framework"];
 }
 
 /**
@@ -898,6 +900,10 @@ message PostGCMemorySnapshot {
     optional int32 uid = 1 [(is_uid) = true];
 
     // The process name.
+    // Uses the name returned by Process.myProcessName(), which is the name the system thinks
+    // the process is.
+    // However, this could be different than the actual process name if someone changes
+    // the process name using native code (using pthread_setname_np()).
     optional string process_name = 2;
 
     // The pid of the process.
@@ -2387,4 +2393,48 @@ message NativeRelroReservationReported {
   optional bool success = 1;
   optional int32 errno_value = 2;
   optional int64 reserved_size = 3;
+}
+
+/**
+ * Logs the post-GC native allocation memory state for a single class in a process.
+ *
+ * Logged from:
+ *   frameworks/base/core/java/com/android/internal/os/logging/MetricsLoggerWrapper.java
+ *
+ * Estimated Logging Rate:
+ *   Avg: Emitted every time a garbage collection completes in any process.
+ *   Emitted multiple times per GC event (once for each class with registered
+ *   native allocations, e.g. Bitmap).
+ */
+message PostGcNativeClassAllocationReported {
+    // The process uid
+    optional int32 uid = 1 [(is_uid) = true];
+
+    // The process name.
+    // Uses the name returned by Process.myProcessName(), which is the name the system thinks
+    // the process is.
+    // However, this could be different than the actual process name if someone changes
+    // the process name using native code (using pthread_setname_np()).
+    optional string process_name = 2;
+
+    // The pid of the process.
+    optional int32 pid = 3;
+
+    // The current OOM score adjustment value.
+    optional int32 oom_score_adj = 4;
+
+    // The name of the class with native allocations registered (e.g., "android.graphics.Bitmap")
+    optional string native_allocation_class = 5;
+
+    // Number of malloced native allocations registered for this class
+    optional int32 malloced_count = 6;
+
+    // Memory size in kilobytes of malloced native allocations registered for this class
+    optional int32 malloced_kilobytes = 7 [(unit) = UNIT_KILOBYTES];
+
+    // Number of nonmalloced native allocations registered for this class
+    optional int32 nonmalloced_count = 8;
+
+    // Memory size in kilobytes of nonmalloced native allocations registered for this class
+    optional int32 nonmalloced_kilobytes = 9 [(unit) = UNIT_KILOBYTES];
 }
