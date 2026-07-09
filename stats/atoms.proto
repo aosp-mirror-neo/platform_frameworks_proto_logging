@@ -9661,7 +9661,7 @@ message ProcessMemoryHighWaterMark {
  * Pulled from StatsCompanionService for all managed processes (from ActivityManagerService)
  * and for selected native processes.
  *
- * Next tag: 16
+ * Next tag: 19
  */
 message ProcessMemorySnapshot {
     // The uid if available. -1 means not available.
@@ -9729,6 +9729,9 @@ message ProcessMemorySnapshot {
 
     // Tracks the duration of the process since start, based on uptime
     optional int64 process_duration_millis = 17 [(unit) = UNIT_MILLISECONDS];
+
+    // Whether the process was spawned from the native or legacy zygote variant.
+    optional ProcessStartTime.HostingZygoteVariant hosting_zygote_variant = 18;
 }
 
 /*
