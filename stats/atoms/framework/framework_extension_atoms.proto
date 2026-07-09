@@ -2437,4 +2437,8 @@ message PostGcNativeClassAllocationReported {
 
     // Memory size in kilobytes of nonmalloced native allocations registered for this class
     optional int32 nonmalloced_kilobytes = 9 [(unit) = UNIT_KILOBYTES];
+
+    // The process state based on ProcessStateEnum.
+    // Mapping based on ActivityManager.processStateAmToProto().
+    optional android.app.ProcessStateEnum process_state = 10;
 }
