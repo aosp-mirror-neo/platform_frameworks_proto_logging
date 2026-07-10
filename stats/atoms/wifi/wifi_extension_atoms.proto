@@ -1260,6 +1260,9 @@ message WifiPowerStatsReported {
 
     // Event that triggers reporting
     optional android.net.wifi.WifiPowerStatsReportedEvent reporting_event = 23;
+
+    // Stats source of the power stats.
+    optional android.net.wifi.WifiPowerStatsReportedStatsSource stats_source = 24;
 }
 
 /**

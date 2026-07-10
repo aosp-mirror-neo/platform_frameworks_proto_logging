@@ -227,6 +227,7 @@ enum HdrFormat {
     HDR_TYPE_HDR10 = 2;
     HDR_TYPE_HLG = 3;
     HDR_TYPE_HDR10_PLUS = 4;
+    HDR_TYPE_HLG_PLUS = 6;
 }
 enum MatchContentFrameRatePreference {
    MATCH_CONTENT_FRAMERATE_UNKNOWN = 0;

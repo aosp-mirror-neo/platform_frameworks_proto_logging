@@ -1,0 +1,362 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.os.statsd.scheduling;
+
+option java_package = "com.android.os.scheduling";
+option java_multiple_files = true;
+
+import "frameworks/proto_logging/stats/atoms.proto";
+import "frameworks/proto_logging/stats/atom_field_options.proto";
+
+extend Atom {
+  // Logged when a client registers a reboot request with the scheduler.
+  optional RebootSchedulerRequestScheduled reboot_scheduler_request_scheduled = 1396;
+
+  // Logged when a reboot request is cancelled.
+  optional RebootSchedulerRequestCancelled reboot_scheduler_request_cancelled = 1397;
+
+  // Logged when reboot conditions are evaluated.
+  optional RebootSchedulerConditionEvaluated reboot_scheduler_condition_evaluated = 1398;
+
+  // Logged when the reboot is executed.
+  optional RebootSchedulerRequestExecuted reboot_scheduler_request_executed = 1399;
+
+  // Logged when critical system errors occur.
+  optional RebootSchedulerErrorOccurred reboot_scheduler_error_occurred = 1400;
+
+  // Logged when the user responds to the pre-reboot dialog.
+  optional RebootSchedulerDialogResponse reboot_scheduler_dialog_response = 1401;
+
+  // Logged when client preparation (handshake) is initiated.
+  optional RebootSchedulerClientPrepInitiated reboot_scheduler_client_prep_initiated = 1402;
+
+  // Logged when client preparation (handshake) is completed.
+  optional RebootSchedulerClientPrepCompleted reboot_scheduler_client_prep_completed = 1403;
+
+  // Logged post-reboot when CE storage is successfully unlocked.
+  optional RebootSchedulerRorStorageUnlocked reboot_scheduler_ror_storage_unlocked = 1404;
+
+  // Logged post-reboot on the first user unlock.
+  optional RebootSchedulerFirstUnlockReported reboot_scheduler_first_unlock_reported = 1405;
+}
+
+/**
+ * Mappings for the reboot trigger mechanism requested by the client.
+ */
+enum RebootMechanism {
+  REBOOT_MECHANISM_UNKNOWN = 0;
+  REBOOT_MECHANISM_RESUME_ON_REBOOT = 1;
+  REBOOT_MECHANISM_REGULAR_REBOOT = 2;
+}
+
+/**
+ * Mappings for the reboot mode requested by the client.
+ */
+enum RebootMode {
+  REBOOT_MODE_UNKNOWN = 0;
+  REBOOT_MODE_IMMEDIATE_WHEN_READY = 1;
+  REBOOT_MODE_WITHIN_WINDOW = 2;
+}
+
+/**
+ * Mappings for the condition identifiers used in reboot scheduling.
+ */
+enum ConditionIdentifier {
+  CONDITION_UNSPECIFIED = 0;
+  CONDITION_CHARGING_REQUIRED = 1;
+  CONDITION_NO_ALARM_IN_TEN_MINUTES = 2;
+  CONDITION_DEVICE_NOT_IN_SOS_MODE = 3;
+  CONDITION_DEVICE_NOT_IN_CALL = 4;
+  CONDITION_DEVICE_IDLE = 5;
+  CONDITION_MINIMUM_BATTERY_LEVEL = 6;
+  CONDITION_MINIMUM_STORAGE_SPACE = 7;
+  CONDITION_NETWORK_AVAILABILITY = 8;
+}
+
+/**
+ * Pushed immediately when a rebooting client successfully registers a reboot
+ * request with the Reboot Scheduler.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootScheduler.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 5 times per device per day.
+ *  Avg: 1 time per device per month.
+ */
+message RebootSchedulerRequestScheduled {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  // The UID of the client that scheduled the reboot request.
+  optional int32 client_uid = 2 [(is_uid) = true];
+
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  optional RebootMode reboot_mode = 4;
+  optional RebootMechanism reboot_mechanism = 5;
+
+  optional int32 delay_days = 6;
+  optional bool is_dialog_disabled = 7;
+  optional bool is_exclusive = 8;
+  optional bool requires_notification = 9;
+
+  optional bool require_charging = 10;
+  optional int32 minimum_battery_percentage = 11 [(unit) = UNIT_PERCENTAGE];
+  optional int64 minimum_space_bytes = 12 [(unit) = UNIT_BYTES];
+}
+
+/**
+ * Logs when an active request is cancelled by the requesting client via cancelReboot(tag).
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootScheduler.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 5 times per device per day.
+ *  Avg: 1 time per device per month.
+ */
+message RebootSchedulerRequestCancelled {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  enum CancelSource {
+    CANCEL_SOURCE_UNKNOWN = 0;
+    CANCEL_BY_CLIENT = 1;
+    CANCEL_BY_SYSTEM_OVERRIDE = 2;
+  }
+  optional CancelSource cancel_source = 4;
+}
+
+/**
+ * Logs the evaluation status after each individual condition is run.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/condition/Condition.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 500 times per device per day.
+ *  Avg: 50 times per device per day.
+ */
+message RebootSchedulerConditionEvaluated {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  // Maps to com.android.server.scheduling.rebootscheduler.condition.ConditionIdentifier
+  optional ConditionIdentifier condition_id = 4;
+  optional bool is_met = 5;
+}
+
+/**
+ * Logs at the exact moment the scheduler triggers the native system reboot.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootScheduler.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 2 times per device per day.
+ *  Avg: 1 time per device per month.
+ */
+message RebootSchedulerRequestExecuted {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  optional RebootMode reboot_mode = 4;
+  optional RebootMechanism reboot_mechanism = 5;
+  optional int64 trigger_latency_millis = 6 [(unit) = UNIT_MILLISECONDS];
+
+  enum PrepStatus {
+    PREP_STATUS_UNKNOWN = 0;
+    PREP_SUCCESS = 1;
+    PREP_FAILED = 2;
+    PREP_NOT_ATTEMPTED = 3;
+  }
+  optional PrepStatus ror_preparation_status = 7;
+}
+
+/**
+ * Logs whenever critical system exceptions, binder crashes, or internal operation failures occur.
+ *
+ * Logged from:
+ *     packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootScheduler.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 10 times per device per day.
+ *  Avg: 1 time per device per day.
+ */
+message RebootSchedulerErrorOccurred {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  enum ErrorCode {
+    ERROR_UNKNOWN = 0;
+    ERROR_INTERNAL_ERROR = 1;
+    ERROR_NOT_CAPTURED_LSKF = 2;
+    ERROR_RESUME_ON_REBOOT_FAILED = 3;
+    ERROR_REGULAR_REBOOT_FAILED = 4;
+    ERROR_CLIENT_NOTIFICATION_FAILED = 5;
+  }
+  optional ErrorCode error_code = 4;
+}
+
+/**
+ * Logs when the pre-reboot dialog prompts the user, capturing the outcome.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootEvaluationCoordinator.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 10 times per device per day.
+ *  Avg: 1 time per device per month.
+ */
+message RebootSchedulerDialogResponse {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  enum ResponseType {
+    RESPONSE_UNKNOWN = 0;
+    // User accepted the reboot.
+    RESPONSE_REBOOT_NOW = 1;
+    // User postponed the reboot.
+    RESPONSE_POSTPONE = 2;
+    // Automatic reboot proceeds after timeout.
+    RESPONSE_TIMEOUT_AUTO_REBOOT = 3;
+    // Dialog dismissed due to phone event (e.g., incoming call, screen off).
+    RESPONSE_DISMISSED_BY_SYSTEM = 4;
+  }
+  optional ResponseType response_type = 4;
+  optional int32 postpone_count = 5;
+}
+
+/**
+ * Logs the exact moment the platform service begins binding to the client's listener binder before executing the OnRebootPreparedListener callback.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootEvaluationCoordinator.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 5 times per device per day.
+ *  Avg: 1 time per device per month.
+ */
+message RebootSchedulerClientPrepInitiated {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+}
+
+/**
+ * Logs when the client responds to the preparation callback via PreparedRebootCallback with onSuccess or onFailure(String reason).
+ *
+ * Estimated Logging Rate:
+ *  Peak: 5 times per device per day.
+ *  Avg: 1 time per device per month.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootEvaluationCoordinator.java
+ */
+message RebootSchedulerClientPrepCompleted {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  enum Status {
+    STATUS_UNKNOWN = 0;
+    STATUS_SUCCESS = 1;
+    STATUS_FAILURE = 2;
+    STATUS_TIMED_OUT = 3;
+  }
+  optional Status status = 4;
+
+  optional int64 prep_duration_millis = 5 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs post-reboot to verify if the CE (Credential Encrypted) storage was successfully unlocked using Resume-on-Reboot.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootScheduler.java
+ *
+ * Estimated Logging Rate:
+ *  Peak: 2 times per device per day.
+ *  Avg: 1 time per device per month.
+ */
+message RebootSchedulerRorStorageUnlocked {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  enum UnlockStatus {
+    UNLOCK_STATUS_UNKNOWN = 0;
+    UNLOCK_SUCCESS = 1;
+    UNLOCK_FAILURE = 2;
+  }
+  optional UnlockStatus unlock_status = 4;
+}
+
+/**
+ * Logs the exact moment the user first dismisses the lockscreen (LSKF unlock) after a reboot.
+ *
+ * Estimated Logging Rate:
+ *  Peak: 2 times per device per day.
+ *  Avg: 1 time per device per month.
+ *
+ * Logged from:
+ *      packages/modules/Scheduling/service/java/com/android/server/scheduling/rebootscheduler/RebootScheduler.java
+ */
+message RebootSchedulerFirstUnlockReported {
+  // A transient, randomly generated 64-bit identifier. Used solely as a correlation
+  // key (Session ID) to link events across the lifecycle of a single reboot request.
+  optional int64 request_id = 1;
+  optional int32 client_uid = 2 [(is_uid) = true];
+  // Tag set by the client, which allows distinguishing between the Google Play Services.
+  optional string tag = 3;
+
+  optional int64 unlock_latency_millis = 4 [(unit) = UNIT_MILLISECONDS];
+  optional bool ror_successful = 5;
+}
