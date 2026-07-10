@@ -12453,6 +12453,14 @@ message SplitscreenUIChanged {
         FULLSCREEN_SHORTCUT = 11;
         DESKTOP_MODE = 12;
         FULLSCREEN_REQUEST = 13;
+        CHILD_TASK_ENTER_BUBBLE = 14;
+        DRAG_TO_FULLSCREEN = 15;
+        SHELL_COMMAND = 16;
+        // Indicates that the split-screen transition was aborted because one of the apps failed to launch
+        // (e.g. immediately crashed, blocked by system restrictions, or bypassed due to a trampoline activity).
+        APP_LAUNCH_ABORTED_BY_SYSTEM = 17;
+        // Indicates that the split-screen transition animation was cancelled (e.g. preempted by user going home or back).
+        TRANSITION_CANCELLED = 18;
     }
 
     // The event action
