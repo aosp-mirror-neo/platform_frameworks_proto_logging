@@ -1705,6 +1705,7 @@ message ImplicitUriGrantEventReported {
     optional GrantType grant_type = 2;
     optional AccessType access_type = 3;
     optional ActionType action_type = 4;
+    optional int32 target_sdk_version = 5;
 }
 
 /**
