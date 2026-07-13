@@ -22,7 +22,7 @@ option java_package = "com.android.os.art";
 option java_multiple_files = true;
 
 // Indicates which kind of measurement ART is reporting as increments / deltas.
-// Next ID: 43
+// Next ID: 44
 enum ArtDatumDeltaId {
   ART_DATUM_DELTA_INVALID = 0;
 
@@ -71,6 +71,9 @@ enum ArtDatumDeltaId {
 
   // Attempts to modify @Stable fields.
   ART_DATUM_DELTA_STABLE_FIELD_OVERWRITE = 42;
+
+  // Attempts to synchronize on value class instances.
+  ART_DATUM_DELTA_SYNCHRONIZATION_ON_VALUE_CLASS = 43;
 
   reserved 1, 2, 4, 7, 10, 11, 12, 13, 14, 15, 18, 19, 20, 22, 23, 24, 25, 26, 27;
 }
