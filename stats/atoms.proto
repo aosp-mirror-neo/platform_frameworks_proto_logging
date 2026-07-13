@@ -2148,6 +2148,7 @@ message Atom {
     extensions 1406; // UssdRequestReported ussd_request_reported
     extensions 1407; // PrimaryVibratorRoutingBootReported primary_vibrator_routing_boot_reported
     extensions 1408; // VerboseVendorLoggingStateChanged verbose_vendor_logging_state_changed
+    extensions 1409; // SelfBroadcastRedirected self_broadcast_redirected
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.

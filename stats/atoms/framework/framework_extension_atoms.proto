@@ -193,6 +193,7 @@ extend Atom {
       [(module_name) = "framework"];
   optional PostGcNativeClassAllocationReported post_gc_native_class_allocation_reported = 1395
       [(module_name) = "framework"];
+  optional SelfBroadcastRedirected self_broadcast_redirected = 1409 [(module_name) = "framework"];
 }
 
 /**
@@ -2447,4 +2448,39 @@ message PostGcNativeClassAllocationReported {
     // The process state based on ProcessStateEnum.
     // Mapping based on ActivityManager.processStateAmToProto().
     optional android.app.ProcessStateEnum process_state = 10;
+}
+
+/**
+ * Logs when a self-broadcast is redirected to the client side.
+ *
+ * Logged from:
+ *      frameworks/base/services/core/java/com/android/server/am/BroadcastQueueImpl.java
+ */
+message SelfBroadcastRedirected {
+    /** The package uid of the process (both sender and receiver). */
+    optional int32 uid = 1 [(is_uid) = true];
+
+    /** The action name of the broadcast. */
+    optional string action_name = 2;
+
+    /** The type of the broadcast */
+    optional int32 broadcast_type = 3;
+
+    /** Delivery group policy set for the broadcast */
+    optional android.app.BroadcastDeliveryGroupPolicy delivery_group_policy = 4;
+
+    /** Flags set in the broadcast intent */
+    optional int32 intent_flags = 5;
+
+    /** The procstate of the process */
+    optional android.app.ProcessStateEnum proc_state = 6;
+
+    /** The process name. */
+    optional string process_name = 7;
+
+    /** Number of manifest receivers targeted. */
+    optional int32 num_manifest_receivers = 8;
+
+    /** Number of registered (runtime) receivers targeted. */
+    optional int32 num_registered_receivers = 9;
 }
