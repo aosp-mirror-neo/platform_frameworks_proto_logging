@@ -295,6 +295,30 @@ message LauncherUIChanged {
         SEASCAPE = 2;
     }
     optional RecentsOrientationHandler recents_orientation_handler = 31;
+
+    // Style archetype representing the density and arrangement of items in the layout.
+    enum LayoutArchetype {
+        LAYOUT_ARCHETYPE_UNSPECIFIED = 0;
+        MINIMALIST = 1;
+        BALANCED = 2;
+        MAXIMALIST = 3;
+    }
+
+    // Developer/system-defined unique string identifier for the themed topic.
+    // E.g. "social", "productivity", "gaming".
+    optional string topic_id = 32;
+
+    // True if folder creator was set to automatically remove duplicates from desktop.
+    optional bool folder_creator_remove_duplicates = 33;
+
+    // Number of applications belonging to the topic in the generated folder/layout.
+    optional int32 topic_apps_count = 34;
+
+    // Number of widgets belonging to the topic in the generated layout.
+    optional int32 topic_widgets_count = 35;
+
+    // The layout archetype template used for the generated layout.
+    optional LayoutArchetype layout_archetype = 36;
 }
 
 message LauncherAttributes {
