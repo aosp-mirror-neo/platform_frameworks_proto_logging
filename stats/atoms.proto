@@ -12172,6 +12172,9 @@ message NfcHceTransactionOccurred {
 */
 message NfcAIDConflictOccurred {
     optional string conflicting_aid = 1;
+
+    // The UIDs that have registered the conflicting AID.
+    repeated int32 registered_uids = 2 [(is_uid) = true];
 }
 
 /**
