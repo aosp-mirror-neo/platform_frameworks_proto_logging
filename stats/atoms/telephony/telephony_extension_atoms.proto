@@ -51,11 +51,13 @@ extend Atom {
   // 1348 reserved - MessagingReadRestrictionReported was removed.
   optional StoredMessageSendRequested stored_message_send_requested = 1350
     [(module_name) = "telephony"];
-  // 10208 is reserved due to removing the old atom.
   optional MessagingDbOperationStats messaging_db_operation_stats = 1351
       [(module_name) = "telephony"];
   optional MessagingDbLockContentionStats messaging_db_lock_contention_stats = 1352
       [(module_name) = "telephony"];
+  optional UssdRequestReported ussd_request_reported = 1406
+       [(module_name) = "telephony"];
+  // 10208 is reserved due to removing the old atom.
   optional MessagingReadRestrictionInfo messaging_read_restriction_info
        = 10273 [(module_name) = "telephony"];
 }
@@ -451,3 +453,26 @@ message StoredMessageSendRequested {
     // The type of the message being sent (SMS or SMS_MULTIPART)
     optional android.telephony.OriginalMessageType message_type = 2;
 }
+
+/**
+ * Logs the outcome of a USSD request.
+ *
+ * Logged from:
+ *   packages/services/Telephony/src/com/android/phone/PhoneInterfaceManager.java
+ */
+message UssdRequestReported {
+    // The UID of the calling application.
+    optional int32 calling_uid = 1 [(is_uid) = true];
+
+    enum Outcome {
+        OUTCOME_UNKNOWN = 0;
+        // The USSD request passed all checks and was allowed to be dispatched.
+        OUTCOME_ALLOWED = 1;
+        // The USSD request was blocked (e.g., a security feature to block call
+        // forwarding requests from non-privileged apps).
+        OUTCOME_ERROR_NOT_ALLOWED = 2;
+    }
+    // The outcome of the USSD request handling.
+    optional Outcome outcome = 2;
+}
+
