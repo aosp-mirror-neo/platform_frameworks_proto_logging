@@ -2865,7 +2865,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2220
+// Next ID: 2222
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6525,6 +6525,11 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     STATUS_BAR_SETTINGS = 2220;
+
+    // OPEN: Settings > Privacy > Proactive Assistance (Personal Context)
+    // CATEGORY: SETTINGS
+    // OS: C
+    PERSONAL_CONTEXT = 2221;
 }
 
 // Battery Saver schedule types.
