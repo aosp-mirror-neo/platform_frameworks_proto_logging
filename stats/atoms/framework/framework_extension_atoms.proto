@@ -1982,6 +1982,9 @@ message ZramWritebackEvent {
     PREFETCHED = 14;
     SKIPPED_GPU_MEMORY_TOO_HIGH = 15;
     SKIPPED_DMA_BUF_TOO_HIGH = 16;
+    QUEUED = 17;
+    CANCELED_TOKEN_MISMATCH = 18;
+    CANCELED_UNFROZEN = 19;
   }
   optional EventType event_type = 1;
 
