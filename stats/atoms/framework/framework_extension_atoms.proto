@@ -2358,6 +2358,10 @@ message BinderStatsMetadataReported {
     optional int32 dropped_for_service_per_min_buffer_full = 9;
     optional int32 dropped_for_libbinder_jvm_error = 10;
     optional int32 dropped_for_libbinder_reporting_failed = 11;
+    // Time that the session is monitored for, multiplied by a scaling factor.
+    // The scaling factor is decided by the sharding percentage of process and
+    // aidl methods.
+    optional float scaled_time_monitored_hrs = 12;
 }
 
 /**
