@@ -3357,6 +3357,8 @@ message WifiP2pConnectionReported {
     optional int32 try_count = 12;
     // The Attribution tag to identify the caller
     optional string attribution_tag = 13;
+    // If the connection is using Wi-Fi Direct R2 features
+    optional bool is_wifi_direct_r2_connection = 14;
 }
 
 /**

@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2174
+// Next ID: 2177
 enum Action {
 
     // Reserved for biometrics
@@ -2860,6 +2860,20 @@ enum Action {
     // ACTION: Color Correction Migration Notification Opened Settings
     // CATEGORY: SETTINGS
     ACTION_COLOR_CORRECTION_MIGRATION_NOTIFICATION_OPENED_SETTINGS = 2173;
+
+    // ACTION: Auracast Live Mic > Start Click
+    // SUBTYPE: AudioDeviceInfo type of the mic used
+    ACTION_AURACAST_LIVE_MIC_START_CLICK = 2174;
+
+    // ACTION: Auracast Live Mic > Success Duration
+    // SUBTYPE: Session Duration in seconds
+    // Logged only upon successful session completion.
+    // Serves as both the success metric (numerator) and usage duration.
+    ACTION_AURACAST_LIVE_MIC_SUCCESS = 2175;
+
+    // ACTION: Auracast Live Mic > Setup Fail
+    // SUBTYPE: BluetoothStatusCodes error code (Used for error distribution analysis)
+    ACTION_AURACAST_LIVE_MIC_FAIL = 2176;
 }
 
 /**
