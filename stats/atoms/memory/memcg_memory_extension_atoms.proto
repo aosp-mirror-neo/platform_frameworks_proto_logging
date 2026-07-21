@@ -20,6 +20,7 @@ package android.os.statsd.memory;
 
 import "frameworks/proto_logging/stats/atoms.proto";
 import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/enums/app_shared/app_enums.proto";
 
 option java_package = "com.android.os.memory";
 option java_multiple_files = true;
@@ -89,7 +90,7 @@ message MemcgMemoryHighWaterMarkSnapshot {
 
 
 /*
- * Logs the memcg stats breakdown for a process.
+ * Logs the memcg stats breakdown and process state for a process.
  *
  * Pulled from StatsCompanionService for all managed processes (from ActivityManagerService)
  * and for selected native processes.
@@ -116,9 +117,19 @@ message MemcgMemoryStatSnapshot {
     // Amount of cached filesystem data mapped with mmap().
     optional int32 file_mapped_memory_in_kilobytes = 7;
 
-    // Memory swap peak as tracked by memcg. Read from the memory.swap.current
+    // Memory swap current as tracked by memcg. Read from the memory.swap.current
     // field in /sys/fs/cgroup/../pid_PID/memory.swap.current.
     optional int32 memory_swap_current_in_kilobytes = 8;
+
+    // Process state at time of snapshot (e.g. TOP, FOREGROUND_SERVICE, CACHED_EMPTY).
+    optional android.app.ProcessStateEnum process_state = 9;
+
+    // Cumulative number of times the process hit its memory.high limit since process creation.
+    // Read from 'high' field in /sys/fs/cgroup/../pid_PID/memory.events.
+    optional int32 memory_high_count = 10;
+
+    // Total duration of the process since start in milliseconds.
+    optional int64 total_process_duration_ms = 11 [(unit) = UNIT_MILLISECONDS];
 }
 
 message MemcgMemoryExceedThresholdEvent {
