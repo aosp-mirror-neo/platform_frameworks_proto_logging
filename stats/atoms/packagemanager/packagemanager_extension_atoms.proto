@@ -20,6 +20,7 @@ package android.os.statsd.packagemanager;
 
 import "frameworks/proto_logging/stats/atoms.proto";
 import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/enums/packagemanager/enums.proto";
 
 option java_package = "com.android.os.packagemanager";
 option java_multiple_files = true;
@@ -42,6 +43,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional AppLockDailySnapshot app_lock_daily_snapshot = 10274
       [(module_name) = "framework"];
+  optional PackageInstallerActivityDialogActionReported package_installer_activity_dialog_action_reported = 1417
+      [(module_name) = "packageinstaller"];
 }
 
 /**
@@ -626,20 +629,6 @@ message InitAppScanReported {
  *   frameworks/base/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository;
  */
 message PiaInstallStagesReported {
-  // Enum for install stages
-  enum InstallStage {
-    STAGE_UNKNOWN = 0;
-    STAGE_STAGING = 1;
-    STAGE_READY = 2;
-    STAGE_USER_ACTION_REQUIRED = 3;
-    STAGE_INSTALLING = 4;
-    STAGE_SUCCESS = 5;
-    STAGE_FAILED = 6;
-    STAGE_VERIFICATION_CONFIRMATION_REQUIRED = 7;
-    STAGE_VERIFICATION_FAILURE = 8;
-  }
-
-
 
   // A unique identifier for a single package installation session.
   // This allows correlating multiple events related to the same installation attempt.
@@ -697,4 +686,31 @@ message AppLockDailySnapshot {
 
     // The number of packages that have App Lock enabled for this user.
     optional int32 enabled_app_count = 2;
+}
+
+/**
+ * Logs user interaction events (button clicks) on any of the Package Installer activity screens (e.g.,
+ * confirmation dialogs, permission to install unknown apps).
+
+ * Pushed from:
+ *   frameworks/base/packages/PackageInstaller/src/com/android/packageinstaller/PackageInstallerActivity.java
+ */
+message PackageInstallerActivityDialogActionReported {
+    // The session ID of the active install session.
+    optional int32 session_id = 1;
+
+    // The action the user took.
+    enum UserAction {
+        ACTION_UNSPECIFIED = 0;
+        ACTION_NEGATIVE = 1;  // Clicking "Cancel", "Don't allow"
+        ACTION_NEUTRAL = 2;   // The only example for this is clicking "Allow once" in the three button screen
+        ACTION_POSITIVE = 3;  // Clicking "Always allow", "Install".
+        ACTION_DISMISSED = 4; // Back button, clicked outside, etc.
+    }
+
+    // The list of stages of the process.
+    repeated InstallStage install_stages = 2;
+
+    // The list with user action corresponding to the install stages.
+    repeated UserAction user_actions = 3;
 }
