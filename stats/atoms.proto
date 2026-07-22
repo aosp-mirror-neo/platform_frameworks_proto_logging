@@ -423,7 +423,7 @@ message Atom {
             [(module_name) = "framework"];
         BubbleUIChanged bubble_ui_changed = 149 [(module_name) = "framework"];
         ScheduledJobConstraintChanged scheduled_job_constraint_changed = 150
-            [(module_name) = "framework"];
+            [(module_name) = "framework", deprecated = true];
         BluetoothActiveDeviceChanged bluetooth_active_device_changed = 151
             [(module_name) = "bluetooth"];
         BluetoothA2dpPlaybackStateChanged
@@ -12588,13 +12588,12 @@ message BubbleDeveloperErrorReported {
 }
 
 /**
- * Logs that a job-specific constraint for a scheduled job has changed.
- * DeviceWideJobConstraintChanged will cover constraints that are normally the same for all jobs.
- *
- * Logged from:
- *     frameworks/base/services/core/java/com/android/server/job/controllers/JobStatus.java
+ * Deprecated: No longer logged. Superseded by ScheduledJobStateChanged
+ * (pending_job_reasons and pending_job_reasons_durations_ms) and DeviceWideJobConstraintChanged.
  */
 message ScheduledJobConstraintChanged {
+    option deprecated = true;
+
     repeated AttributionNode attribution_node = 1;
 
     // Name of the job.
