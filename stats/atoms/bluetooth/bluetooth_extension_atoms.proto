@@ -331,6 +331,29 @@ message BluetoothContentProfileErrorReported {
   optional int32 tag = 4;
 }
 
+message BluetoothCarkitInformation {
+  // Car information - Manufacturer name
+  optional string car_manufacturer_name = 1;
+
+  // Car information - Model name
+  optional string car_model_name = 2;
+
+  // Car information - Model year
+  optional string car_model_year = 3;
+
+  // Head unit information - Manufacturer name
+  optional string head_unit_manufacturer_name = 4;
+
+  // Head unit information - Model name
+  optional string head_unit_model_name = 5;
+
+  // Head unit information - Build
+  optional string head_unit_build = 6;
+
+  // Head unit information - Software version
+  optional string head_unit_software_version = 7;
+}
+
 message BluetoothRemoteDeviceInformation {
   // SHA256 hashed Bluetooth device name.
   optional string allowlisted_device_name_hash = 1;
@@ -349,6 +372,9 @@ message BluetoothRemoteDeviceInformation {
 
   // SHA-256 hash of the LE DIS Model Number String (0x2A24)
   optional string allowlisted_dis_model_hash = 6;
+
+  // Car kit information
+  optional BluetoothCarkitInformation carkit_information = 7;
 }
 
 /**
