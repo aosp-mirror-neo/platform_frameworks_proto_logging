@@ -40,6 +40,8 @@ extend Atom {
       [(module_name) = "settings"];
   optional BiometricsEnrollmentTimeline biometrics_enrollment_timeline = 1362
       [(module_name) = "settings"];
+  optional VerboseVendorLoggingStateChanged verbose_vendor_logging_state_changed = 1408
+      [(module_name) = "settings"];
 }
 
 /**
@@ -284,4 +286,20 @@ message BiometricsEnrollmentTimeline {
 
   // Index indicating which multi-user user is enrolling/unenrolling. Eg: 0 for owners, 10+ for others.
   optional int32 user_id = 8;
+}
+
+/**
+ * Logged when the "Enable verbose vendor logging" developer option is toggled.
+ *
+ * Logged from:
+ *   packages/apps/Settings/src/com/android/settings/development/...
+ */
+message VerboseVendorLoggingStateChanged {
+    enum State {
+        STATE_UNKNOWN = 0;
+        STATE_OFF = 1;
+        STATE_ON = 2;
+    }
+    optional State state = 1
+        [(state_field_option) = { exclusive_state: true nested: false }];
 }
