@@ -121,7 +121,7 @@ enum RestoreAction {
 }
 
 // Describes an action triggered by a notification update.
-// Next ID: 4
+// Next ID: 6
 enum NotificationUpdateAction {
   // Unknown notification action
   NOTIFICATION_ACTION_UNKNOWN = 0;
@@ -134,6 +134,12 @@ enum NotificationUpdateAction {
 
   // Notification removed by the source
   NOTIFICATION_ACTION_REMOVE = 3;
+
+  // An update to the notification's own ranking
+  NOTIFICATION_ACTION_RANKING_UPDATE = 4;
+
+  // An update to the ranking of the phone notification associated with this watch notification
+  NOTIFICATION_ACTION_REMOTE_RANKING_UPDATE = 5;
 }
 
 // Describes which transport channel is this notification coming from.
