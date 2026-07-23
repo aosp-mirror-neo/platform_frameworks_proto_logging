@@ -104,6 +104,8 @@ extend Atom {
   optional BluetoothPairingTypeEventReported
       bluetooth_pairing_type_event_reported = 1359
       [(module_name) = "bluetooth"];
+  optional BluetoothControllerErrorReported
+      bluetooth_controller_error_reported = 1411 [(module_name) = "bluetooth"];
 }
 
 /**
@@ -1233,4 +1235,53 @@ message BluetoothRfStatsReported {
   // Packet counter of RSSI delta > 11 dBm
   // Original type: uint32_t
   optional int64 rssi_delta_11_up = 22;
+}
+
+/**
+ * Logs when the Bluetooth controller or HAL encounters a critical fault.
+ * This unifies fatal hardware crashes (e.g., Root Inflammation) and
+ * state-machine command rejections (e.g., Command Disallowed).
+ *
+ * Logged from:
+ *     packages/modules/Bluetooth/system/btif/src/btif_bqr.cc
+ *     packages/modules/Bluetooth/system/hci/src/hci_layer.cc
+ */
+message BluetoothControllerErrorReported {
+  enum ErrorType {
+    ERROR_TYPE_UNKNOWN = 0;
+    // Hardware Failures
+    ERROR_TYPE_BQR_ROOT_INFLAMMATION = 1;
+    ERROR_TYPE_HCI_TIMEOUT = 2;
+    ERROR_TYPE_HARDWARE_ERROR = 3;
+    // HCI Command Errors
+    ERROR_TYPE_COMMAND_DISALLOWED = 4;
+    ERROR_TYPE_UNKNOWN_HCI_COMMAND = 5;
+    ERROR_TYPE_INVALID_HCI_COMMAND_PARAMETERS = 6;
+  }
+
+  // The category of the controller fault.
+  optional ErrorType error_type = 1;
+
+  // Standard Bluetooth Core Specification error code or status.
+  // Set to 0 if the error is vendor-specific.
+  optional int32 error_code = 2;
+
+  // Vendor-specific error code.
+  // Valid only if error_code is 0.
+  optional int32 vendor_specific_error_code = 3;
+
+  // Bluetooth SIG assigned Company Identifier for the controller manufacturer.
+  // E.g., 15 for Broadcom, 29 for Qualcomm.
+  optional int32 manufacturer_id = 4;
+
+  // Firmware version of the Bluetooth controller (LMP subversion).
+  optional int32 firmware_version = 5;
+
+  // The exact 16-bit HCI Command Opcode.
+  // Applicable primarily for HCI Command Errors (e.g., 0x0C).
+  optional int32 command_opcode = 6;
+
+  // Identifier for the remote device/metric id.
+  // Default: 0 if the device's metric id is unknown or not applicable.
+  optional int32 metric_id = 7;
 }
