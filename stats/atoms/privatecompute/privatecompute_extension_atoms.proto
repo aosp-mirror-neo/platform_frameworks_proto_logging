@@ -50,6 +50,8 @@ extend Atom {
   optional NonPccAppAssociationLatencyWithPolicyReported
       non_pcc_app_association_latency_with_policy_reported = 1297
       [(module_name) = "privatecompute"];
+  optional PccBinderInterceptorReported pcc_binder_interceptor_reported = 1410
+      [(module_name) = "framework"];
 }
 
 /**
@@ -305,4 +307,18 @@ message PccInputSanitizationReported {
  */
 message NonPccAppAssociationLatencyWithPolicyReported {
     optional int64 latency_nanos = 1 [(unit) = UNIT_NANOSECONDS];
+}
+
+/**
+ * Event logged when an unauthorized, direct Binder call into the Private Compute Core is blocked.
+ *
+ * <p>Logged from:
+ *   frameworks/base/core/java/android/os/Binder.java
+ *
+ * Estimated Logging Rate:
+ *   Avg: 0 in normal operation. Only triggers during anomalous sandbox evasion attempts.
+ */
+message PccBinderInterceptorReported {
+    optional int32 calling_uid = 1 [(is_uid) = true];
+    optional int32 target_uid = 2 [(is_uid) = true];
 }
