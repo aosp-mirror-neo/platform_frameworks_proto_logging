@@ -2149,6 +2149,7 @@ message Atom {
     extensions 1407; // PrimaryVibratorRoutingBootReported primary_vibrator_routing_boot_reported
     extensions 1408; // VerboseVendorLoggingStateChanged verbose_vendor_logging_state_changed
     extensions 1409; // SelfBroadcastRedirected self_broadcast_redirected
+    extensions 1410; // PccBinderInterceptorReported pcc_binder_interceptor_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
@@ -15188,7 +15189,7 @@ message AppSearchInitializeStatsReported {
 /**
  * Logs detailed stats for querying in AppSearch
  *
- * Next tag: 78
+ * Next tag: 80
  */
 message AppSearchQueryStatsReported {
     // The sampling interval for this specific type of stats
@@ -15443,6 +15444,12 @@ message AppSearchQueryStatsReported {
 
     // Number of raw embedding bytes read from the embedding index for the child query.
     optional int64 child_num_embedding_bytes_read = 77;
+
+    // Number of ANN embeddings scored for the parent query.
+    optional int32 parent_num_ann_embeddings_scored = 78;
+
+    // Number of ANN embeddings scored for the child query.
+    optional int32 child_num_ann_embeddings_scored = 79;
 }
 
 /**
