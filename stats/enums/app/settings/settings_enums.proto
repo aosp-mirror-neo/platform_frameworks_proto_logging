@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2222
+// Next ID: 2224
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6549,6 +6549,10 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: D
     ACCESSIBILITY_COLOR_FILTER_SETTINGS = 2222;
+
+    // OPEN: Settings > Apps > Special app access > Manage contacts
+    // CATEGORY: SETTINGS
+    MANAGE_CONTACTS = 2223;
 }
 
 // Battery Saver schedule types.
