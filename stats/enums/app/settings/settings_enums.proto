@@ -6540,7 +6540,7 @@ enum PageId {
     // OS: C
     STATUS_BAR_SETTINGS = 2220;
 
-    // OPEN: Settings > Privacy > Proactive Assistance (Personal Context)
+    // OPEN: Settings > Proactive Assistance (Personal Context)
     // CATEGORY: SETTINGS
     // OS: C
     PERSONAL_CONTEXT = 2221;
@@ -6557,6 +6557,12 @@ enum PageId {
     // OPEN: Settings > Privacy > Privacy Dashboard > Private Compute Core
     // CATEGORY: SETTINGS
     PCC_AUDIT_LOG_VIEWER = 2224;
+
+    // OPEN: Settings > Proactive Assistance > Connected apps
+    // CATEGORY: SETTINGS
+    // OS: C
+    PERSONAL_CONTEXT_APP_INCLUSION = 2225;
+
 }
 
 // Battery Saver schedule types.
