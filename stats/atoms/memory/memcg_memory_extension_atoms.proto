@@ -38,6 +38,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional MemcgMemoryStatSnapshot memcg_memory_stat_snapshot = 10257
       [(module_name) = "framework"];
+  optional MemcgUidMemorySnapshot memcg_uid_memory_snapshot = 10276
+      [(module_name) = "framework"];
 }
 
 /*
@@ -178,3 +180,46 @@ message MemcgMemoryProcessKillEvent {
     // field in /sys/fs/cgroup/../pid_PID/memory.swap.current.
     optional int32 memory_swap_current_in_kilobytes = 6;
 }
+
+/*
+ * Logs the memcg stat breakdown for a UID.
+ *
+ * Pulled from StatsCompanionService for all active UIDs (managed app process UIDs,
+ * isolated UIDs, SDK sandbox UIDs, and selected system/native process UIDs including system_server)
+ * that currently have an alive process.
+ */
+message MemcgUidMemorySnapshot {
+
+    // The uid if available. -1 means not available.
+    optional int32 uid = 1 [(is_uid) = true];
+
+    // Amount of (resident) memory used in anonymous mappings such as brk(), sbrk(), and mmap(MAP_ANONYMOUS).
+    // Read from 'anon' field in /sys/fs/cgroup/../uid_UID/memory.stat. Default is -1 if unavailable.
+    optional int32 anon_memory_in_kilobytes = 2 [default = -1, (unit) = UNIT_KILOBYTES];
+
+    // Amount of memory used to cache filesystem data, including tmpfs and shared memory.
+    // Read from 'file' field in /sys/fs/cgroup/../uid_UID/memory.stat. Default is -1 if unavailable.
+    optional int32 file_memory_in_kilobytes = 3 [default = -1, (unit) = UNIT_KILOBYTES];
+
+    // Amount of total kernel memory, including (kernel_stack, pagetables, percpu, vmalloc, slab) in addition to other kernel memory use cases.
+    // Read from 'kernel' field in /sys/fs/cgroup/../uid_UID/memory.stat. Default is -1 if unavailable.
+    optional int32 total_kernel_memory_in_kilobytes = 4 [default = -1, (unit) = UNIT_KILOBYTES];
+
+    // Amount of cached filesystem data that is swap-backed, such as tmpfs, shm segments, shared anonymous mmap()s.
+    // Read from 'shmem' field in /sys/fs/cgroup/../uid_UID/memory.stat. Default is -1 if unavailable.
+    optional int32 shmem_memory_in_kilobytes = 5 [default = -1, (unit) = UNIT_KILOBYTES];
+
+    // Amount of cached filesystem data mapped with mmap().
+    // Read from 'file_mapped' field in /sys/fs/cgroup/../uid_UID/memory.stat. Default is -1 if unavailable.
+    optional int32 file_mapped_memory_in_kilobytes = 6 [default = -1, (unit) = UNIT_KILOBYTES];
+
+    // Memory swap current as tracked by memcg. Read from the memory.swap.current
+    // field in /sys/fs/cgroup/../uid_UID/memory.swap.current. Default is -1 if unavailable.
+    optional int32 memory_swap_current_in_kilobytes = 7 [default = -1, (unit) = UNIT_KILOBYTES];
+
+    // Cumulative number of times the UID hit its memory.high limit since cgroup creation.
+    // Read from 'high' field in /sys/fs/cgroup/../uid_UID/memory.events. Default is -1 if unavailable.
+    optional int32 memory_high_count = 8 [default = -1, (unit) = UNIT_COUNT];
+}
+
+
