@@ -1,0 +1,91 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.os.statsd.dataleakprevention;
+
+import "frameworks/proto_logging/stats/atoms.proto";
+import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/enums/dataleakprevention/enums.proto";
+
+option java_package = "com.android.os.dataleakprevention";
+
+extend Atom {
+  optional DataLeakPreventionState data_leak_prevention_state = 10275
+      [(module_name) = "framework"];
+  optional DataLeakPreventionEvaluationLatencyReported
+      data_leak_prevention_evaluation_latency_reported = 1412
+      [(module_name) = "framework"];
+}
+
+/**
+ * Pulls the current state of DataLeakPrevention policy and core aconfig feature
+ * flags on the device. Pulled daily or upon direct queries.
+ *
+ * Logged from:
+ * com.android.server.dataleakprevention.DataLeakPreventionService.
+ *
+ * Estimated Logging Rate: Regular onPull atom.
+ */
+message DataLeakPreventionState {
+  // The @UserIdInt userId of the user.
+  optional int32 managed_android_user_id = 1;
+
+  // Count of discrete rules currently compiled and active in the memory index
+  optional int32 rule_count = 2;
+
+  // Total size of the policy in bytes to monitor DPMS binder transmission
+  // bounds
+  optional int32 policy_size_bytes = 3 [(unit) = UNIT_BYTES];
+}
+
+/**
+ * Pushed immediately after a synchronous DataLeakPrevention policy evaluation
+ * has completed.
+ *
+ * Logged from:
+ * com.android.server.dataleakprevention.DataLeakPreventionManagerService
+ *
+ * Estimated Logging Rate: 10 per device per day(only for managed devices or
+ * devices logged in with managed users).
+ */
+message DataLeakPreventionEvaluationLatencyReported {
+  // The action type that triggered the evaluation.
+  optional android.stats.dataleakprevention.ActionType action_type = 1;
+
+  // Duration of evaluation in milliseconds.
+  optional int32 evaluation_latency_millis = 2 [(unit) = UNIT_MILLISECONDS];
+
+  // Indicates if the fast-path evaluation cache was hit.
+  optional android.stats.dataleakprevention.CacheStatus cache_status = 3;
+
+  // Lock acquisition overhead for the highest lock guard
+  // (INDEX_DATA_LEAK_PREVENTION )
+  optional int32 lock_wait_time_millis = 4 [(unit) = UNIT_MILLISECONDS];
+
+  // Total rules evaluated before matching a rule or completing traversal
+  optional int32 rules_evaluated_count = 5;
+
+  // The policy evaluation outcome.
+  optional android.stats.dataleakprevention.EnforcementAction
+      enforcement_action = 6;
+
+  // The ID of which rule was matched at the end of evaluation, the ID is the
+  // temporary ID generated during policy configuration time. If no rule is
+  // matched, this field will be left unset.
+  optional int32 matched_rule_id = 7;
+}
