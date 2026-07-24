@@ -1,0 +1,40 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.stats.dataleakprevention;
+option java_multiple_files = true;
+
+enum ActionType {
+  ACTION_TYPE_UNKNOWN = 0;
+  // Data transfer via copy/paste, drag/drop, file transfer and intent sharing.
+  ACTION_TYPE_DATA_TRANSFER = 1;
+}
+
+enum CacheStatus {
+  CACHE_STATUS_UNKNOWN = 0;
+  CACHE_STATUS_HIT_CACHE = 1;
+  CACHE_STATUS_MISS_CACHE = 2;
+  CACHE_STATUS_BYPASSED = 3;
+}
+
+enum EnforcementAction {
+  ENFORCEMENT_ACTION_UNKNOWN = 0;
+  ENFORCEMENT_ACTION_ALLOW = 1;
+  ENFORCEMENT_ACTION_BLOCK = 2;
+  ENFORCEMENT_ACTION_WARN = 3;
+}
