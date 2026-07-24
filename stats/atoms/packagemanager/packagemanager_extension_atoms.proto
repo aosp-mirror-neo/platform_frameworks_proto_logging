@@ -359,6 +359,8 @@ message PackageInstallerSessionReported {
     optional bool has_install_self_updates_permission = 62;
     // Whether installer has UPDATE_PACKAGES_WITHOUT_USER_ACTION permission.
     optional bool has_update_packages_without_user_action_permission = 63;
+    // Whether this session was explicitly allowed for sideloading from unknown sources.
+    optional bool session_allowed_for_unknown_sources = 64;
 }
 
 /**
