@@ -365,6 +365,18 @@ message UprobeStatsInternalError {
     // The userspace daemon received data from the BPF program, but it was malformed
     // or logically invalid (e.g. an unexpected empty string).
     ERROR_TYPE_BPF_RING_BUFFER_DATA_INVALID = 11;
+    // Failed to unmarshal raw config protobuf bytes.
+    ERROR_TYPE_CONFIG_PROTO_UNMARSHAL_FAILED = 12;
+    // Structural config validation failure (e.g. invalid task count, duration <= 0, missing fields).
+    ERROR_TYPE_CONFIG_VALIDATION_FAILED = 13;
+    // Config rejected by allowlist guardrail on user build device.
+    ERROR_TYPE_CONFIG_GUARDRAIL_DISALLOWED = 14;
+    // Failed to resolve ART JIT/AOT method offset lookup for probe.
+    ERROR_TYPE_CONFIG_OFFSET_RESOLUTION_FAILED = 15;
+    // Required feature flag for BPF map or program is disabled.
+    ERROR_TYPE_CONFIG_FLAG_DISABLED = 16;
+    // Failed to resolve target process PID/UID.
+    ERROR_TYPE_CONFIG_PROCESS_RESOLUTION_FAILED = 17;
   }
   optional ErrorType error_type = 1;
   optional int64 task_id = 2;
