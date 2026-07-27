@@ -125,6 +125,10 @@ message WsNotificationUpdated {
 
   // Whether this notification has set FLAG_PROMOTED_ONGOING.
   optional bool is_promoted_ongoing = 22;
+
+  // The time in ms since the affected notification was last posted. This is a
+  // ranking update only field.
+  optional int64 time_since_last_posted_ms = 23[(unit) = UNIT_MILLISECONDS];
 }
 
 /** Logged when a notification is dismissed in the WearServices application. */
