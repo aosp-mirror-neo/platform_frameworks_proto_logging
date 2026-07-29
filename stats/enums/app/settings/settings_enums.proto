@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2224
+// Next ID: 2225
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6553,6 +6553,10 @@ enum PageId {
     // OPEN: Settings > Apps > Special app access > Manage contacts
     // CATEGORY: SETTINGS
     MANAGE_CONTACTS = 2223;
+
+    // OPEN: Settings > Privacy > Privacy Dashboard > Private Compute Core
+    // CATEGORY: SETTINGS
+    PCC_AUDIT_LOG_VIEWER = 2224;
 }
 
 // Battery Saver schedule types.
