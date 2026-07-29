@@ -83,6 +83,8 @@ extend Atom {
       [(module_name) = "microxr-vendor"];
   optional MicroXrMcuVirtualHingeReported micro_xr_mcu_virtual_hinge_reported = 300012
       [(module_name) = "microxr-vendor"];
+  optional MicroXrLpaiCrashOccurred micro_xr_lpai_crash_occurred = 300013
+      [(module_name) = "microxr-vendor"];
 }
 
 /**
@@ -995,3 +997,45 @@ message MicroXrAudioAmplifierStarted {
   // in milliseconds.
   optional int64 amp_start_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
 }
+
+/**
+ * Logged when an LPAI (ADSP) crash event occurs.
+ *
+ * Estimated Logging Rate:
+ *   Very low (only on DSP crash occurrences)
+ */
+message MicroXrLpaiCrashOccurred {
+  // Targeted domain where the crash occurred.
+  enum Domain {
+    DOMAIN_UNSPECIFIED = 0;
+    // Full ADSP Subsystem Restart
+    DOMAIN_ROOT_SSR = 1;
+    // Audio Protection Domain Restart
+    DOMAIN_AUDIO_PD = 2;
+    // Sensor Protection Domain Restart
+    DOMAIN_SENSOR_PD = 3;
+    // XR Protection Domain Restart
+    DOMAIN_XR_PD = 4;
+  }
+
+  // Reason or category of the crash.
+  enum CrashReason {
+    CRASH_REASON_UNSPECIFIED = 0;
+    CRASH_REASON_ERR_FATAL = 1;
+    CRASH_REASON_NULL_POINTER = 2;
+    CRASH_REASON_WATCHDOG_TIMEOUT = 3;
+    CRASH_REASON_EXCEPTION = 4;
+    CRASH_REASON_PROCESS_KILL = 5;
+  }
+
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Domain where the crash occurred.
+  optional Domain domain = 2;
+
+  // Reason for the crash.
+  optional CrashReason reason = 3;
+}
+
