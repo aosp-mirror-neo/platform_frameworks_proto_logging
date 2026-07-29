@@ -2155,6 +2155,7 @@ message Atom {
     extensions 1413; // AudioVolumeIndexChanged audio_volume_index_changed
     extensions 1414; // CompOsKeyCacheReported comp_os_key_cache_reported
     extensions 9999; // Atom9999 atom_9999
+    extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
     // }}} End platform pushed extension atoms.
