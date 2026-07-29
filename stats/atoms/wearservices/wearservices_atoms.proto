@@ -129,6 +129,10 @@ message WsNotificationUpdated {
   // The time in ms since the affected notification was last posted. This is a
   // ranking update only field.
   optional int64 time_since_last_posted_ms = 23[(unit) = UNIT_MILLISECONDS];
+
+  // Whether this is a cache hit for remote ranking. This is a notification
+  // post only field.
+  optional bool remote_ranking_cache_hit = 24;
 }
 
 /** Logged when a notification is dismissed in the WearServices application. */
