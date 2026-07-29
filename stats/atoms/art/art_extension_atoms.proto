@@ -20,6 +20,8 @@ extend Atom {
         [(module_name) = "art"];
     optional ArtDex2OatReported art_dex2oat_reported = 929
         [(module_name) = "art"];
+    optional CompOsKeyCacheReported comp_os_key_cache_reported = 1414
+        [(module_name) = "art"];
 
     // Pulled atoms
     optional ArtDeviceStatus art_device_status = 10205 [(module_name) = "art"];
@@ -200,4 +202,55 @@ message ArtDeviceStatus {
     optional float heap_memory_gc_cost_factor = 9;
     // Value of the `dalvik.vm.foreground-heap-growth-multiplier` system property.
     optional float foreground_heap_growth_multiplier = 10;
+}
+
+/**
+ * Logs metrics related to the CompOS key cache operations.
+ * Emitted once per boot to monitor CompOS key cache status and performance.
+ * Validation: Key cache already exists and validating its contents.
+ * Regeneration: Key cache does not exist and needs to be generated.
+ */
+message CompOsKeyCacheReported {
+    /**
+     * Status of CompOS KeyCache operations (matching status codes in key_cache.h).
+     */
+    enum Status {
+        // Not logged.
+        STATUS_UNSPECIFIED = 0;
+        // Success.
+        STATUS_SUCCESS = 1;
+        // Unable to retrieve public key from pVM.
+        STATUS_UNABLE_TO_RETRIEVE_PUBLIC_KEY = 2;
+        // Signing the key details failed.
+        STATUS_SIGNING_FAILURE = 3;
+        // Unable to start the CompOS pVM.
+        STATUS_UNABLE_TO_START_VM = 4;
+        // Unable to validate the cached CompOS public key.
+        STATUS_UNABLE_TO_VALIDATE_KEY_CACHE = 5;
+        // Unable to set a system property.
+        STATUS_UNABLE_TO_SET_SYSTEM_PROPERTY = 6;
+        // General failure.
+        STATUS_FAILURE = 7;
+    }
+
+    // Time (ms) spent calculating the environment hash (vbmeta digest, instance IDs, active APEXes). Set to -1 if unset.
+    optional int64 hashing_duration_ms = 1 [(unit) = UNIT_MILLISECONDS];
+
+    // Time (ms) spent specifically validating the existing key cache (reading cache, hash comparison, and signature verification).
+    // Set to -1 if validation was not performed.
+    optional int64 key_validation_duration_ms = 2 [(unit) = UNIT_MILLISECONDS];
+
+    // Time (ms) spent retrieving the public key from the pVM via compos_verify.
+    // Set to -1 if public key retrieval from pVM was not performed.
+    optional int64 key_retrieval_duration_ms = 3 [(unit) = UNIT_MILLISECONDS];
+
+    // Total time (ms) spent regenerating the key cache (environment hash calculation, VM key retrieval, signing, and saving).
+    // Set to -1 if regeneration was not performed.
+    optional int64 key_regeneration_duration_ms = 4 [(unit) = UNIT_MILLISECONDS];
+
+    // Status of the CompOS key cache validation operation. Defaults to STATUS_UNSPECIFIED if validation was not performed.
+    optional Status key_validation_status = 5;
+
+    // Status of the CompOS key cache regeneration operation. Defaults to STATUS_UNSPECIFIED if regeneration was not performed.
+    optional Status key_regeneration_status = 6;
 }
