@@ -2153,6 +2153,7 @@ message Atom {
     extensions 1411; // BluetoothControllerErrorReported bluetooth_controller_error_reported
     extensions 1412; // DataLeakPreventionEvaluationLatencyReported data_leak_prevention_evaluation_latency_reported
     extensions 1413; // AudioVolumeIndexChanged audio_volume_index_changed
+    extensions 1414; // CompOsKeyCacheReported comp_os_key_cache_reported
     extensions 9999; // Atom9999 atom_9999
     // StatsdStats tracks platform atoms with ids up to 1500.
     // Update StatsdStats::kMaxPushedAtomId when atom ids here approach that value.
