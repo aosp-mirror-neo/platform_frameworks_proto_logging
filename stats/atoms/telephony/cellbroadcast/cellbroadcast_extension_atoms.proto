@@ -68,4 +68,8 @@ message CellbroadcastDynamicConfigUpdated {
     optional android.telephony.cellbroadcast.PayloadPresenceState payload_presence = 2;
     // Types of failures or invalidation reasons (e.g. CRC32 mismatch, version mismatch)
     optional android.telephony.cellbroadcast.ConfigUpdateFailureReason failure_reason = 3;
+    // Target APEX version parsed from the config version string
+    optional int32 target_apex_version = 4;
+    // Configuration version parsed from the config version string
+    optional int32 config_version = 5;
 }

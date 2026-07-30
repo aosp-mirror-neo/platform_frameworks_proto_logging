@@ -1198,3 +1198,14 @@ enum ExceptionType {
   // SecurityException
   EXCEPTION_TYPE_SECURITY = 7;
 }
+
+// Defines the status of the trigger detach flow.
+// Next ID: 5
+enum TriggerDetachStatus {
+  TRIGGER_DETACH_STATUS_UNKNOWN = 0;
+  TRIGGER_DETACH_STATUS_INITIATION = 1;
+  TRIGGER_DETACH_STATUS_SUCCESS = 2;
+  TRIGGER_DETACH_STATUS_FAILURE = 3;
+  TRIGGER_DETACH_STATUS_FAILURE_PREPARE_REQUEST_FAILED = 4;
+}
+

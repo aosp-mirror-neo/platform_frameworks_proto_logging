@@ -2154,6 +2154,7 @@ message Atom {
     extensions 1412; // DataLeakPreventionEvaluationLatencyReported data_leak_prevention_evaluation_latency_reported
     extensions 1413; // AudioVolumeIndexChanged audio_volume_index_changed
     extensions 1414; // CompOsKeyCacheReported comp_os_key_cache_reported
+    extensions 1415; // WsWearTriggerDetachReported ws_wear_trigger_detach_reported
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
@@ -2176,6 +2177,7 @@ message Atom {
     extensions 300010; // MicroXrMcuDonDoffTriggerReported micro_xr_mcu_don_doff_trigger_reported
     extensions 300011; // MicroXrApCalibrationHealthReported micro_xr_ap_calibration_health_reported
     extensions 300012; // MicroXrMcuVirtualHingeReported micro_xr_mcu_virtual_hinge_reported
+    extensions 300013; // MicroXrLpaiCrashOccurred micro_xr_lpai_crash_occurred
 
     extensions 349999; // TestGenericVendorAtomReported test_generic_vendor_atom_reported
 
@@ -2590,6 +2592,7 @@ message Atom {
     extensions 10273; // MessagingReadRestrictionInfo messaging_read_restriction_info
     extensions 10274; // AppLockDailySnapshot app_lock_daily_snapshot
     extensions 10275; // DataLeakPreventionState data_leak_prevention_state
+    extensions 10276; // MemcgUidMemorySnapshot memcg_uid_memory_snapshot
     extensions 99999; // Atom99999 atom_99999
 
     // }}} End pulled Android platform extension atoms.
