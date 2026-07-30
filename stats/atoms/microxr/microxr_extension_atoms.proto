@@ -231,15 +231,91 @@ message MicroXrVideoCaptured {
 
   // Duration of the video, which is the time between capture of the first and
   // last frame, in milliseconds.
-  optional int32 duration_ms = 3;
+  optional int32 duration_ms = 3 [(unit) = UNIT_MILLISECONDS];
 
   // Time from when video capture starts until the first frame of the video is
   // captured, in milliseconds. Includes ae_latency_ms.
-  optional int32 first_frame_latency_ms = 4;
+  optional int32 first_frame_latency_ms = 4 [(unit) = UNIT_MILLISECONDS];
 
   // Time from when video capture starts until Auto Exposure completes, in
   // milliseconds.
-  optional int32 ae_latency_ms = 5;
+  optional int32 ae_latency_ms = 5 [(unit) = UNIT_MILLISECONDS];
+
+  // The mode of capture used (HDR vs. non-HDR).
+  optional CaptureMode capture_mode = 6;
+
+  // Processing pipeline mode (EIS vs Non-EIS).
+  optional ProcessingMode processing_mode = 7;
+
+  // Time from when video capture starts until the first encoded frame of the video is
+  // emitted by the encoder, in milliseconds.
+  optional int32 first_encoded_frame_latency_ms = 8 [(unit) = UNIT_MILLISECONDS];
+
+  // Time from when video capture starts until the camera capture session is
+  // acquired. This includes FrameGraph creation, configuration, and starting the camera hardware.
+  optional int32 capture_session_acquisition_latency_ms = 9 [(unit) = UNIT_MILLISECONDS];
+
+  // Time taken from video capture start until the video encoder is initialized
+  // and started, in milliseconds.
+  optional int32 encoder_startup_latency_ms = 10 [(unit) = UNIT_MILLISECONDS];
+
+  // Time taken to generate and compress the video thumbnail, in milliseconds.
+  optional int32 thumbnail_generation_latency_ms = 11 [(unit) = UNIT_MILLISECONDS];
+
+  // Time from physical button press to the first sensor frame, in milliseconds.
+  optional int32 button_down_to_first_frame_sensor_latency_ms = 12 [(unit) = UNIT_MILLISECONDS];
+
+  // Time from physical button press to the first encoded frame, in milliseconds.
+  optional int32 button_down_to_first_frame_encoded_latency_ms = 13 [(unit) = UNIT_MILLISECONDS];
+
+  // Time from physical button press to when the video capture request is actively
+  // recorded by the video capture entry system, in milliseconds.
+  optional int32 button_down_to_video_capture_entry_latency_ms = 14 [(unit) = UNIT_MILLISECONDS];
+
+  // The number of frames successfully received from the camera HAL.
+  optional int32 sensor_frames_received = 15;
+
+  // The number of frames that explicitly failed to capture at the HAL level.
+  optional int32 sensor_failed_frames = 16;
+
+  // The number of frames where metadata arrived but the image buffer was lost by the HAL.
+  optional int32 sensor_buffer_lost_frames = 17;
+
+  // The total number of frames missing at the HAL level (timestamp gaps, including explicit failures).
+  optional int32 total_hal_drops = 18;
+
+  // The number of frames silently dropped by the HAL (timestamp gaps minus explicit failures).
+  optional int32 sensor_silent_hardware_drops = 19;
+
+  // The number of frames dropped that were received from the sensor but not encoded.
+  optional int32 encoder_frame_drops = 20;
+
+  // Total number of encoded video frames successfully mapped to the video file.
+  optional int32 encoded_frame_count = 21;
+
+  // Size of the final binary trace/video file in bytes.
+  optional int64 final_file_size_bytes = 22 [(unit) = UNIT_BYTES];
+
+  // Size of the processed MP4 file inside the resulting payload, in bytes.
+  optional int64 mp4_file_size_bytes = 23 [(unit) = UNIT_BYTES];
+
+  // Size of the gyroscope metadata stream payload, in bytes.
+  optional int64 gyro_size_bytes = 24 [(unit) = UNIT_BYTES];
+
+  // Size of the extracted thumbnail image, in bytes.
+  optional int64 thumbnail_size_bytes = 25 [(unit) = UNIT_BYTES];
+
+  // Size of the structured video metadata payload, in bytes.
+  optional int64 video_metadata_size_bytes = 26 [(unit) = UNIT_BYTES];
+
+  // Encoded width of the video, in pixels.
+  optional int32 encoded_width = 27;
+
+  // Encoded height of the video, in pixels.
+  optional int32 encoded_height = 28;
+
+  // Time taken to dump the final binary file to disk, in milliseconds.
+  optional int32 file_write_latency_ms = 29 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**

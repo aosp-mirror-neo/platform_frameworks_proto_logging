@@ -81,7 +81,7 @@ enum CaptureMode {
     CAPTURE_MODE_UNKNOWN = 0;
     // Standard capture flow (non-HDR).
     CAPTURE_MODE_NON_HDR = 1;
-    // HDR capture flow (also referred to as Darklight).
+    // HDR capture flow
     CAPTURE_MODE_HDR= 2;
   }
 
@@ -114,3 +114,13 @@ enum ThwartCheckStatus {
   THWART_CHECK_STATUS_TIMEOUT = 3;
   THWART_CHECK_STATUS_ERROR = 4;
 }
+
+/**
+ * Processing mode for MicroXr video captures.
+ */
+enum ProcessingMode {
+  PROCESSING_MODE_UNKNOWN = 0;
+  PROCESSING_MODE_NON_EIS = 1;
+  PROCESSING_MODE_EIS = 2;
+}
+
