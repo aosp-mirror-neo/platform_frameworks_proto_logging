@@ -116,6 +116,9 @@ extend Atom {
   optional WsNotificationSubscriptionLatencyReported
       ws_notification_subscription_latency_reported = 1249
       [(module_name) = "wearservices"];
+
+  optional WsWearTriggerDetachReported ws_wear_trigger_detach_reported = 1415
+      [(module_name) = "wearservices"];
 }
 
 /**
@@ -619,4 +622,9 @@ message WsNotificationErrorDbExceptionCaught {
 
   // The type of exception that was caught.
   optional android.app.wearservices.ExceptionType exception_type = 2;
+}
+
+/** Logged when a trigger detach event takes place. */
+message WsWearTriggerDetachReported {
+  optional android.app.wearservices.TriggerDetachStatus status = 1;
 }
