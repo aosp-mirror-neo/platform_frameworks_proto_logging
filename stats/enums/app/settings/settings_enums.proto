@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2225
+// Next ID: 2228
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6563,6 +6563,15 @@ enum PageId {
     // OS: C
     PERSONAL_CONTEXT_APP_INCLUSION = 2225;
 
+    // OPEN: Settings > mobile network settings > SIM security information
+    // CATEGORY: SETTINGS
+    // OS: C
+    SECURITY_INFORMATION = 2226;
+
+    // OPEN: Settings > mobile network settings > security timeline
+    // CATEGORY: SETTINGS
+    // OS: C
+    SECURITY_TIMELINE = 2227;
 }
 
 // Battery Saver schedule types.
