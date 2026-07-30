@@ -229,10 +229,10 @@ message BalAllowed {
     enum Status {
         BAL_STATUS_UNKNOWN = 0;
         BAL_ALLOW_DEFAULT = 1; // never serialized
-        BAL_ALLOW_ALLOWLISTED_UID = 2;
-        BAL_ALLOW_ALLOWLISTED_COMPONENT = 3;
+        BAL_ALLOW_ALLOWLISTED_UID = 2; // obsolete (07/2026)
+        BAL_ALLOW_ALLOWLISTED_COMPONENT = 3; // obsolete (07/2026)
         BAL_ALLOW_VISIBLE_WINDOW = 4;
-        BAL_ALLOW_PENDING_INTENT = 5; // obsolete
+        BAL_ALLOW_PENDING_INTENT = 5; // obsolete (07/2024)
         BAL_ALLOW_BAL_PERMISSION = 6;
         BAL_ALLOW_SAW_PERMISSION = 7;
         BAL_ALLOW_GRACE_PERIOD = 8;
@@ -245,6 +245,19 @@ message BalAllowed {
         BAL_ALLOW_WALLPAPER = 15;
         BAL_ALLOW_PCC = 16;
         BAL_ALLOW_VISIBLE_SYSTEM_WINDOW = 17;
+        BAL_ALLOW_HOME_APP = 18;
+        BAL_ALLOW_ACTIVE_IME = 19;
+        BAL_ALLOW_RECENTS_COMPONENT = 20;
+        BAL_ALLOW_DEVICE_OWNER = 21;
+        BAL_ALLOW_AFFILIATED_PROFILE_OWNER = 22;
+        BAL_ALLOW_COMPANION_APP = 23;
+        BAL_ALLOW_ROOT_UID = 24;
+        BAL_ALLOW_SYSTEM_UID = 25;
+        BAL_ALLOW_NFC_UID = 26;
+        BAL_ALLOW_SHELL_UID = 27;
+        BAL_ALLOW_PERSISTENT_SYSTEM_PROCESS = 28;
+        BAL_ALLOW_SYSTEM_EXEMPT_APPOP = 29;
+        BAL_ALLOW_INSTRUMENTATION = 30;
         BAL_BLOCKED = 127; // largest int32 serializable as 1 byte
     }
 
