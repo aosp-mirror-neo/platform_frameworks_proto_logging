@@ -14848,7 +14848,7 @@ message RebootEscrowRebootReported {
 /**
  * Logs stats for AppSearch function calls
  *
- * Next tag: 29
+ * Next tag: 33
  */
 message AppSearchCallStatsReported {
     // The sampling interval for this specific type of stats
@@ -14946,6 +14946,18 @@ message AppSearchCallStatsReported {
 
     // The latency for get user instance
     optional int32 get_user_instance_latency_millis = 28;
+
+    // The last call type that held the executor.
+    optional int32 last_call_type_hold_executor = 29;
+
+    // The latency for AppSearch to pass the request to pVM via Binder in milliseconds.
+    optional int32 pvm_binder_latency_millis = 30 [(unit) = UNIT_MILLISECONDS];
+
+    // The payload size of the given request object in bytes.
+    optional int64 request_payload_size = 31;
+
+    // The payload size of the returned response object in bytes.
+    optional int64 response_payload_size = 32;
 }
 
 /**
