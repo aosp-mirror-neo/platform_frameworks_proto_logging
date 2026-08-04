@@ -2598,6 +2598,7 @@ message Atom {
     extensions 10278; // DirectReclaimLatency direct_reclaim_latency
     extensions 10279; // CmaAllocationLatency cma_allocation_latency
     extensions 10280; // CompactionDuration compaction_duration
+    extensions 10281; // DmabufRequestSizes dmabuf_request_sizes
     extensions 99999; // Atom99999 atom_99999
 
     // }}} End pulled Android platform extension atoms.

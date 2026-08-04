@@ -37,6 +37,8 @@ extend Atom {
       [(android.os.statsd.module_name) = "framework"];
   optional CompactionDuration compaction_duration = 10280
       [(android.os.statsd.module_name) = "framework"];
+  optional DmabufRequestSizes dmabuf_request_sizes = 10281
+      [(android.os.statsd.module_name) = "framework"];
 }
 
 /**
@@ -197,6 +199,34 @@ message CompactionDuration {
     //   Bucket N: [2^(N-1) us, 2^N us)
     repeated int32 duration_log2_buckets_micros = 1 [
         (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+ /**
+ * Logs Direct Memory Access Buffer  allocation request size per exporter heap name.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query
+ * Time source: Not applicable (measures memory allocation size in bytes)
+ * Estimated logging rate: Dictated by StatsD pull config
+ */
+message DmabufRequestSizes {
+    optional string heap_name = 1;
+
+    // DMAbuf allocation size accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 B, 1 B)
+    //   Bucket 1: [1 B, 2 B)
+    //   ...
+    //   Bucket N: [2^(N-1) B, 2^N B)
+    repeated int32 size_log2_buckets_bytes = 2 [
+        (android.os.statsd.unit) = UNIT_BYTES,
         (histogram_bin_option).generated_bins = {
             min: 1
             max: 2147483648
