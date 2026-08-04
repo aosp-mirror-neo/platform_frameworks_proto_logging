@@ -35,6 +35,8 @@ extend Atom {
       [(android.os.statsd.module_name) = "framework"];
   optional CmaAllocationLatency cma_allocation_latency = 10279
       [(android.os.statsd.module_name) = "framework"];
+  optional CompactionDuration compaction_duration = 10280
+      [(android.os.statsd.module_name) = "framework"];
 }
 
 /**
@@ -168,6 +170,32 @@ message CmaAllocationLatency {
     //   ...
     //   Bucket N: [2^(N-1) us, 2^N us)
     repeated int32 duration_log2_buckets_micros = 2 [
+        (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+/**
+ * Logs kernel memory compaction execution duration accumulator for the system.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query
+ * Time source: Linux kernel CLOCK_BOOTTIME via bpf_ktime_get_boot_ns()
+ * Estimated logging rate: Dictated by statsd pull config
+ */
+message CompactionDuration {
+    // Compaction duration accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 us, 1 us)
+    //   Bucket 1: [1 us, 2 us)
+    //   ...
+    //   Bucket N: [2^(N-1) us, 2^N us)
+    repeated int32 duration_log2_buckets_micros = 1 [
         (android.os.statsd.unit) = UNIT_MICROSECONDS,
         (histogram_bin_option).generated_bins = {
             min: 1
