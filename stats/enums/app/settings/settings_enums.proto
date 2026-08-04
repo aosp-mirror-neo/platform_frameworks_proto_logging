@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2228
+// Next ID: 2232
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6572,6 +6572,26 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     SECURITY_TIMELINE = 2227;
+
+    // OPEN: Settings > Connected devices > Connection preferences > Companion Devices
+    // CATEGORY: SETTINGS
+    // OS: C
+    ASSOCIATED_DEVICE_LIST = 2228;
+
+    // OPEN: Settings > Connected devices > Connection preferences > Companion Devices > [Device]
+    // CATEGORY: SETTINGS
+    // OS: C
+    ASSOCIATED_DEVICE_DETAILS = 2229;
+
+    // OPEN: Settings > Connected devices > Connection preferences > Companion Devices > Allow access if phone was unlocked
+    // CATEGORY: SETTINGS
+    // OS: C
+    DEVICE_ACCESS_SINCE_LAST_UNLOCK = 2230;
+
+    // OPEN: Settings > Connected devices > Connection preferences > Companion Devices > [Device] > Forget dialog
+    // CATEGORY: SETTINGS
+    // OS: C
+    DIALOG_FORGET_ASSOCIATED_DEVICE = 2231;
 }
 
 // Battery Saver schedule types.
