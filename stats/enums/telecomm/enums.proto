@@ -200,6 +200,12 @@ enum DisconnectCauseEnum {
      * Disconnected because the call was pulled from the current device to another device.
      */
     CALL_PULLED = 12;
+
+    /**
+     * Values 1000-1100 are specific to VoIP apps.
+     * Disconnected because of an error reported by a VoIP application.
+     */
+    ERROR_VOIP_APP = 1000;
 }
 
 /**

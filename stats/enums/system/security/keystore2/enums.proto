@@ -84,3 +84,28 @@ enum EcCurve {
     EC_CURVE_P_521 = 4;
     EC_CURVE_25519 = 5;
 }
+
+// Authentication timeout.
+//
+// Timeouts are specified by apps in seconds. To reduce cardinality, we bucket
+// the timeouts into intervals. This enum can be used for atoms that count all
+// keys, not just those that are auth-bound.
+enum AuthTimeout {
+    AUTH_TIMEOUT_UNSPECIFIED = 0;
+
+    // Used for keys that are not auth-bound.
+    AUTH_TIMEOUT_NONE = 1;
+
+    // Timeout is 0 or omitted (meaning authentication is required for each
+    // operation).
+    AUTH_TIMEOUT_PER_OP = 2;
+
+    // Timeout intervals.
+    AUTH_TIMEOUT_WITHIN_ONE_SEC = 3;  // t == 1s
+    AUTH_TIMEOUT_WITHIN_TEN_SEC = 4;  // 1s < t <= 10s
+    AUTH_TIMEOUT_WITHIN_ONE_MIN = 5;  // 10s < t <= 60s
+    AUTH_TIMEOUT_WITHIN_FIVE_MIN = 6; // 60s < t <= 300s
+    AUTH_TIMEOUT_WITHIN_ONE_HOUR = 7; // 300s < t <= 3600s
+    AUTH_TIMEOUT_WITHIN_ONE_DAY = 8;  // 3600s < t <= 86400s
+    AUTH_TIMEOUT_OVER_ONE_DAY = 9;    // t > 86400s
+}

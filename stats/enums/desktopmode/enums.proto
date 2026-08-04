@@ -90,6 +90,7 @@ enum MinimizeReason {
   MINIMIZE_KEY_GESTURE = 3;
   MINIMIZE_MULTI_ACTIVITY_PIP = 4;
   MINIMIZE_TASKBAR_ICON_TAP = 5;
+  MINIMIZE_HOME_GESTURE = 6;
 }
 
 // The reason a task was unminimized
