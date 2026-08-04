@@ -33,6 +33,8 @@ extend Atom {
       [(android.os.statsd.module_name) = "framework"];
   optional DirectReclaimLatency direct_reclaim_latency = 10278
       [(android.os.statsd.module_name) = "framework"];
+  optional CmaAllocationLatency cma_allocation_latency = 10279
+      [(android.os.statsd.module_name) = "framework"];
 }
 
 /**
@@ -132,6 +134,34 @@ message DirectReclaimLatency {
     optional ProcessState process_state = 1;
 
     // Direct reclaim latency accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 us, 1 us)
+    //   Bucket 1: [1 us, 2 us)
+    //   ...
+    //   Bucket N: [2^(N-1) us, 2^N us)
+    repeated int32 duration_log2_buckets_micros = 2 [
+        (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+/**
+ * Logs Contiguous Memory Allocator (CMA) page allocation latency per CMA heap name.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query.
+ * Time source: Linux kernel CLOCK_BOOTTIME via bpf_ktime_get_boot_ns().
+ * Estimated logging rate: Dictated by StatsD pull config
+ */
+message CmaAllocationLatency {
+    optional string cma_heap_name = 1;
+
+    // CMA allocation latency accumulator bucket counts.
     // Scale: Log2 scale
     //   Bucket 0: [0 us, 1 us)
     //   Bucket 1: [1 us, 2 us)
