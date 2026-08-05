@@ -963,6 +963,10 @@ message MicroXrAudioFocusRequestLatencyReported {
  */
 message MicroXrPhoneMetadataReported {
   optional android.os.statsd.microxr.CompanionDevice companion_device = 1;
+
+  // The model of the companion device. For example, "Pixel 9 Pro", "iPhone 16",
+  // "Galaxy S25", etc.
+  optional string companion_device_model = 2;
 }
 
 /**
