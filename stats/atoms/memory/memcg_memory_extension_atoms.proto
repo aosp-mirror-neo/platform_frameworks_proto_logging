@@ -132,6 +132,9 @@ message MemcgMemoryStatSnapshot {
 
     // Total duration of the process since start in milliseconds.
     optional int64 total_process_duration_ms = 11 [(unit) = UNIT_MILLISECONDS];
+
+    // Duration that the process has been in its current process_state at time of snapshot in milliseconds.
+    optional int64 current_time_in_state_ms = 12 [(unit) = UNIT_MILLISECONDS];
 }
 
 message MemcgMemoryExceedThresholdEvent {
@@ -220,6 +223,10 @@ message MemcgUidMemorySnapshot {
     // Cumulative number of times the UID hit its memory.high limit since cgroup creation.
     // Read from 'high' field in /sys/fs/cgroup/../uid_UID/memory.events. Default is -1 if unavailable.
     optional int32 memory_high_count = 8 [default = -1, (unit) = UNIT_COUNT];
+
+    // Minimum (highest priority) process state among all processes for this UID at time of snapshot
+    // (e.g. TOP, FOREGROUND_SERVICE, CACHED_EMPTY).
+    optional android.app.ProcessStateEnum uid_process_state = 9;
 }
 
 
