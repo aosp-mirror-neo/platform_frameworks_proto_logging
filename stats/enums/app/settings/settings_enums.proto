@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2232
+// Next ID: 2233
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6592,6 +6592,11 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     DIALOG_FORGET_ASSOCIATED_DEVICE = 2231;
+
+    // OPEN: SUW Welcome screen > Accessibility > Vision Settings > Remove animations
+    // CATEGORY: SETTINGS
+    // OS: C
+    SUW_ACCESSIBILITY_TOGGLE_SCREEN_REMOVE_ANIMATIONS = 2232;
 }
 
 // Battery Saver schedule types.

@@ -1040,6 +1040,15 @@ message MicroXrMcuVirtualHingeReported {
   optional float failed_init_avg_angle_frame_gyro_to_hinge_deg = 9;
   optional float failed_init_avg_angle_temple_accel_to_hinge_deg = 10;
   optional float failed_init_avg_angle_temple_gyro_to_hinge_deg = 11;
+
+  // Cumulative count of failed EKF/Virtual Hinge initializations since boot due to ~700ms timeouts.
+  optional int32 failed_timeout_count = 12;
+
+  // Cumulative count of fast 0ms initialization failures since boot due to missing/corrupted device profiles or config.
+  optional int32 failed_missing_calibration_count = 13;
+
+  // Cumulative count of initialization failures since boot due to LPI/IMU hardware sensor data stream errors.
+  optional int32 failed_lpi_sensor_count = 14;
 }
 
 /**
