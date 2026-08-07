@@ -97,6 +97,10 @@
 
       // Evaluated external hardware client type that initiated the AOA connection.
       optional android.os.usb.AoaInitiatorType initiator_type = 5;
+
+      // Unique identifier for the physical cable plug-in session.
+      // Generated when the cable is physically plugged in and cleared on unplug.
+      optional int64 session_id = 6;
   }
 
   // Reports the outcome and context of an app attempting to open a USB accessory.
