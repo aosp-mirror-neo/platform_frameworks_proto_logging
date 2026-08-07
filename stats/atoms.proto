@@ -2162,6 +2162,7 @@ message Atom {
     extensions 1420; // WebViewRenderProcessGoneReported webview_render_process_gone_reported
     extensions 1421; // MicroXrCameraSessionStateChanged micro_xr_camera_session_state_changed
     extensions 1422; // DmVerityFecReported dm_verity_fec_reported
+    extensions 1423; // WsRankingMapUpdated ws_ranking_map_updated
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
