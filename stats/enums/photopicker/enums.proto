@@ -191,6 +191,10 @@ enum UiEvent {
   LOCATION_CONSENT_DIALOG_SHOWN = 56;
   LOCATION_CONSENT_DIALOG_ALLOWED = 57;
   LOCATION_CONSENT_DIALOG_DECLINED = 58;
+  PICKER_IMAGE_TRANSCODING_STARTED = 59;
+  PICKER_IMAGE_TRANSCODING_FINISHED = 60;
+  PICKER_IMAGE_TRANSCODING_FAILED = 61;
+  PICKER_IMAGE_TRANSCODING_SIZE_LIMIT_EXCEEDED = 62;
 }
 
 /*
@@ -355,4 +359,13 @@ enum LocationSharingState {
 
   // Indicates the user has opted to redact location metadata for the session.
   LOCATION_SHARING_STATE_OFF = 6;
+}
+
+/*
+ Different image mime types
+*/
+enum ImageMimeType {
+  MIME_IMAGE_UNSPECIFIED = 0;
+  MIME_HEIF = 1;
+  MIME_HEIC = 2;
 }
