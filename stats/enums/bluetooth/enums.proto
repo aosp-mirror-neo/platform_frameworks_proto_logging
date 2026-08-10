@@ -730,6 +730,7 @@ enum EventType {
   // A2DP Profile State Machine Events
   A2DP_PROFILE_STATE_CHANGE = 800;
   A2DP_PROFILE_ERROR_STATE_CHANGE = 801;
+  A2DP_ROLE_SWITCH = 802;
 
   // Bluetooth Adapter Lifecycle Milestones
   ADAPTER_TURNING_ON = 1000;
@@ -1105,6 +1106,10 @@ enum State {
   SOURCE_RESTORE_USER_SETTING = 1404;
   SOURCE_SATELLITE_MODE = 1405;
   SOURCE_AUTO_ON = 1406;
+
+  // A2DP Role Switch States
+  A2DP_ROLE_SWITCH_STARTED = 1500;
+  A2DP_ROLE_SWITCH_FAILED = 1501;
 }
 
 enum RemoteDeviceTypeMetadata {
