@@ -42,6 +42,8 @@ extend Atom {
       [(module_name) = "settings"];
   optional VerboseVendorLoggingStateChanged verbose_vendor_logging_state_changed = 1408
       [(module_name) = "settings"];
+  optional InstallUnknownAppSettingsChanged install_unknown_app_settings_changed = 1418
+      [(module_name) = "settings"];
 }
 
 /**
@@ -302,4 +304,24 @@ message VerboseVendorLoggingStateChanged {
     }
     optional State state = 1
         [(state_field_option) = { exclusive_state: true nested: false }];
+}
+
+/**
+ * Logs when a user changes the sideload permission setting for a specific app
+ * in Settings -> Apps -> Special App Access -> Install unknown apps.
+ *
+ * Logged from:
+ *   packages/apps/Settings/src/com/android/settings/applications/appinfo/ExternalSourcesDetails.java
+ */
+message InstallUnknownAppSettingsChanged {
+    // The UID of the target package whose permission was changed.
+    optional int32 installer_uid = 1 [(is_uid) = true];
+
+    // The new state of the setting.
+    enum SettingState {
+        STATE_UNKNOWN = 0;
+        STATE_ALWAYS_ALLOW = 1;  // AppOp MODE_ALLOWED
+        STATE_ASK_EVERY_TIME = 2; // AppOp MODE_DEFAULT
+    }
+    optional SettingState new_state = 2;
 }
