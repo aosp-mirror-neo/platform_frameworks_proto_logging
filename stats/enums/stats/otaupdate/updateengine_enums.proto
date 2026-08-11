@@ -43,6 +43,7 @@ enum AttemptResult {
 // The error code reported by the update engine after an OTA update attempt
 // on A/B devices. More details in system/update_engine/common/error_code.h
 enum ErrorCode {
+    ERROR_CODE_UNKNOWN = 0;
     SUCCESS = 10000;
     ERROR = 10001;
     OMAHA_REQUEST_ERROR = 10002;
