@@ -6079,6 +6079,7 @@ message StyleUIChanged {
     optional android.stats.style.CustomizationPickerScreen customization_picker_screen = 34;
     optional android.stats.style.AppIconStyle app_icon_style = 35;
     optional bool use_clock_customization = 36;
+    optional int32 feature_id_hash = 37;
 }
 
 /**
