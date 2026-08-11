@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2234
+// Next ID: 2235
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6601,6 +6601,11 @@ enum PageId {
     // OPEN: Settings > Security > Device Unlock > Phone
     // CATEGORY: SETTINGS
     PHONE_UNLOCK_LIST = 2233;
+
+    // OPEN: Settings > Privacy > Privacy Dashboard > Private Compute Core > Confirm Dialog
+    // CATEGORY: SETTINGS
+    // OS: V
+    PCC_CONFIRM_DIALOG = 2234;
 }
 
 // Battery Saver schedule types.
