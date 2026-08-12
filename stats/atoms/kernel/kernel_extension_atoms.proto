@@ -29,6 +29,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional AggregatedKernelWakelockInfo aggregated_kernel_wakelock_info = 10253
       [(module_name) = "framework"];
+  optional KswapdLatency kswapd_latency = 10277
+      [(android.os.statsd.module_name) = "framework"];
 }
 
 /**
@@ -75,4 +77,32 @@ message KernelOomKillOccurred {
 message AggregatedKernelWakelockInfo {
     /* Total amount of time the kernel held at least a wakelock (microseconds). */
     optional int64 kernel_wakelock_duration_us = 1;
+}
+
+/**
+ * Logs kernel swap daemon wake-to-sleep latency per Non-Uniform Memory Access node.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query
+ * Time source: Linux kernel CLOCK_BOOTTIME via bpf_ktime_get_boot_ns()
+ * Estimated logging rate: Dictated by StatsD pull config
+ */
+message KswapdLatency {
+    optional int32 node_id = 1;
+
+    // Kswapd latency accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 us, 1 us)
+    //   Bucket 1: [1 us, 2 us)
+    //   ...
+    //   Bucket N: [2^(N-1) us, 2^N us)
+    repeated int32 duration_log2_buckets_micros = 2 [
+        (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
 }
