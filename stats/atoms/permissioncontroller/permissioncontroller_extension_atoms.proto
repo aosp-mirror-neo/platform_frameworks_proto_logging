@@ -309,6 +309,7 @@ message PermissionManagerPageInteraction {
         STANDARD_PERMISSION_GROUP_CLICKED = 3;
         ADDITIONAL_PERMISSIONS_CLICKED = 4;
         ADDITIONAL_PERMISSION_GROUP_CLICKED = 5;
+        AUTOMATION_CLICKED = 6;
     }
 
     // The action the user took to interact with the fragment
