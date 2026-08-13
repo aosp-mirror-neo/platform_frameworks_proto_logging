@@ -31,6 +31,14 @@ extend Atom {
       [(module_name) = "framework"];
   optional KswapdLatency kswapd_latency = 10277
       [(android.os.statsd.module_name) = "framework"];
+  optional DirectReclaimLatency direct_reclaim_latency = 10278
+      [(android.os.statsd.module_name) = "framework"];
+  optional CmaAllocationLatency cma_allocation_latency = 10279
+      [(android.os.statsd.module_name) = "framework"];
+  optional CompactionDuration compaction_duration = 10280
+      [(android.os.statsd.module_name) = "framework"];
+  optional DmabufRequestSizes dmabuf_request_sizes = 10281
+      [(android.os.statsd.module_name) = "framework"];
 }
 
 /**
@@ -98,6 +106,127 @@ message KswapdLatency {
     //   Bucket N: [2^(N-1) us, 2^N us)
     repeated int32 duration_log2_buckets_micros = 2 [
         (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+/**
+ * Logs kernel synchronous direct memory reclaim latency per process out-of-memory adjustment state.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query
+ * Time source: Linux kernel CLOCK_BOOTTIME via bpf_ktime_get_boot_ns()
+ * Estimated logging rate: Dictated by StatsD pull config
+ */
+message DirectReclaimLatency {
+    enum ProcessState {
+        PROCESS_STATE_UNSPECIFIED = 0;
+        STATE_NATIVE = 1;             // oom_score_adj < -900
+        STATE_SYSTEM = 2;             // oom_score_adj ∈ [-900, -800)
+        STATE_PERSISTENT = 3;         // oom_score_adj ∈ [-800, 0)
+        STATE_FOREGROUND = 4;         // oom_score_adj ∈ [0, 100)
+        STATE_VISIBLE = 5;            // oom_score_adj ∈ [100, 200)
+        STATE_PERCEPTIBLE = 6;        // oom_score_adj ∈ [200, 300)
+        STATE_SERVICE_BACKGROUND = 7; // oom_score_adj ∈ [300, 900)
+        STATE_CACHED = 8;             // oom_score_adj >= 900
+    }
+    optional ProcessState process_state = 1;
+
+    // Direct reclaim latency accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 us, 1 us)
+    //   Bucket 1: [1 us, 2 us)
+    //   ...
+    //   Bucket N: [2^(N-1) us, 2^N us)
+    repeated int32 duration_log2_buckets_micros = 2 [
+        (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+/**
+ * Logs Contiguous Memory Allocator (CMA) page allocation latency per CMA heap name.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query.
+ * Time source: Linux kernel CLOCK_BOOTTIME via bpf_ktime_get_boot_ns().
+ * Estimated logging rate: Dictated by StatsD pull config
+ */
+message CmaAllocationLatency {
+    optional string cma_heap_name = 1;
+
+    // CMA allocation latency accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 us, 1 us)
+    //   Bucket 1: [1 us, 2 us)
+    //   ...
+    //   Bucket N: [2^(N-1) us, 2^N us)
+    repeated int32 duration_log2_buckets_micros = 2 [
+        (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+/**
+ * Logs kernel memory compaction execution duration accumulator for the system.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query
+ * Time source: Linux kernel CLOCK_BOOTTIME via bpf_ktime_get_boot_ns()
+ * Estimated logging rate: Dictated by statsd pull config
+ */
+message CompactionDuration {
+    // Compaction duration accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 us, 1 us)
+    //   Bucket 1: [1 us, 2 us)
+    //   ...
+    //   Bucket N: [2^(N-1) us, 2^N us)
+    repeated int32 duration_log2_buckets_micros = 1 [
+        (android.os.statsd.unit) = UNIT_MICROSECONDS,
+        (histogram_bin_option).generated_bins = {
+            min: 1
+            max: 2147483648
+            count: 32
+            strategy: EXPONENTIAL
+        }
+    ];
+}
+
+ /**
+ * Logs Direct Memory Access Buffer  allocation request size per exporter heap name.
+ *
+ * Logged from: frameworks/base/services/core/java/com/android/server/stats/pull/StatsPullAtomService.java
+ * Trigger point: Pulled by StatsD periodically or on metric subscription query
+ * Time source: Not applicable (measures memory allocation size in bytes)
+ * Estimated logging rate: Dictated by StatsD pull config
+ */
+message DmabufRequestSizes {
+    optional string heap_name = 1;
+
+    // DMAbuf allocation size accumulator bucket counts.
+    // Scale: Log2 scale
+    //   Bucket 0: [0 B, 1 B)
+    //   Bucket 1: [1 B, 2 B)
+    //   ...
+    //   Bucket N: [2^(N-1) B, 2^N B)
+    repeated int32 size_log2_buckets_bytes = 2 [
+        (android.os.statsd.unit) = UNIT_BYTES,
         (histogram_bin_option).generated_bins = {
             min: 1
             max: 2147483648

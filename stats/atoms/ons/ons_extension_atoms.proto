@@ -30,6 +30,12 @@ enum CallerType {
     CALLER_SYSTEM = 2;
 }
 
+enum LoggingSource {
+    LOGGING_SOURCE_UNKNOWN = 0;
+    LOGGING_SOURCE_MAINLINE = 1;
+    LOGGING_SOURCE_PLATFORM = 2;
+}
+
 extend Atom {
   optional OnsPreferredSubSwitch ons_preferred_sub_switch = 1381
        [(module_name) = "ons"];
@@ -69,6 +75,7 @@ message OnsPreferredSubSwitch {
     optional int32 carrier_id = 5;
     optional int64 latency_millis = 6 [(unit) = UNIT_MILLISECONDS];
     optional int64 validation_latency_millis = 7 [(unit) = UNIT_MILLISECONDS];
+    optional LoggingSource logging_source = 8;
 }
 
 /**
@@ -121,4 +128,5 @@ message OnsUpdateAvailableNetworksComplete {
     // Sub-operation details (eSIM switch)
     optional int64 switch_latency_millis = 10 [(unit) = UNIT_MILLISECONDS];
     optional bool switch_occurred = 11;
+    optional LoggingSource logging_source = 12;
 }

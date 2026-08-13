@@ -577,7 +577,7 @@ enum NotificationActionType {
 }
 
 // Defines the notification flow component for which the latency is to be calculated.
-// Next ID: 4
+// Next ID: 6
 enum NotificationFlowComponent {
   // Unknown value.
   NOTIFICATION_FLOW_COMPONENT_UNKNOWN = 0;
@@ -590,6 +590,15 @@ enum NotificationFlowComponent {
 
   // Notification flow representing flow when an action was executed.
   NOTIFICATION_FLOW_COMPONENT_ACTION_EXECUTION = 3;
+
+  // Notification flow representing flow when a local ranking update occurs.
+  NOTIFICATION_FLOW_COMPONENT_LOCAL_RANKING_UPDATE = 4;
+
+  // Notification flow representing flow when a bridged ranking update occurs.
+  NOTIFICATION_FLOW_COMPONENT_BRIDGED_RANKING_UPDATE = 5;
+
+  // Notification flow representing flow when a remote ranking update occurs.
+  NOTIFICATION_FLOW_COMPONENT_RMT_RANKING_UPDATE = 6;
 }
 
 /** Defines the name for Notification API usage reported.

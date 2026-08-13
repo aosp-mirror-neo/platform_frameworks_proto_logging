@@ -100,6 +100,8 @@ extend Atom {
         [(module_name) = "wifi"];
     optional WifiConfiguredNetworkInfo wifi_configured_network_info = 10198
         [(module_name) = "wifi"];
+    optional WifiAwareAutoPairingReported wifi_aware_auto_pairing_reported = 1419
+        [(module_name) = "wifi"];
 }
 
 /**
@@ -1433,4 +1435,51 @@ message WifiContinuousRangingDistanceReported {
 
     // Distance average in mm
     optional int32 distance_avg_mm = 2;
+}
+
+/**
+ * Logged when Wifi Aware Auto Pairing session ends.
+ *
+ * Logged From: packages/modules/Wifi/service/java/com/android/server/wifi/aware/WifiAwareAutoPairingManager.java
+ */
+message WifiAwareAutoPairingReported {
+    enum Role {
+        ROLE_UNKNOWN = 0;
+        PUBLISHER = 1;
+        SUBSCRIBER = 2;
+    }
+    enum Method {
+        METHOD_UNKNOWN = 0;
+        PIN_DISPLAY = 1;
+        PIN_KEYPAD = 2;
+        PASSPHRASE_DISPLAY = 3;
+        PASSPHRASE_KEYPAD = 4;
+    }
+    enum Status {
+        STATUS_UNKNOWN = 0;
+        SUCCESS = 1;
+        FAIL_MISMATCH_PEER_CONFIG = 2;
+        FAIL_BOOTSTRAPPING = 3;
+        FAIL_GET_DIALOG_HANDLER = 4;
+        FAIL_UNSUPPORTED_METHOD = 5;
+        FAIL_GET_CALLBACK = 6;
+        FAIL_GET_CACHED_PASSPHRASE = 7;
+        FAIL_PAIRING = 8;
+        FAIL_TERMINATED = 9;
+    }
+
+    // Role of this device in the auto-pairing session
+    optional Role role = 1;
+
+    // Bootstrapping method used
+    optional Method method = 2;
+
+    // Status at the end of the session
+    optional Status status = 3;
+
+    // The uid of the caller
+    optional int32 uid = 4 [(is_uid) = true];
+
+    // Duration of the auto-pairing session in milliseconds
+    optional int64 duration_ms = 5 [(unit) = UNIT_MILLISECONDS];
 }
