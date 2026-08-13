@@ -48,6 +48,7 @@ extend Atom {
       [(module_name) = "sysui"];
   optional LocationButtonSessionReported location_button_session_reported = 1319
       [(module_name) = "sysui"];
+  optional AgentIconDeviceConfig agent_icon_device_config = 10283 [(module_name) = "sysui"];
 }
 
 /**
@@ -471,4 +472,27 @@ message LocationButtonSessionReported {
      * 0x80: OPACITY_ADJUSTED (Background color opacity adjusted)
      */
     optional int32 validation_flags = 6;
+}
+
+/**
+ * Logs the relevant factors of the device configuration for the status bar
+ * agent icon, which determine whether the feature could be available.
+ *
+ * Logged from SystemUI, in frameworks/base/packages/SystemUI/pods/agenticon/
+ */
+message AgentIconDeviceConfig {
+    // The event ID as for go/uievent.
+    optional int32 event_id = 1;
+
+    // Whether the device itself is eligible for the agent task feature, via the
+    // config parameter config_isAgentTaskFeatureSupported.
+    optional bool device_eligible = 2;
+
+    // Whether the user's assistant exists and supports this feature by having
+    // the AGENT_TASK_MAIN intent available and enabed.
+    optional bool supported_by_assistant = 3;
+
+    // Whether the feature is enabled by the user's settings, via the secure setting
+    // status_bar_agent_icon_enabled.
+    optional bool enabled_by_user = 4;
 }

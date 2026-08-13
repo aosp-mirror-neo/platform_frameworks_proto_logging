@@ -2191,7 +2191,7 @@ message Atom {
     // ID Range: 300,000 - 349,999
 
     // Pulled events will start at field 10000.
-    // Next: 10274
+    // Next: 10284
     oneof pulled {
       WifiBytesTransfer wifi_bytes_transfer = 10000
           [(module_name) = "framework"];
@@ -2605,6 +2605,7 @@ message Atom {
     extensions 10280; // CompactionDuration compaction_duration
     extensions 10281; // DmabufRequestSizes dmabuf_request_sizes
     extensions 10282; // CallSession call_session
+    extensions 10283; // AgentIconDeviceConfig agent_icon_device_config
     extensions 99999; // Atom99999 atom_99999
 
     // }}} End pulled Android platform extension atoms.
