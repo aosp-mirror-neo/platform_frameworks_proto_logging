@@ -43,6 +43,8 @@ extend Atom {
       [(module_name) = "telecom"];
   optional CallEndPointStats call_end_point_stats = 10255
       [(module_name) = "telecom"];
+  optional CallSession call_session = 10282
+      [(module_name) = "telecom"];
 }
 
 /**
@@ -267,7 +269,7 @@ message CallSequencingOperationStats {
     optional int32 focus_call_carrier_id = 6;
 
     // Carrier name of the source call. This should always be empty/unknown for
-    // the private space calls or if source call isn’t defined
+    // the private space calls or if source call isn't defined
     optional int32 source_call_carrier_id = 7;
 
     // UID of the package to init the call. This should always be -1/unknown for
@@ -323,4 +325,85 @@ message CallEndPointStats {
 
     // The number of times this stat occurs
     optional int32 count = 7;
+}
+
+/**
+ * Pulled atom to capture telecom call session stats.
+ *
+ * Description:
+ *   Tracks end-to-end call session metrics and outcomes for Telecom calls.
+ *
+ * Logged (or Pulled) from:
+ *   packages/services/Telecomm/src/com/android/server/telecom/metrics/TelecomPulledAtom.java
+ *
+ * Trigger point (or Triggered when):
+ *   Periodically pulled by statsd (every 24 hours) or on-demand by StatsCompanionService.
+ *
+ * Estimated Logging Rate:
+ *   Avg: 1 pull per device per 24 hours (~10-30 samples per pull) | Peak: ~2048 samples per pull
+ *
+ * Time source:
+ *   N/A (no timestamp field in atom)
+ */
+message CallSession {
+    // A localized, unique ID (0-2047) used for correlation over a 24-72 hr period.
+    optional int32 metric_id = 1;
+
+    // Indicates if the session was an emergency call.
+    optional bool is_emergency = 2;
+
+    // Indicates if the session was a video call.
+    optional bool is_video = 3;
+
+    // Indicates if the session was RTT at any time.
+    optional bool is_rtt = 4;
+
+    // Indicates if the session was initiated via ACTION_CALL (true) or placeCall (false).
+    optional bool is_started_by_call_intent = 5;
+
+    // Indicates the simultaneous calling state at the call set up time.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.SimultaneousTypeEnum simultaneous_call_state = 6;
+
+    // The call initiator UID (dialer, telephony, etc..).
+    optional int32 call_initiation_uid = 7 [(is_uid) = true];
+
+    // The account type of the call. Eg. SIM, Managed, SelfManaged, VoipApi.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.AccountTypeEnum call_source = 8;
+
+    // The call direction. Eg. INCOMING, OUTGOING, UNKNOWN.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.CallDirectionEnum direction = 9;
+
+    // The disconnect cause of the call. Eg. ERROR, LOCAL, REMOTE, etc.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.DisconnectCauseEnum disconnect_cause = 10;
+
+    // The last application connection event.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.AppConnectionEventEnum last_app_connection_event = 11;
+
+    // The failure cause during call setup.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.CallSetupFailureCauseEnum call_setup_failure_cause = 12;
+
+    // The call filtering result.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.CallFilteringResultEnum call_filtering_result = 13;
+
+    // Set to true if the call is initially muted.
+    optional bool is_muted_initially = 14;
+
+    // Factor that contributed to the call being missed.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.MissedReasonEnum missed_call_reason = 15;
+
+    // The initial audio route.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.CallAudioEnum initial_audio_route = 16;
+
+    // The last audio route.
+    // From frameworks/proto_logging/stats/enums/telecomm/enums.proto
+    optional android.telecom.CallAudioEnum last_audio_route = 17;
 }
