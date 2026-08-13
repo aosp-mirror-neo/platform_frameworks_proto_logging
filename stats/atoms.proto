@@ -7325,6 +7325,9 @@ message LmkKillOccurred {
 
     // DMABUF RSS
     optional int64 dmabuf_rss_in_bytes = 19[(unit) = UNIT_BYTES];
+
+    // The process state of the killed process immediately before it died.
+    optional android.app.ProcessStateEnum process_state = 20;
 }
 
 /*
@@ -22485,6 +22488,9 @@ message AppProcessDied {
 
     // The PID of the dying process
     optional int32 pid = 10;
+
+    // The process state of the process immediately before it died.
+    optional android.app.ProcessStateEnum process_state = 11;
 }
 
 // Each pull creates multiple atoms. One for each incremental package.
