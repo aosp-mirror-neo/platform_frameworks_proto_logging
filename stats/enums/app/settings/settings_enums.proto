@@ -2879,7 +2879,7 @@ enum Action {
 /**
  * Id for Settings pages. Each page must have its own unique Id.
  */
-// Next ID: 2233
+// Next ID: 2234
 enum PageId {
     reserved 2123 to 2130, 2185, 2205;
 
@@ -6597,6 +6597,10 @@ enum PageId {
     // CATEGORY: SETTINGS
     // OS: C
     SUW_ACCESSIBILITY_TOGGLE_SCREEN_REMOVE_ANIMATIONS = 2232;
+
+    // OPEN: Settings > Security > Device Unlock > Phone
+    // CATEGORY: SETTINGS
+    PHONE_UNLOCK_LIST = 2233;
 }
 
 // Battery Saver schedule types.
