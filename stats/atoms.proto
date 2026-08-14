@@ -2159,6 +2159,7 @@ message Atom {
     extensions 1417; // PackageInstallerActivityDialogAction package_installer_activity_dialog_action
     extensions 1418; // InstallUnknownAppSettingsChanged install_unknown_app_settings_changed
     extensions 1419; // WifiAwareAutoPairingReported wifi_aware_auto_pairing_reported
+    extensions 1420; // WebViewRenderProcessGoneReported webview_render_process_gone_reported
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
@@ -2602,6 +2603,7 @@ message Atom {
     extensions 10279; // CmaAllocationLatency cma_allocation_latency
     extensions 10280; // CompactionDuration compaction_duration
     extensions 10281; // DmabufRequestSizes dmabuf_request_sizes
+    extensions 10282; // CallSession call_session
     extensions 99999; // Atom99999 atom_99999
 
     // }}} End pulled Android platform extension atoms.
@@ -6084,6 +6086,7 @@ message StyleUIChanged {
     optional android.stats.style.CustomizationPickerScreen customization_picker_screen = 34;
     optional android.stats.style.AppIconStyle app_icon_style = 35;
     optional bool use_clock_customization = 36;
+    optional int32 feature_id_hash = 37;
 }
 
 /**
