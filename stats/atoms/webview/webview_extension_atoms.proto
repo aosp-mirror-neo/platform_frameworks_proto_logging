@@ -18,13 +18,43 @@ syntax = "proto2";
 
 package android.os.statsd.webview;
 
-import "frameworks/proto_logging/stats/atoms.proto";
 import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/atoms.proto";
 
 extend Atom {
-  optional WebViewPinQuota webview_pin_quota = 10269 [(module_name) = "framework"];
+  optional WebViewPinQuota webview_pin_quota = 10269
+      [(module_name) = "framework"];
+  optional WebViewRenderProcessGoneReported
+      webview_render_process_gone_reported = 1420;
 }
 
 message WebViewPinQuota {
   optional int32 size_bytes = 1 [(unit) = UNIT_BYTES];
+}
+
+/**
+ * This atom is a counts of WebView render process gone events, as measure from
+ * the browser process. It closely follows the existing
+ * Android.WebView.OnRenderProcessGoneResult2 WebView metric. It is logged as an
+ * atom to surface a derived metric accessible to Android developers in the Play
+ * Vitals Console.
+ *
+ * The atom is logged from android_webview/browser/aw_browser_terminator.cc,
+ * when the Browser process detects a render process gone event.
+ *
+ * Using the existing logging source, we have measured ~5.7 events/device/day on
+ * average.
+ */
+message WebViewRenderProcessGoneReported {
+  enum Result {
+    UNDEFINED = 0;
+    JAVA_EXCEPTION_THROWN_INSIDE_ONRENDERPROCESSGONE = 1;
+    RENDERER_CRASH_WAS_HANDLED_FOR_ALL_WEBVIEWS = 2;
+    RENDERER_KILL_OOM_OR_UPDATE_WAS_HANDLED_FOR_ALL_WEBVIEWS = 3;
+    RENDERER_CRASH_NOT_HANDLED_APP_PROCESS_VISIBLE_TO_USER = 4;
+    RENDERER_CRASH_NOT_HANDLED_APP_PROCESS_IN_BACKGROUND = 5;
+    RENDERER_KILL_OOM_OR_UPDATE_NOT_HANDLED_APP_PROCESS_VISIBLE_TO_USER = 6;
+    RENDERER_KILL_OOM_OR_UPDATE_NOT_HANDLED_APP_PROCESS_IN_BACKGROUND = 7;
+  }
+  optional Result result = 1;
 }
