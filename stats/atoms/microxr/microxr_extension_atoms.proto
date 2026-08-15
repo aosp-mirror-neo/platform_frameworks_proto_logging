@@ -56,6 +56,8 @@ extend Atom {
       [(module_name) = "microxr"];
   optional MicroXrAudioAmplifierStarted micro_xr_audio_amplifier_started = 1394
       [(module_name) = "microxr"];
+  optional MicroXrCameraSessionStateChanged micro_xr_camera_session_state_changed = 1421
+      [(module_name) = "microxr"];
 
   // Pushed atoms (generic vendor extensions).
   optional MicroXrSoundTriggerDetected micro_xr_sound_trigger_detected = 300001
@@ -1129,3 +1131,53 @@ message MicroXrLpaiCrashOccurred {
   optional CrashReason reason = 3;
 }
 
+/**
+ * Logged on each camera session state transition, as observed at the
+ * camera lease layer.
+ *
+ * A start-attempt-denied event is logged as a zero-duration edge
+ * (old_state == new_state) with denial_reason set.
+ *
+ * Logged from:
+ *   com.android.microxr.projectionclient (CameraScheduler lease
+ *   events; covers all session kinds and all end paths, incl.
+ *   abnormal teardowns).
+ *
+ * Estimated Logging Rate:
+ *   Average on the order of tens or hundreds per day at most
+ */
+message MicroXrCameraSessionStateChanged {
+  // Previous session state.
+  optional CameraSessionState old_state = 1;
+
+  // New session state.
+  optional CameraSessionState new_state = 2
+      [(state_field_option).exclusive_state = true];
+
+  // Type of the session, from the originating request; see
+  // active_use_case_bits for all concurrently active use cases.
+  optional CameraSessionType session_type = 3;
+
+  // Resolution class of the session, where applicable.
+  optional CameraResolutionClass resolution_class = 4;
+
+  // Requested frame rate of the session, where applicable.
+  optional int32 fps = 5;
+
+  // Whether the session requested HDR capture.
+  optional bool is_hdr = 6;
+
+  // Set only on start-attempt-denied emissions; UNSPECIFIED otherwise.
+  optional CameraDenialReason denial_reason = 7;
+
+  // Session-scoped join key: fresh value per camera session; never
+  // persisted, not stable across boots/devices, not derived from any
+  // user or device identifier.
+  optional int32 session_identity = 8
+      [(state_field_option).primary_field = true];
+
+  // Camera use cases active at this transition, as a bitwise OR of
+  // (1 << CameraSessionType value); this session's own bit is always set.
+  // Equals 1 << session_type until concurrent use cases are enabled.
+  optional int64 active_use_case_bits = 9;
+}

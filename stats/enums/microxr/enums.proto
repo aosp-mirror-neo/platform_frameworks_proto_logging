@@ -124,3 +124,60 @@ enum ProcessingMode {
   PROCESSING_MODE_EIS = 2;
 }
 
+/**
+ * State of a camera session, as observed at the camera lease layer.
+ */
+enum CameraSessionState {
+  CAMERA_SESSION_STATE_UNKNOWN = 0;
+  // No camera session is active.
+  CAMERA_SESSION_STATE_OFF = 1;
+  // A photo capture session.
+  CAMERA_SESSION_STATE_PHOTO = 2;
+  // A video recording session.
+  CAMERA_SESSION_STATE_VIDEO = 3;
+  // A live streaming session (video calls, AI streams).
+  CAMERA_SESSION_STATE_STREAMING = 4;
+  // Camera powered/warm without a user-visible capture, e.g. a prewarm
+  // session (tagged at request time).
+  CAMERA_SESSION_STATE_IDLE_WARM = 5;
+}
+
+/**
+ * Type of a camera session. Mirrors the stream category / purpose of the
+ * originating request.
+ *
+ * Concurrent use cases are represented as a bitwise OR of (1 << value)
+ * in MicroXrCameraSessionStateChanged.active_use_case_bits.
+ */
+enum CameraSessionType {
+  CAMERA_SESSION_TYPE_UNKNOWN = 0;
+  // Standard photo/video capture.
+  CAMERA_SESSION_TYPE_STANDARD = 1;
+  // Record-your-view capture.
+  CAMERA_SESSION_TYPE_RYV = 2;
+  // Videography capture.
+  CAMERA_SESSION_TYPE_VIDEOGRAPHY = 3;
+  // External AI use-case stream.
+  CAMERA_SESSION_TYPE_AI = 4;
+}
+
+/**
+ * Resolution class of a camera session.
+ */
+enum CameraResolutionClass {
+  CAMERA_RESOLUTION_CLASS_UNKNOWN = 0;
+  CAMERA_RESOLUTION_CLASS_RES1080P = 1;
+  CAMERA_RESOLUTION_CLASS_RES2K = 2;
+  CAMERA_RESOLUTION_CLASS_RES3K = 3;
+}
+
+/**
+ * Why a camera session start attempt was denied.
+ */
+enum CameraDenialReason {
+  CAMERA_DENIAL_REASON_UNSPECIFIED = 0;
+  // Denied by the camera thermal lock / thermal emergency shutdown.
+  CAMERA_DENIAL_REASON_THERMAL = 1;
+  // Denied due to missing permission.
+  CAMERA_DENIAL_REASON_PERMISSION = 2;
+}
