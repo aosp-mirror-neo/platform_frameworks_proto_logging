@@ -6469,7 +6469,7 @@ message VibratorStateChanged {
  * Logged from:
  *      frameworks/base/services/core/java/com/android/server/vibrator/VibratorManagerService.java
  */
-// Next tag: 33
+// Next tag: 34
 message VibrationReported {
   repeated AttributionNode attribution_node = 1;
 
@@ -6571,6 +6571,9 @@ message VibrationReported {
   // unsupported by hardware (!info.isPrimitiveSupported(id)) and fell back to pre-configured
   // fallback effects.
   optional int32 fallbacked_primitive_count = 32;
+
+  // Number of discrete vibration events in timeline-anchored vibration effects.
+  optional int32 events_size = 33;
 }
 
 /*
