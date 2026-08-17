@@ -6469,7 +6469,7 @@ message VibratorStateChanged {
  * Logged from:
  *      frameworks/base/services/core/java/com/android/server/vibrator/VibratorManagerService.java
  */
-// Next tag: 28
+// Next tag: 33
 message VibrationReported {
   repeated AttributionNode attribution_node = 1;
 
@@ -6547,6 +6547,30 @@ message VibrationReported {
   // Vibrator hardware HAL argument sizes (total).
   optional int32 hal_composition_size = 24;
   optional int32 hal_pwle_size = 25;
+
+  // Fallback metrics for requested vibration effects before HAL adaptation/fallback.
+  // Number of basic PWLE envelope effects (e.g. BasicEnvelopeBuilder) in the original vibration
+  // request that fell back (e.g. to step waveforms or On/Off) because the device lacks PWLE
+  // support (CAP_COMPOSE_PWLE_EFFECTS_V2).
+  optional int32 fallbacked_pwle_count = 28;
+
+  // Total number of PWLE control points (initial starting point + ending point per segment,
+  // matching hal_pwle_size format) across all PWLE envelope effects that underwent fallback.
+  optional int32 fallbacked_pwle_size = 29;
+
+  // Number of waveform step sequences in the original vibration request containing
+  // non-binary/varying continuous amplitudes that fell back to simple binary On/Off playback
+  // because the device lacks amplitude control (CAP_AMPLITUDE_CONTROL).
+  optional int32 fallbacked_waveform_count = 30;
+
+  // Total number of StepSegments across all multi-amplitude waveform sequences that fell back
+  // to binary On/Off playback.
+  optional int32 fallbacked_waveform_size = 31;
+
+  // Number of composition primitives / presets in the original vibration request that were
+  // unsupported by hardware (!info.isPrimitiveSupported(id)) and fell back to pre-configured
+  // fallback effects.
+  optional int32 fallbacked_primitive_count = 32;
 }
 
 /*
