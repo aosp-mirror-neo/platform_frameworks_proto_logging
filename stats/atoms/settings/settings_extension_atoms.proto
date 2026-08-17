@@ -44,6 +44,49 @@ extend Atom {
       [(module_name) = "settings"];
   optional InstallUnknownAppSettingsChanged install_unknown_app_settings_changed = 1418
       [(module_name) = "settings"];
+  optional SettingsApiProviderOperationReported settings_api_provider_operation_reported = 1429
+      [(module_name) = "settings"];
+}
+
+/**
+ * Logs execution of Settings API provider operations,
+ * capturing the calling source, operation type, target screens/keys, latency, and result status.
+ *
+ * Logged from:
+ *   packages/apps/Settings
+ *   frameworks/base/packages/SettingsLib/Graph
+ *   frameworks/base/packages/SettingsLib/Metadata
+ *
+ * Estimated Logging Rate:
+ *   Peak: 10 times in 1 sec | Avg: 50 times per device per day
+ */
+message SettingsApiProviderOperationReported {
+  // Source of the invocation (AppFunction, Settings UI, Graph IPC, etc.)
+  optional .android.app.settings.SettingsApiCallerSource caller_source = 1;
+
+  // UID of the calling package
+  optional int32 calling_package_uid = 2 [(is_uid) = true];
+
+  // Type of operation performed
+  optional .android.app.settings.SettingsApiOperationType operation_type = 3;
+
+  // Enums for common preference screen keys
+  repeated .android.app.settings.SettingsScreenKey screen_key = 4;
+
+  // Raw string screen keys (for unmapped, dynamic, or composite screen keys)
+  repeated string raw_screen_key = 5;
+
+  // Standardized preference key enum(s)
+  repeated .android.app.settings.SettingsPreferenceKey preference_key = 6;
+
+  // Raw string preference keys for unmapped, dynamic, or composite keys
+  repeated string raw_preference_key = 7;
+
+  // Result / status of the execution
+  optional .android.app.settings.SettingsApiResult result = 8;
+
+  // Execution latency in milliseconds
+  optional int64 latency_millis = 9 [(unit) = UNIT_MILLISECONDS];
 }
 
 /**

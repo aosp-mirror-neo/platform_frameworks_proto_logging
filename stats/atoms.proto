@@ -2168,6 +2168,7 @@ message Atom {
     extensions 1426; // NfcDynamicAidUpdateOccurred nfc_dynamic_aid_update_occurred
     extensions 1427; // PccAuditLogRecordInserted pcc_audit_log_record_inserted
     extensions 1428; // WearFalseGestureReported wear_false_gesture_reported
+    extensions 1429; // SettingsApiProviderOperationReported settings_api_provider_operation_reported
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
