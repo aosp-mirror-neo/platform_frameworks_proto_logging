@@ -49,6 +49,8 @@ enum Algorithm {
     // 4 removed, do not reuse.
     ALGORITHM_ML_DSA65 = 5;
     ALGORITHM_ML_DSA87 = 6;
+    ALGORITHM_ML_KEM768 = 7;
+    ALGORITHM_ML_KEM1024 = 8;
     // Block cipher algorithms
     ALGORITHM_AES = 32;
     ALGORITHM_TRIPLE_DES = 33;
