@@ -50,7 +50,7 @@ extend Atom {
   optional NonPccAppAssociationLatencyWithPolicyReported
       non_pcc_app_association_latency_with_policy_reported = 1297
       [(module_name) = "privatecompute"];
-  optional PccBinderInterceptorReported pcc_binder_interceptor_reported = 1410
+  optional PccIpcLeakReported pcc_ipc_leak_reported = 1410
       [(module_name) = "framework"];
 }
 
@@ -318,7 +318,8 @@ message NonPccAppAssociationLatencyWithPolicyReported {
  * Estimated Logging Rate:
  *   Avg: 0 in normal operation. Only triggers during anomalous sandbox evasion attempts.
  */
-message PccBinderInterceptorReported {
-    optional int32 calling_uid = 1 [(is_uid) = true];
-    optional int32 target_uid = 2 [(is_uid) = true];
+message PccIpcLeakReported {
+    optional int32 destination_uid = 1 [(is_uid) = true];
+    optional string interface_name = 2;
+    optional int32 transaction_code = 3;
 }
