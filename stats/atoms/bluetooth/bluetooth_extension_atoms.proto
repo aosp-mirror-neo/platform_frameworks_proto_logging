@@ -1257,6 +1257,7 @@ message BluetoothControllerErrorReported {
     ERROR_TYPE_COMMAND_DISALLOWED = 4;
     ERROR_TYPE_UNKNOWN_HCI_COMMAND = 5;
     ERROR_TYPE_INVALID_HCI_COMMAND_PARAMETERS = 6;
+    ERROR_TYPE_OTHER = 7;
   }
 
   // The category of the controller fault.
