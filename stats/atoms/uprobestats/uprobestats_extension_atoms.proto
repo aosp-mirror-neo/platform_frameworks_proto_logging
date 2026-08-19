@@ -67,6 +67,24 @@ extend Atom {
       [(module_name) = "uprobestats"];
   optional NfcTransceiveSelectAidReported nfc_transceive_select_aid_reported = 1367
       [(module_name) = "uprobestats"];
+  optional WindowSessionGenerateDisplayHashReported
+      window_session_generate_display_hash_reported = 1430
+      [(module_name) = "uprobestats"];
+  optional SessionManagerGetSessionsReported
+      session_manager_get_sessions_reported = 1431
+      [(module_name) = "uprobestats"];
+  optional MediaCommunicationGetSession2TokensReported
+      media_communication_get_session2_tokens_reported = 1432
+      [(module_name) = "uprobestats"];
+  optional SessionManagerAddSessionsListenerReported
+      session_manager_add_sessions_listener_reported = 1433
+      [(module_name) = "uprobestats"];
+  optional TextServicesInternalServiceConnectionReported
+      text_services_internal_service_connection_reported = 1434
+      [(module_name) = "uprobestats"];
+  optional AudioMixSetRouteFlagsReported
+      audio_mix_set_route_flags_reported = 1435
+      [(module_name) = "uprobestats"];
 }
 
 /* Test atom, specifically for UprobeStats tests, not logged anywhere */
@@ -523,3 +541,96 @@ message NfcTransceiveSelectAidReported {
     // AIDs that are not in the well-known set.
     optional string aid = 2;
 }
+
+
+/**
+ * Calls into android.view.IWindowSession#generateDisplayHash
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day
+ */
+message WindowSessionGenerateDisplayHashReported {
+  // The calling UID of the process invoking the API.
+  optional int32 calling_uid = 1 [(is_uid) = true];
+}
+
+/**
+ * Calls into android.media.session.ISessionManager#getSessions
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day
+ */
+message SessionManagerGetSessionsReported {
+  // The calling UID of the process invoking the API.
+  optional int32 calling_uid = 1 [(is_uid) = true];
+}
+
+/**
+ * Calls into android.media.IMediaCommunicationService#getSession2Tokens
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day
+ */
+message MediaCommunicationGetSession2TokensReported {
+  // The calling UID of the process invoking the API.
+  optional int32 calling_uid = 1 [(is_uid) = true];
+}
+
+/**
+ * Calls into android.media.session.ISessionManager#addSessionsListener
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day
+ */
+message SessionManagerAddSessionsListenerReported {
+  // The calling UID of the process invoking the API.
+  optional int32 calling_uid = 1 [(is_uid) = true];
+}
+
+/**
+ * Logged when TextServicesManagerService binds to an active SpellCheckerService
+ * via InternalServiceConnection.<init> on behalf of a typing app.
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day
+ */
+message TextServicesInternalServiceConnectionReported {
+  // Flattened ComponentName of the SpellCheckerService (e.g. "com.google.android.inputmethod.latin/.spellcheck.AndroidSpellCheckerService")
+  optional string sci_id = 1;
+}
+
+/**
+ * Calls into android.media.audiopolicy.AudioMix.Builder#setRouteFlags
+ * during AudioPolicy registration / deserialization in system_server.
+ *
+ * Logged from:
+ * packages/modules/UprobeStats
+ *
+ * Estimated Logging Rate:
+ * Peak: 10 times in 1 min | Avg: O(tens) per device per day
+ */
+message AudioMixSetRouteFlagsReported {
+  // The calling UID of the process invoking the API.
+  optional int32 calling_uid = 1 [(is_uid) = true];
+  // Bitmask of android.media.audiopolicy.AudioMix.ROUTE_FLAG_* values:
+  // - ROUTE_FLAG_RENDER = 0x1
+  // - ROUTE_FLAG_LOOP_BACK = 0x2
+  optional int32 route_flags = 2;
+}
+
+
