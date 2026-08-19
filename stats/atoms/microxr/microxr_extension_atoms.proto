@@ -87,6 +87,8 @@ extend Atom {
       [(module_name) = "microxr-vendor"];
   optional MicroXrLpaiCrashOccurred micro_xr_lpai_crash_occurred = 300013
       [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuSensorFusionReported micro_xr_mcu_sensor_fusion_reported = 300014
+      [(module_name) = "microxr-vendor"];
 }
 
 /**
@@ -1180,4 +1182,49 @@ message MicroXrCameraSessionStateChanged {
   // (1 << CameraSessionType value); this session's own bit is always set.
   // Equals 1 << session_type until concurrent use cases are enabled.
   optional int64 active_use_case_bits = 9;
+}
+
+/**
+ * Reports performance and health metrics for the MCU-based MuSE Sensor Fusion pipeline.
+ *
+ * Logged from:
+ *   AP Rust Telemetry Service (aggregating metrics pulled from MCU).
+ *
+ * Estimated Logging Rate:
+ *   Periodic summary logged every 10 minutes.
+ */
+message MicroXrMcuSensorFusionReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "";
+  optional string reverse_domain_name = 1;
+
+  // Maximum and minimum latency between sensor hardware timestamp and orientation dispatch, in microseconds.
+  optional int32 max_latency_us = 2 [(unit) = UNIT_MICROSECONDS];
+  optional int32 min_latency_us = 3 [(unit) = UNIT_MICROSECONDS];
+
+  // Maximum and minimum algorithm processing execution time per batch, in microseconds.
+  optional int32 max_processing_time_us = 4 [(unit) = UNIT_MICROSECONDS];
+  optional int32 min_processing_time_us = 5 [(unit) = UNIT_MICROSECONDS];
+
+  // High watermark (peak occupancy) of the sensor fusion event queue.
+  optional int32 queue_high_water_mark = 6;
+
+  // Total count of measurements rejected by the attitude estimator.
+  optional int32 algorithm_rejections = 7;
+
+  // Time taken from controller start to filter convergence, in milliseconds.
+  optional int32 time_to_convergence_ms = 8 [(unit) = UNIT_MILLISECONDS];
+
+  // Total count of bias correction updates dispatched to virtual calibrated sensors.
+  optional int32 dispatched_bias_updates = 9;
+
+  // Cumulative count of measurements received per sensor type.
+  optional int32 accel_received = 10;
+  optional int32 gyro_received = 11;
+  optional int32 mag_received = 12;
+
+  // Cumulative count of measurements dropped due to queue overflow per sensor type.
+  optional int32 accel_dropped = 13;
+  optional int32 gyro_dropped = 14;
+  optional int32 mag_dropped = 15;
 }
