@@ -4,12 +4,16 @@ package android.os.statsd.wear.powermanager;
 
 import "frameworks/proto_logging/stats/atom_field_options.proto";
 import "frameworks/proto_logging/stats/atoms.proto";
+import "frameworks/proto_logging/stats/enums/wear/powermanager/enums.proto";
 
 option java_package = "com.android.os.wear.powermanager";
 option java_multiple_files = true;
 
 extend Atom {
   optional WearScreenOnRequestIssued wear_screen_on_request_issued = 1201
+      [(android.os.statsd.module_name) = "framework"];
+
+  optional SafeAbcTransactionReported safe_abc_transaction_reported = 1424
       [(android.os.statsd.module_name) = "framework"];
 }
 
@@ -24,4 +28,28 @@ extend Atom {
 message WearScreenOnRequestIssued {
   // Unused field, added to prevent this atom from being dropped by statsd.
   optional bool unused_field = 1;
+}
+
+/**
+ * Logged when an Asynchronous Binder Call (ABC) completes or times out in SafeAbcManager.
+ *
+ * Logged from:
+ *   frameworks/opt/wear/src/com/android/clockwork/power/SafeAbcManager.java
+ */
+message SafeAbcTransactionReported {
+    // The UID of the client receiving the ABC binder call.
+    optional int32 client_uid = 1 [(is_uid) = true];
+
+    // The name of the Binder API call.
+    optional SafeAbcTransactionName transaction_name = 2;
+
+    enum TransactionResult {
+        RESULT_UNSPECIFIED = 0;
+        RESULT_COMPLETED = 1;
+        RESULT_TIMED_OUT = 2;
+    }
+    optional TransactionResult result = 3;
+
+    // Duration in milliseconds from transaction start to completion or timeout.
+    optional int64 duration_millis = 4 [(unit) = UNIT_MILLISECONDS];
 }

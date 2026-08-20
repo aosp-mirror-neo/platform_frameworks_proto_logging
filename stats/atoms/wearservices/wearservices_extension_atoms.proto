@@ -119,6 +119,9 @@ extend Atom {
 
   optional WsWearTriggerDetachReported ws_wear_trigger_detach_reported = 1415
       [(module_name) = "wearservices"];
+
+  optional WsRankingMapUpdated ws_ranking_map_updated = 1423
+      [(module_name) = "wearservices"];
 }
 
 /**
@@ -628,3 +631,18 @@ message WsNotificationErrorDbExceptionCaught {
 message WsWearTriggerDetachReported {
   optional android.app.wearservices.TriggerDetachStatus status = 1;
 }
+
+/**
+ * Logged when a ranking map update occurs in WearServices.
+ *
+ * Logged from:
+ * vendor/google_clockwork_partners/packages/WearServices/src/com/google/wear/services/notification/stream/logging/NotificationStatsLogger.java
+ */
+message WsRankingMapUpdated {
+  // The ranking update flow action.
+  optional android.app.wearservices.NotificationFlowComponent action = 1;
+
+  // The number of items whose ranking fields get updated.
+  optional int32 updated_item_count = 2;
+}
+
