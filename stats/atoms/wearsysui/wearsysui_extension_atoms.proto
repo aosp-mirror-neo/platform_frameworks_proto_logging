@@ -322,6 +322,8 @@ message WearNotificationUiEventReported {
   // Instance of the notification or a given surface. This is needed since we
   // can have 1+ instances of HUN on top of each other from same app.
   optional int32 instance = 5;
+  // Whether the notification is branded or not.
+  optional bool is_branded = 6;
 }
 
 /**
