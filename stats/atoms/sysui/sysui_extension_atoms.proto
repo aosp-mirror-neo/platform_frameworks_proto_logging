@@ -23,6 +23,9 @@ import "frameworks/proto_logging/stats/atom_field_options.proto";
 import "frameworks/proto_logging/stats/enums/telephony/enums.proto";
 import "frameworks/proto_logging/stats/enums/os/enums.proto";
 
+option java_package = "com.android.os.sysui";
+option java_multiple_files = true;
+
 extend Atom {
   optional LockscreenShortcutSelected lockscreen_shortcut_selected = 611
       [(module_name) = "sysui"];
