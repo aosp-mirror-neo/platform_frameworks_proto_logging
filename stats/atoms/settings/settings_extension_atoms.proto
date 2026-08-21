@@ -68,6 +68,12 @@ message SettingsAppFunctionEvent {
 
   // Error code if the operations did not complete successfully.
   optional int32 error_code = 4;
+
+  // Enums for common preference keys.
+  repeated android.app.settings.SettingsPreferenceKey preference_key = 5;
+
+  // Raw string preference keys (for unmapped, dynamic, or long-tail keys).
+  repeated string raw_preference_key = 6;
 }
 
 

@@ -23,7 +23,9 @@ option java_multiple_files = true;
 
 import "frameworks/proto_logging/stats/atoms.proto";
 import "frameworks/proto_logging/stats/atom_field_options.proto";
+import "frameworks/proto_logging/stats/attribution_node.proto";
 import "frameworks/proto_logging/stats/enums/corenetworking/connectivity/enums.proto";
+import "frameworks/proto_logging/stats/enums/stats/connectivity/network_stack.proto";
 
 extend Atom {
   optional DailykeepaliveInfoReported daily_keepalive_info_reported = 650
@@ -40,6 +42,8 @@ extend Atom {
   optional SatisfiedByLocalNetworkRequests satisfied_by_local_network_requests =
       10247 [(module_name) = "connectivity"];
   optional DnsHttpsEndpointEventReported dns_https_endpoint_event_reported = 1341
+      [(module_name) = "connectivity"];
+  optional TcpHandshakeReported tcp_handshake_reported = 1425
       [(module_name) = "connectivity"];
 }
 
@@ -246,3 +250,29 @@ message DnsHttpsEndpointEventReported {
     // i.e. if the server response has errors that still allows for a successful user callback.
     optional int32 response_flags = 13 [default = 0];
 }
+
+/**
+ * Logs TCP handshake latency and success/failure.
+ *
+ * Logged from:
+ * packages/modules/Connectivity/
+ *
+ * Estimated Logging Rate:
+ * Peak: 100 times per minute | Avg: < 5000 per device per day
+ */
+message TcpHandshakeReported {
+    repeated AttributionNode attribution_node = 1;
+
+    // Latency of the TCP handshake attempt in milliseconds (time until established or error). Set to -1 if unavailable.
+    optional int32 handshake_latency_millis = 2 [default = -1, (unit) = UNIT_MILLISECONDS];
+
+    // Standard Linux errno (0 indicates success; positive errno on failure, e.g. ETIMEDOUT=110, ECONNREFUSED=111).
+    optional int32 error_code = 3;
+
+    // Transport type of the network used for the handshake.
+    optional android.stats.connectivity.TransportType transport_type = 4;
+
+    // Whether IPv6 was used for the TCP connection attempt (false indicates IPv4).
+    optional bool is_ipv6 = 5;
+}
+

@@ -36,6 +36,8 @@ extend Atom {
       [(module_name) = "nfc"];
   optional NfcAutoTransactReported nfc_auto_transact_reported = 1038
       [(module_name) = "nfc"];
+  optional NfcDynamicAidUpdateOccurred nfc_dynamic_aid_update_occurred = 1426
+      [(module_name) = "nfc"];
 }
 
 message NfcObserveModeStateChanged {
@@ -112,4 +114,66 @@ message NfcAutoTransactReported {
   // This measures the number of bytes in the frame that triggered the auto-transact.
   optional int32 frame_size = 2;
   optional android.nfc.NfcProprietaryFrameType frame_type = 3;
+}
+
+/**
+ * Logs when an app dynamically registers, updates, or unregisters AID groups at
+ * runtime.
+ *
+ * Logged from:
+ *   packages/modules/Nfc/NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java
+ *
+ * Estimated Logging Rate:
+ *   Event-driven. Logged whenever CardEmulation.registerAidGroupForService() or
+ *   CardEmulation.removeDynamicAidGroupForCategory() is invoked by an app.
+ */
+message NfcDynamicAidUpdateOccurred {
+  // The action taken on the dynamic AID group.
+  enum Action {
+    // Unknown or unspecified action.
+    ACTION_UNKNOWN = 0;
+    // A dynamic AID group was added or modified.
+    REGISTERED = 1;
+    // A dynamic AID group was removed/unregistered.
+    REMOVED = 2;
+  }
+
+  // The outcome status of the dynamic AID update request.
+  enum Status {
+    // Unknown or unspecified status.
+    STATUS_UNKNOWN = 0;
+    // The operation succeeded.
+    SUCCESS = 1;
+    // Failed because a matching service was not found.
+    FAILURE_SERVICE_NOT_FOUND = 2;
+    // Failed due to calling UID mismatch with service UID.
+    FAILURE_UID_MISMATCH = 3;
+    // Failed because one or more AIDs in the group were invalid.
+    FAILURE_INVALID_AID = 4;
+    // Failed to persist dynamic settings to internal XML storage.
+    FAILURE_PERSIST_FAILED = 5;
+    // Failed because the dynamic AID group was not found.
+    FAILURE_DYNAMIC_AID_GROUP_NOT_FOUND = 6;
+    // Failed because the AID group was not found in the local cache.
+    FAILURE_AID_GROUP_NOT_FOUND_IN_LOCAL_CACHE = 7;
+  }
+
+  // The UID of the calling application requesting the dynamic AID update.
+  optional int32 uid = 1 [(is_uid) = true];
+
+  // The category of the dynamic AID group (e.g., "payment", "other").
+  optional android.nfc.AidCategory category = 2;
+
+  // The list of AID hex strings contained in the updated dynamic AID group.
+  repeated string aids = 3;
+
+  // The matching type rule of the AIDs in this group (EXACT, PREFIX, or
+  // SUBSET).
+  repeated android.nfc.AidFilterType aid_filter_types = 4;
+
+  // The action performed (REGISTERED or REMOVED).
+  optional Action action = 5;
+
+  // The execution status/result of the update request.
+  optional Status status = 6;
 }
