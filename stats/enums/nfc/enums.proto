@@ -56,3 +56,24 @@ enum NfcProprietaryFrameType {
     NFC_FRAME_ECP_V1 = 1;
     NFC_FRAME_ECP_V2 = 2;
 }
+
+// Indicates the type of AID matching rule used in card emulation.
+enum AidFilterType {
+  // Unknown or unspecified AID matching rule.
+  AID_FILTER_TYPE_UNKNOWN = 0;
+  // Exact AID match rule (e.g., "F00102030405").
+  AID_FILTER_TYPE_EXACT = 1;
+  // Prefix AID match rule ending with '*' (e.g., "F001020304*").
+  AID_FILTER_TYPE_PREFIX = 2;
+  // Subset AID match rule ending with '#' (e.g., "F001020304#").
+  AID_FILTER_TYPE_SUBSET = 3;
+}
+
+// Indicates the category of an AID.
+enum AidCategory {
+  AID_CATEGORY_UNKNOWN = 0;
+  // Payment AID category.
+  AID_CATEGORY_PAYMENT = 1;
+  // Other AID category.
+  AID_CATEGORY_OTHER = 2;
+}
