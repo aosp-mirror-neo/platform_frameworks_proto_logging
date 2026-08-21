@@ -76,6 +76,15 @@ extend Atom {
   optional PhotopickerImageTranscodingDetailsLogged
       photopicker_image_transcoding_details_logged = 1416
       [(module_name) = "mediaprovider"];
+  optional PhotopickerLoadLatencyReported photopicker_load_latency_reported =
+      1436 [(module_name) = "mediaprovider"];
+  optional PhotopickerQueryLatencyReported photopicker_query_latency_reported =
+      1437 [(module_name) = "mediaprovider"];
+  optional PhotopickerSyncLatencyReported photopicker_sync_latency_reported =
+      1438 [(module_name) = "mediaprovider"];
+  optional PhotopickerThumbnailLatencyReported
+      photopicker_thumbnail_latency_reported = 1439
+      [(module_name) = "mediaprovider"];
 }
 
 /*
@@ -322,4 +331,110 @@ message PhotopickerImageTranscodingDetailsLogged {
   optional android.photopicker.ImageMimeType mime_type = 5;
   // Information of the output image after transcoding (-1 if not transcoded yet or unavailable).
   optional int64 transcoded_size_bytes = 6 [(unit) = UNIT_BYTES];
+}
+
+/**
+ * Logs end-to-end user-perceived UI load latencies for Photopicker views and grids.
+ *
+ * Logged from:
+ *   packages/providers/MediaProvider/photopicker/src/com/android/photopicker/core/events/PhotopickerEventLogger.kt
+ *
+ * Trigger point:
+ *   Logged when a Photopicker view or grid finishes its initial content load or startup sequence.
+ *
+ * Estimated logging rate:
+ *   Peak: 5 times in 10 sec | Avg: <20 in 1 day
+ */
+message PhotopickerLoadLatencyReported {
+  // Unique ID representing a single PhotoPicker session.
+  optional int32 session_id = 1;
+  // UI load operation timed.
+  optional android.photopicker.LoadOperation operation = 2;
+  // Total elapsed milliseconds from operation start to completion, measured via SystemClock.elapsedRealtime.
+  optional int32 total_time_taken_millis = 3 [(unit) = UNIT_MILLISECONDS];
+}
+
+/**
+ * Logs query execution latency for database and provider operations in Photopicker.
+ *
+ * Logged from:
+ *   packages/providers/MediaProvider/photopicker/src/com/android/photopicker/core/events/PhotopickerEventLogger.kt
+ *
+ * Trigger point:
+ *   Logged when a database or provider query completes execution.
+ *
+ * Estimated logging rate:
+ *   Peak: 10 times in 10 sec | Avg: <50 in 1 day
+ */
+message PhotopickerQueryLatencyReported {
+  // Unique ID representing a single PhotoPicker session.
+  optional int32 session_id = 1;
+  // Database or provider query operation executed.
+  optional android.photopicker.QueryOperation operation = 2;
+  // Wall-clock execution duration of the query in milliseconds, measured via SystemClock.elapsedRealtime.
+  optional int32 execution_time_millis = 3 [(unit) = UNIT_MILLISECONDS];
+  // Number of items returned in the query.
+  optional int32 items_count = 4;
+}
+
+/**
+ * Logs sync execution latency and scope across cloud and local providers in Photopicker.
+ *
+ * Logged from:
+ *   packages/providers/MediaProvider/photopicker/src/com/android/photopicker/core/events/PhotopickerEventLogger.kt
+ *
+ * Trigger point:
+ *   Logged when a media or album metadata sync operation completes or terminates.
+ *
+ * Estimated logging rate:
+ *   Peak: 2 times in 10 sec | Avg: <10 in 1 day
+ */
+message PhotopickerSyncLatencyReported {
+  // Unique ID representing a single PhotoPicker session.
+  optional int32 session_id = 1;
+  // Target provider for sync execution.
+  optional android.photopicker.SyncTarget sync_target = 2;
+  // Category of data targeted for sync.
+  optional android.photopicker.SyncData sync_data = 3;
+  // Type and scope of sync operation (e.g. full, incremental, reset).
+  optional android.photopicker.SyncType sync_type = 4;
+  // Total duration of the sync operation in milliseconds, measured via SystemClock.elapsedRealtime.
+  optional int32 sync_duration_millis = 5 [(unit) = UNIT_MILLISECONDS];
+  // Number of pages synced with CloudMediaProvider.
+  optional int32 synced_page_count = 6;
+  // Status of the sync operation upon completion or termination.
+  optional android.photopicker.SyncStatus sync_status = 7;
+}
+
+/**
+ * Logs consolidated session-level thumbnail loading metrics in Photopicker UI.
+ *
+ * Logged from:
+ *   packages/providers/MediaProvider/photopicker/src/com/android/photopicker/core/events/PhotopickerEventLogger.kt
+ *
+ * Trigger point:
+ *   Logged when a Photopicker session closes or is destroyed.
+ *
+ * Estimated logging rate:
+ *   Peak: 2 times per session | Avg: <10 in 1 day
+ */
+message PhotopickerThumbnailLatencyReported {
+  // Unique ID representing a single PhotoPicker session.
+  optional int32 session_id = 1;
+  // Source location of the thumbnail (LOCAL or REMOTE).
+  optional android.photopicker.ThumbnailSource source = 2;
+  // Total thumbnail load requests initiated by the UI.
+  optional int32 total_thumbnails_requested = 3;
+  // Number of thumbnails served from memory or disk cache.
+  optional int32 cache_hit_count = 4;
+  // Number of thumbnail fetches requiring network or disk backend (cache misses).
+  optional int32 cache_miss_count = 5;
+  // Average duration in milliseconds of openTypedAssetFile on cache misses, measured via SystemClock.elapsedRealtime.
+  optional int32 avg_cold_fetch_time_millis = 6 [(unit) = UNIT_MILLISECONDS];
+  // Worst-case single thumbnail cold-fetch duration in milliseconds, measured via SystemClock.elapsedRealtime.
+  optional int32 max_cold_fetch_time_millis = 7 [(unit) = UNIT_MILLISECONDS];
+  // Count of thumbnail loads cancelled mid-flight.
+  optional int32 cancelled_request_count = 8;
+  // Count of thumbnail errors (e.g. FileNotFoundException, IOException).
+  optional int32 failure_count = 9;
 }
