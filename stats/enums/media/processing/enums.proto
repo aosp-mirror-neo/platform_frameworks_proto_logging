@@ -74,6 +74,32 @@ enum Component {
   // Component that applies a fixed speed adjustment to the audio being
   // processed.
   COMPONENT_AUDIO_SPEED_ADJUSTMENT = 1;
+
+  // --- Video Effects Functional Categories (100-199) ---
+  // Color, contrast, tone, LUT, and alpha adjustments.
+  COMPONENT_EFFECT_COLOR = 100;
+  // Spatial, cropping, aspect-ratio, scaling, and geometric transformations.
+  COMPONENT_EFFECT_SPATIAL = 101;
+  // Blur, convolution, and spatial kernel filtering.
+  COMPONENT_EFFECT_CONVOLUTION = 102;
+  // Dynamic graphic, text, canvas, and bitmap overlays.
+  COMPONENT_EFFECT_OVERLAY = 103;
+  // Temporal, frame rate, and frame dropping modifications.
+  COMPONENT_EFFECT_TEMPORAL = 104;
+  // Raw pixel buffer and texture memory caching operations.
+  COMPONENT_EFFECT_BUFFER = 105;
+  // Fallback for custom or third-party video effect implementations.
+  COMPONENT_EFFECT_CUSTOM = 199;
+
+  // --- Audio Processors Functional Categories (200-299) ---
+  // Speed, pitch, and time-stretching processing.
+  COMPONENT_AUDIO_SPEED_AND_PITCH = 200;
+  // Volume, gain, downmixing, channel mixing, and routing.
+  COMPONENT_AUDIO_CHANNEL_MANIPULATION = 201;
+  // Temporal gating, silence trimming, and time-skipping.
+  COMPONENT_AUDIO_TEMPORAL_TRIM = 202;
+  // Fallback for custom or third-party audio processor implementations.
+  COMPONENT_AUDIO_PROCESSOR_CUSTOM = 299;
 }
 
 // Enumeration of the metrics that can be logged with a processing operation.
@@ -93,4 +119,18 @@ enum Metric {
   // Value type: fixed-float (4-decimal precision), divide by 1e4 to get the
   // speed adjustment factor from the logged value.
   METRIC_AUDIO_SPEED_ADJUSTMENT_FACTOR = 1;
+
+  // --- Quantitative Parameter Metrics (300-399) ---
+  // The playback speed multiplier applied by a speed change effect or audio processor.
+  // Value type: fixed-float (4-decimal precision), divide by 1e4 (e.g. 15000 = 1.5x).
+  METRIC_SPEED_MULTIPLIER = 300;
+
+  // The rotation angle in degrees applied to the video frame (e.g. 90, 180, 270).
+  METRIC_ROTATION_DEGREES = 301;
+
+  // The filter or convolution sample/fetch count (e.g. 1D/2D taps or sample kernel size).
+  METRIC_FILTER_SAMPLE_COUNT = 302;
+
+  // The total number of overlay items (e.g. watermarks, text boxes, images) composed in an overlay effect.
+  METRIC_OVERLAY_COUNT = 303;
 }
