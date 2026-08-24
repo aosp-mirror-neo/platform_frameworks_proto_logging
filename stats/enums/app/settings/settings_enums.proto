@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2177
+// Next ID: 2181
 enum Action {
 
     // Reserved for biometrics
@@ -2874,6 +2874,26 @@ enum Action {
     // ACTION: Auracast Live Mic > Setup Fail
     // SUBTYPE: BluetoothStatusCodes error code (Used for error distribution analysis)
     ACTION_AURACAST_LIVE_MIC_FAIL = 2176;
+
+    // ACTION: Transit onboarding
+    // Tracks whether the user changed the display option on exit.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_DISPLAY_OPTION_CHANGED_ON_EXIT = 2177;
+
+    // ACTION: Transit onboarding
+    // Tracks the user's final display option on exit.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_DISPLAY_OPTION_EXIT = 2178;
+
+    // ACTION: Transit onboarding
+    // Tracks whether the user changed the communication option on exit.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_COMMUNICATION_OPTION_CHANGED_ON_EXIT = 2179;
+
+    // ACTION: Transit onboarding
+    // Tracks the user's final communication option on exit.
+    // CATEGORY: SETTINGS
+    ACTION_TRANSIT_ONBOARDING_TRANSIT_COMMUNICATION_OPTION_EXIT = 2180;
 }
 
 /**
