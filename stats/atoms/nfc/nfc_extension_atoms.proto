@@ -38,6 +38,8 @@ extend Atom {
       [(module_name) = "nfc"];
   optional NfcDynamicAidUpdateOccurred nfc_dynamic_aid_update_occurred = 1426
       [(module_name) = "nfc"];
+  optional NfcRegisteredAidEntry nfc_registered_aid_entry =
+      10284 [(module_name) = "nfc"];
 }
 
 message NfcObserveModeStateChanged {
@@ -176,4 +178,33 @@ message NfcDynamicAidUpdateOccurred {
 
   // The execution status/result of the update request.
   optional Status status = 6;
+}
+
+/**
+ * Logs a single entry in the NFC Card Emulation registered AID cache.
+ *
+ * Pulled from:
+ *   packages/modules/Nfc/NfcNci/src/com/android/nfc/cardemulation/NfcAidPullAtomCallback.java
+ *
+ * Estimated Logging Rate:
+ *   Pulled periodically by statsd once per day.
+ *   Returns one atom instance per registered AID cache entry.
+ */
+message NfcRegisteredAidEntry {
+  // The UID of the application that registered this AID.
+  optional int32 uid = 1 [(is_uid) = true];
+
+  // The hex string representation of the registered AID (e.g.,
+  // "A0000000041010").
+  optional string aid = 2;
+
+  // The type of AID matching rule (EXACT, PREFIX, or SUBSET).
+  optional android.nfc.AidFilterType aid_filter_type = 3;
+
+  // The category of the AID service (e.g., "payment", "other").
+  optional android.nfc.AidCategory category = 4;
+
+  // True if this AID was registered dynamically at runtime via CardEmulation
+  // API; false if declared statically in the app's AndroidManifest.xml.
+  optional bool is_dynamic = 5;
 }
