@@ -89,6 +89,8 @@ extend Atom {
       [(module_name) = "microxr-vendor"];
   optional MicroXrMcuSensorFusionReported micro_xr_mcu_sensor_fusion_reported = 300014
       [(module_name) = "microxr-vendor"];
+  optional MicroXrMcuProximitySensorReported micro_xr_mcu_proximity_sensor_reported = 300015
+      [(module_name) = "microxr-vendor"];
 }
 
 /**
@@ -1227,4 +1229,61 @@ message MicroXrMcuSensorFusionReported {
   optional int32 accel_dropped = 13;
   optional int32 gyro_dropped = 14;
   optional int32 mag_dropped = 15;
+}
+
+/**
+ * Reports metrics for the Semtech SX9204 capacitive wear detection and proximity sensor
+ * (total capacitance, baseline average, offset, diff, range, and status registers across all 4 phases).
+ *
+ * Logged from:
+ *   AP Rust Telemetry Service (aggregating metrics pulled from MCU).
+ *
+ * Estimated Logging Rate:
+ *   Periodic summary logged every 10 minutes.
+ */
+message MicroXrMcuProximitySensorReported {
+  // Atoms logged from Vendor require a reverse domain name field.
+  // The expected value is "com.google.xr.calibration" or "";
+  optional string reverse_domain_name = 1;
+
+  // Status bit registers
+  optional int32 stat_a = 2;
+  optional int32 stat_b = 3;
+
+  // Phase 0 (Channel 0)
+  optional int32 ch0_use = 4;
+  optional int32 ch0_avg = 5;
+  optional int32 ch0_diff = 6;
+  optional int32 ch0_offset = 7;
+  optional int32 ch0_range = 8;
+
+  // Phase 1 (Channel 1)
+  optional int32 ch1_use = 9;
+  optional int32 ch1_avg = 10;
+  optional int32 ch1_diff = 11;
+  optional int32 ch1_offset = 12;
+  optional int32 ch1_range = 13;
+
+  // Phase 2 (Channel 2)
+  optional int32 ch2_use = 14;
+  optional int32 ch2_avg = 15;
+  optional int32 ch2_diff = 16;
+  optional int32 ch2_offset = 17;
+  optional int32 ch2_range = 18;
+
+  // Phase 3 (Channel 3)
+  optional int32 ch3_use = 19;
+  optional int32 ch3_avg = 20;
+  optional int32 ch3_diff = 21;
+  optional int32 ch3_offset = 22;
+  optional int32 ch3_range = 23;
+
+  // Fused offbody detector status: 0=UNKNOWN, 1=DON/WORN, 2=DOFF/NOT_WORN
+  optional int32 offbody_state = 24;
+
+  // Charging cradle docking state: 0=UNKNOWN, 1=IN_CRADLE, 2=OUT_OF_CRADLE
+  optional int32 cradle_state = 25;
+
+  // Physical temple hinge state: 0=UNFOLDED, 1=FOLDED
+  optional int32 hinge_state = 26;
 }

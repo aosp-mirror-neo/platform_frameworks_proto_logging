@@ -2191,6 +2191,7 @@ message Atom {
     extensions 300012; // MicroXrMcuVirtualHingeReported micro_xr_mcu_virtual_hinge_reported
     extensions 300013; // MicroXrLpaiCrashOccurred micro_xr_lpai_crash_occurred
     extensions 300014; // MicroXrMcuSensorFusionReported micro_xr_mcu_sensor_fusion_reported
+    extensions 300015; // MicroXrMcuProximitySensorReported micro_xr_mcu_proximity_sensor_reported
 
     extensions 349999; // TestGenericVendorAtomReported test_generic_vendor_atom_reported
 
