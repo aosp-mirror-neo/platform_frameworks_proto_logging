@@ -39,6 +39,8 @@ extend Atom {
   optional WearGestureExperienceEventReported
       wear_gesture_experience_event_reported = 1304
       [(module_name) = "framework"];
+  optional WearFalseGestureReported wear_false_gesture_reported = 1428
+      [(module_name) = "framework"];
 }
 
 // This file contains atom related to Gestures in Wear.
@@ -61,7 +63,10 @@ message WearGestureSubscriptionChanged {
  * Logged when a gesture event is reported.
  *
  * Logged from:
- * package: frameworks/opt/wear/src/com/android/clockwork/gesture
+ *   package: frameworks/opt/wear/src/com/android/clockwork/gesture
+ *
+ * Estimated Logging Rate:
+ *   Peak: 5 times per hour per device | Avg: 3 time per device per day
  */
 message WearGestureReported {
     // The gesture action of the event for local device use cases.
@@ -159,4 +164,19 @@ message WearHardwareButtonInteractionReported {
         // The hardware button was very long-pressed.
         HARDWARE_BUTTON_VERY_LONG_PRESSED = 4;
     }
+}
+
+/**
+ * Logged when a gesture is detected by the hardware but not subscribed to by any client.
+ * This is used to track false positive rates when telemetry mode is enabled.
+ *
+ * Logged from:
+ * package: frameworks/opt/wear/src/com/android/clockwork/gesture
+ *
+ * Estimated Logging Rate:
+ *   Peak: 2 times per hour per device | Avg: 10 time per device per day
+ */
+message WearFalseGestureReported {
+    // The raw gesture that was detected.
+    optional com.google.android.clockwork.physicalux.Gesture gesture = 1;
 }
