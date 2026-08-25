@@ -2167,6 +2167,8 @@ message Atom {
     extensions 1425; // TcpHandshakeReported tcp_handshake_reported
     extensions 1426; // NfcDynamicAidUpdateOccurred nfc_dynamic_aid_update_occurred
     extensions 1427; // PccAuditLogRecordInserted pcc_audit_log_record_inserted
+    extensions 1428; // WearFalseGestureReported wear_false_gesture_reported
+    extensions 1429; // SettingsApiProviderOperationReported settings_api_provider_operation_reported
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
@@ -16516,7 +16518,7 @@ message PerfettoUploaded {
     // "PERFETTO_CMD" prefix to make clear they are specific to perfetto_cmd.
     // This state exists because of legacy reasons (i.e. these values existed
     // before go/perfetto-monitoring was a thing).
-    // Next id: 66.
+    // Next id: 70.
     enum Event {
         PERFETTO_UNDEFINED = 0;
 
@@ -16586,6 +16588,10 @@ message PerfettoUploaded {
         PERFETTO_ON_TRACING_DISABLED = 4;
         PERFETTO_FINALIZE_TRACE_AND_EXIT = 11;
         PERFETTO_CMD_FW_REPORT_BEGIN = 49;
+        PERFETTO_REBOOT_TRACE_RECOVERED = 66;
+        PERFETTO_REBOOT_TRACE_UPLOAD_TIMEOUT = 67;
+        PERFETTO_REBOOT_TRACE_UPLOAD_LEFTOVER = 68;
+        PERFETTO_REBOOT_TRACE_PARSE_FAILED = 69;
         // Will be removed once incidentd is no longer used.
         PERFETTO_UPLOAD_INCIDENT_BEGIN = 8;
 

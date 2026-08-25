@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2181
+// Next ID: 2182
 enum Action {
 
     // Reserved for biometrics
@@ -2894,6 +2894,11 @@ enum Action {
     // Tracks the user's final communication option on exit.
     // CATEGORY: SETTINGS
     ACTION_TRANSIT_ONBOARDING_TRANSIT_COMMUNICATION_OPTION_EXIT = 2180;
+
+    // ACTION: Auracast Broadcast Sink > Caption Enabled from UMO or Settings
+    // Used to track caption activations from both the Universal Media Output
+    // and Settings page.
+    ACTION_BROADCAST_SINK_CAPTION_ENABLED = 2181;
 }
 
 /**
@@ -6848,4 +6853,47 @@ enum SettingsPreferenceKey {
   // Accessibility (3000+)
   SETTINGS_PREFERENCE_KEY_REMOVE_ANIMATIONS_TOGGLE = 3000;
   SETTINGS_PREFERENCE_KEY_REDUCE_WINDOW_BLURS_TOGGLE = 3001;
+}
+
+// Settings screen keys
+enum SettingsScreenKey {
+  SETTINGS_SCREEN_KEY_UNKNOWN = 0;
+  SETTINGS_SCREEN_KEY_NETWORK_PROVIDER = 1;
+  SETTINGS_SCREEN_KEY_CONNECTED_DEVICES = 2;
+  SETTINGS_SCREEN_KEY_DISPLAY = 3;
+  SETTINGS_SCREEN_KEY_DARK_THEME = 4;
+  SETTINGS_SCREEN_KEY_SOUND = 5;
+  SETTINGS_SCREEN_KEY_BATTERY = 6;
+  SETTINGS_SCREEN_KEY_LOCATION = 7;
+  SETTINGS_SCREEN_KEY_ACCESSIBILITY = 8;
+}
+
+// Caller source invoking Settings API providers
+enum SettingsApiCallerSource {
+  SETTINGS_API_CALLER_SOURCE_UNKNOWN = 0;
+  SETTINGS_API_CALLER_SOURCE_INTERNAL = 1;
+  SETTINGS_API_CALLER_SOURCE_API = 2;
+  SETTINGS_API_CALLER_SOURCE_APP_FUNCTION = 3;
+}
+
+// Operation requested on Settings API providers
+enum SettingsApiOperationType {
+  SETTINGS_API_OPERATION_TYPE_UNKNOWN = 0;
+  SETTINGS_API_OPERATION_TYPE_GET_PREFERENCES = 1;
+  SETTINGS_API_OPERATION_TYPE_GET_TYPE_SPECS = 2;
+  SETTINGS_API_OPERATION_TYPE_GET_SCREENS = 3;
+  SETTINGS_API_OPERATION_TYPE_SET_PREFERENCES = 4;
+}
+
+// Result / status of Settings API operations
+enum SettingsApiResult {
+  SETTINGS_API_RESULT_UNKNOWN = 0;
+  SETTINGS_API_RESULT_SUCCESS = 1;
+  SETTINGS_API_RESULT_FAILED = 2;
+  SETTINGS_API_RESULT_PRECONDITION_FAILED = 3;
+  SETTINGS_API_RESULT_PERMISSION_DENIED = 4;
+  SETTINGS_API_RESULT_NOT_FOUND = 5;
+  SETTINGS_API_RESULT_TIMEOUT = 6;
+  SETTINGS_API_RESULT_INVALID_ARGUMENT = 7;
+  SETTINGS_API_RESULT_CANCELLED = 8;
 }
