@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2181
+// Next ID: 2182
 enum Action {
 
     // Reserved for biometrics
@@ -2894,6 +2894,11 @@ enum Action {
     // Tracks the user's final communication option on exit.
     // CATEGORY: SETTINGS
     ACTION_TRANSIT_ONBOARDING_TRANSIT_COMMUNICATION_OPTION_EXIT = 2180;
+
+    // ACTION: Auracast Broadcast Sink > Caption Enabled from UMO or Settings
+    // Used to track caption activations from both the Universal Media Output
+    // and Settings page.
+    ACTION_BROADCAST_SINK_CAPTION_ENABLED = 2181;
 }
 
 /**
