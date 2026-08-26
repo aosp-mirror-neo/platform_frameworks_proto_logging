@@ -77,6 +77,9 @@ message VcnNetworkStateChanged {
     optional bool is_connected = 3;
     // Whether the network has NetworkAgent.VALIDATION_STATUS_VALID.
     optional bool is_validated = 4 [deprecated = true];
+    // Transports of the underlying network when the VCN network connected.
+    // If the underlying network is switched later, it is logged via VcnUnderlyingNetworkSwitched.
+    optional android.stats.vcn.TransportMask underlying_network = 5;
 }
 
 /**
@@ -116,6 +119,10 @@ message VcnUnderlyingNetworksStateChanged {
 
 /**
  * Log for selected underlying network changed on a particular VcnGatewayConnection.
+ *
+ * Note: This atom is strictly when the selected underlying network is changed.
+ * During initial VCN setup, the underlying network used to brought up the VCN
+ * network is logged via VcnNetworkStateChanged.
  *
  * Logged from:
  *   packages/modules/Connectivity/Vcn/service-b/src/com/android/server/vcn/VcnGatewayConnection.java
