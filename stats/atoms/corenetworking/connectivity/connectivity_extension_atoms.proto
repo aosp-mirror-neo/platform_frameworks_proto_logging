@@ -35,8 +35,10 @@ extend Atom {
   optional ConnectivityPermissionChangeListenerLatencyReported
       connectivity_permission_change_listener_latency_reported = 1138
       [(module_name) = "connectivity"];
-  optional LoopbackUsageReported loopback_usage_reported = 1216
-      [(module_name) = "connectivity_sdk30"];
+  optional LoopbackUsageReported loopback_usage_reported = 1216 [
+    (module_name) = "connectivity",
+    (module_name) = "connectivity_sdk30"
+  ];
   optional SatisfiedByLocalNetworkRequests satisfied_by_local_network_requests =
       10247 [(module_name) = "connectivity"];
   optional DnsHttpsEndpointEventReported dns_https_endpoint_event_reported = 1341
