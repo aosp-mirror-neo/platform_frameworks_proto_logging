@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2182
+// Next ID: 2183
 enum Action {
 
     // Reserved for biometrics
@@ -2899,6 +2899,10 @@ enum Action {
     // Used to track caption activations from both the Universal Media Output
     // and Settings page.
     ACTION_BROADCAST_SINK_CAPTION_ENABLED = 2181;
+
+    // ACTION: Auracast Broadcast Sink > Caption Duration
+    // Used to track caption session duration for broadcast sink.
+    ACTION_BROADCAST_SINK_CAPTION_DURATION = 2182;
 }
 
 /**
