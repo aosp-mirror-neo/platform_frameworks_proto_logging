@@ -26,6 +26,7 @@ enum FrameworkPrintJobResult {
   FrameworkPrintJobResult_COMPLETED = 1;
   FrameworkPrintJobResult_CANCELLED = 2;
   FrameworkPrintJobResult_FAILED = 3;
+  FrameworkPrintJobResult_ABANDONED = 4;
 }
 
 enum FrameworkColorMode {
