@@ -2237,12 +2237,13 @@ message NativeZygoteStarted {
  * An event means that a process exceeded its memory allocation.
  *
  * Estimated logging rate:
- *   On average, there should be less than one event per day.  Logging is throttled
- *   at 28 events per day.
+ *   On average, there should be less than one event per day.  However, there may be bursts and
+ *   logging is throttled at 104 events per day.
  */
 message MemoryLimiterOverLimitEvent {
   // The package UID of the process that exceeded its limit.
   optional int32 uid = 1 [(is_uid) = true];
+
   // The limit that was exceeded.
   enum Type {
     // A placeholder for unknown values.
@@ -2253,14 +2254,79 @@ message MemoryLimiterOverLimitEvent {
     LIMIT_TYPE_HIGH = 2;
     // The memory.swap.max limit.
     LIMIT_TYPE_SWAP = 3;
-    // The anon+rss limit.
+    // The anon+swap limit.
     LIMIT_TYPE_ANON_SWAP = 4;
   }
   optional Type type = 2;
-  // The memory limit as a percentage of available memory.
-  optional int32 limit_percent = 3 [(unit) = UNIT_PERCENTAGE];
-  // The absolute limit, int bytes.
+
+  // Deprecated in favor of the absolute limit.
+  optional int32 limit_percent = 3 [deprecated = true, (unit) = UNIT_PERCENTAGE];
+
+  // The absolute limit, in bytes.
   optional int64 limit_absolute = 4;
+
+  // The PID of the process that exceeded its limit, or -1 if this is a group event.
+  optional int32 pid = 5;
+
+  // The source of the limit that was exceeded.
+  enum Source {
+    // A placeholder for unknown values.
+    SOURCE_UNKNOWN = 0;
+    // The system limits (vendor-specified).
+    MEMORY_LIMITER_CONFIG = 1;
+    // Budgets from the manifest.
+    MANIFEST_MEMORY_BUDGET = 2;
+    // Dynamic budgets.
+    MEMORY_BUDGET_MANAGER = 3;
+    // Manual override.
+    MANUAL_OVERRIDE = 4;
+  }
+  optional Source source = 6;
+
+  // True if this is a UID event; false if this is a process event.
+  optional bool is_group_event = 7;
+
+  // The process state of the process or UID at the time the limit was exceeded.
+  optional android.app.ProcessStateEnum process_state = 8;
+
+  // Duration that the process or group has been in its current process_state at
+  // time of snapshot in milliseconds.
+  optional int64 time_in_state_ms = 9 [(unit) = UNIT_MILLISECONDS];
+
+  // Memory values: see the MemcgUidMemorySnapshot atom.  If is_group_event is true, these are
+  // taken from the UID cgroup files.  Otherwise these are taken from the process cgroup files.
+
+  // Amount of (resident) memory used in anonymous mappings such as brk(), sbrk(), and
+  // mmap (MAP_ANONYMOUS).
+  // Read from 'anon' field in memory.stat. Default is -1 if unavailable.
+  optional int32 anon_memory_in_kilobytes = 10 [default = -1, (unit) = UNIT_KILOBYTES];
+
+  // Amount of memory used to cache filesystem data, including tmpfs and shared memory.
+  // Read from 'file' field in memory.stat. Default is -1 if unavailable.
+  optional int32 file_memory_in_kilobytes = 11 [default = -1, (unit) = UNIT_KILOBYTES];
+
+  // Amount of total kernel memory, including (kernel_stack, pagetables, percpu, vmalloc, slab)
+  // in addition to other kernel memory use cases.
+  // Read from 'kernel' field in memory.stat. Default is -1 if unavailable.
+  optional int32 total_kernel_memory_in_kilobytes = 12 [default = -1, (unit) = UNIT_KILOBYTES];
+
+  // Amount of cached filesystem data that is swap-backed, such as tmpfs, shm segments, shared
+  // anonymous mmap()s.
+  // Read from 'shmem' field in memory.stat. Default is -1 if unavailable.
+  optional int32 shmem_memory_in_kilobytes = 13 [default = -1, (unit) = UNIT_KILOBYTES];
+
+  // Amount of cached filesystem data mapped with mmap().
+  // Read from 'file_mapped' field in memory.stat. Default is -1 if unavailable.
+  optional int32 file_mapped_memory_in_kilobytes = 14 [default = -1, (unit) = UNIT_KILOBYTES];
+
+  // Memory swap current as tracked by memcg. Read from the memory.swap.current
+  // field in memory.swap.current. Default is -1 if unavailable.
+  optional int32 memory_swap_current_in_kilobytes = 15 [default = -1, (unit) = UNIT_KILOBYTES];
+
+  // Cumulative number of times the process or UID hit its memory.high limit since cgroup
+  // creation.
+  // Read from 'high' field in memory.events. Default is -1 if unavailable.
+  optional int32 memory_high_count = 16 [default = -1, (unit) = UNIT_COUNT];
 }
 
 /**
