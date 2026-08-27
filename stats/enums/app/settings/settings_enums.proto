@@ -22,7 +22,7 @@ option java_multiple_files = true;
 /**
  * The action performed in this event
  */
-// Next ID: 2183
+// Next ID: 2186
 enum Action {
 
     // Reserved for biometrics
@@ -2903,6 +2903,18 @@ enum Action {
     // ACTION: Auracast Broadcast Sink > Caption Duration
     // Used to track caption session duration for broadcast sink.
     ACTION_BROADCAST_SINK_CAPTION_DURATION = 2182;
+
+    // ACTION: User added the Auracast Quick Settings tile
+    // CATEGORY: SETTINGS
+    QS_AURACAST_TILE_ADDED = 2183;
+
+    // ACTION: User removed the Auracast Quick Settings tile
+    // CATEGORY: SETTINGS
+    QS_AURACAST_TILE_REMOVED = 2184;
+
+    // ACTION: User clicked the Auracast Quick Settings tile
+    // CATEGORY: SETTINGS
+    ACTION_QS_AURACAST_TILE_CLICK = 2185;
 }
 
 /**
