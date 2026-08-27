@@ -369,3 +369,74 @@ enum ImageMimeType {
   MIME_HEIF = 1;
   MIME_HEIC = 2;
 }
+
+/*
+ UI load operations timed for latency reporting
+ */
+enum LoadOperation {
+  LOAD_OPERATION_UNSPECIFIED = 0;
+  LOAD_OPERATION_PHOTOS_GRID_FIRST_LOAD = 1;
+  LOAD_OPERATION_SEARCH_GRID_FIRST_LOAD = 2;
+  LOAD_OPERATION_COLLECTIONS_GRID_FIRST_LOAD = 3;
+  LOAD_OPERATION_ALBUM_MEDIA_GRID_FIRST_LOAD = 4;
+  LOAD_OPERATION_MEDIA_SETS_GRID_FIRST_LOAD = 5;
+  LOAD_OPERATION_MEDIA_SET_CONTENTS_GRID_FIRST_LOAD = 6;
+  LOAD_OPERATION_EMBEDDED_SESSION_STARTUP = 7;
+  LOAD_OPERATION_ACTIVITY_STARTUP = 8;
+}
+
+/*
+ Query operations executed by database or provider
+ */
+enum QueryOperation {
+  QUERY_OPERATION_UNSPECIFIED = 0;
+  // TODO(b/421892179) add query operations
+}
+
+/*
+ Target for provider sync execution
+ */
+enum SyncTarget {
+  SYNC_TARGET_UNSPECIFIED = 0;
+  SYNC_TARGET_LOCAL = 1;
+  SYNC_TARGET_CLOUD = 2;
+}
+
+/*
+ Data category targeted for sync
+ */
+enum SyncData {
+  SYNC_DATA_UNSPECIFIED = 0;
+  SYNC_DATA_MEDIA = 1;
+  SYNC_DATA_ALBUM = 2;
+  SYNC_DATA_COLLECTION = 3;
+}
+
+/*
+ Type/scope of sync operation
+ */
+enum SyncType {
+  SYNC_TYPE_UNSPECIFIED = 0;
+  SYNC_TYPE_FULL = 1;
+  SYNC_TYPE_INCREMENTAL = 2;
+  SYNC_TYPE_RESET = 3;
+}
+
+/*
+ Status of sync execution upon completion or termination
+ */
+enum SyncStatus {
+  SYNC_STATUS_UNSPECIFIED = 0;
+  SYNC_STATUS_SUCCESS = 1;
+  SYNC_STATUS_INCOMPLETE = 2;
+  SYNC_STATUS_FAILURE = 3;
+}
+
+/*
+ Source location of thumbnail images
+ */
+enum ThumbnailSource {
+  THUMBNAIL_SOURCE_UNSPECIFIED = 0;
+  THUMBNAIL_SOURCE_LOCAL = 1;
+  THUMBNAIL_SOURCE_REMOTE = 2;
+}

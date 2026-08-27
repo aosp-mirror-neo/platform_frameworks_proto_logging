@@ -2175,6 +2175,11 @@ message Atom {
     extensions 1433; // SessionManagerAddSessionsListenerReported session_manager_add_sessions_listener_reported
     extensions 1434; // TextServicesInternalServiceConnectionReported text_services_internal_service_connection_reported
     extensions 1435; // AudioMixSetRouteFlagsReported audio_mix_set_route_flags_reported
+    extensions 1436; // PhotopickerLoadLatencyReported photopicker_load_latency_reported
+    extensions 1437; // PhotopickerQueryLatencyReported photopicker_query_latency_reported
+    extensions 1438; // PhotopickerSyncLatencyReported photopicker_sync_latency_reported
+    extensions 1439; // PhotopickerThumbnailLatencyReported photopicker_thumbnail_latency_reported
+    extensions 1440; // AisealReady aiseal_ready (aiseal/aiseal_extension_atoms.proto)
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
@@ -2199,6 +2204,7 @@ message Atom {
     extensions 300012; // MicroXrMcuVirtualHingeReported micro_xr_mcu_virtual_hinge_reported
     extensions 300013; // MicroXrLpaiCrashOccurred micro_xr_lpai_crash_occurred
     extensions 300014; // MicroXrMcuSensorFusionReported micro_xr_mcu_sensor_fusion_reported
+    extensions 300015; // MicroXrMcuProximitySensorReported micro_xr_mcu_proximity_sensor_reported
 
     extensions 349999; // TestGenericVendorAtomReported test_generic_vendor_atom_reported
 

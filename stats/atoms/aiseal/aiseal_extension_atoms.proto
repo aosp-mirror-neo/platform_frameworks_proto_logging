@@ -1,0 +1,44 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.os.statsd.aiseal;
+
+import "frameworks/proto_logging/stats/atoms.proto";
+import "frameworks/proto_logging/stats/atom_field_options.proto";
+
+option java_package = "com.android.os.aiseal";
+option java_multiple_files = true;
+
+extend Atom {
+  optional AisealReady aiseal_ready = 1440
+      [(module_name) = "aiseal"];
+}
+
+/**
+ * Reports the AiSeal VM ready status.
+ * Logged from:
+ *   frameworks/native/services/aisealhostservice/src/atom.rs
+ */
+message AisealReady {
+  // The UID that requested the AiSeal compute operation.
+  optional int32 uid = 1 [(is_uid) = true];
+  // The latency of the operation in milliseconds.
+  optional int64 latency_millis = 2 [(unit) = UNIT_MILLISECONDS];
+  // Whether the operation succeeded.
+  optional bool success = 3;
+}
