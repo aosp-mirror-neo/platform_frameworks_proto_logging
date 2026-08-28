@@ -20162,6 +20162,7 @@ message Keystore2KeyOperationWithPurposeAndModesInfo {
         WRAP_KEY = 6;
         AGREE_KEY = 7;
         ATTEST_KEY = 8;
+        DECAPSULATE = 9;
     }
     // Purpose of the key operation.
     optional KeyPurpose purpose = 1;
