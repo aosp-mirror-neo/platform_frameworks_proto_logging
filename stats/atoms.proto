@@ -57,6 +57,7 @@ import "frameworks/proto_logging/stats/enums/bluetooth/hci/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/hfp/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/leaudio/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/smp/enums.proto";
+import "frameworks/proto_logging/stats/enums/contactsprovider/contactsprovider_enums.proto";
 import "frameworks/proto_logging/stats/enums/contexthub/enums.proto";
 import "frameworks/proto_logging/stats/enums/debug/enums.proto";
 import "frameworks/proto_logging/stats/enums/display/display_enums.proto";
@@ -2180,6 +2181,7 @@ message Atom {
     extensions 1438; // PhotopickerSyncLatencyReported photopicker_sync_latency_reported
     extensions 1439; // PhotopickerThumbnailLatencyReported photopicker_thumbnail_latency_reported
     extensions 1440; // AisealReady aiseal_ready (aiseal/aiseal_extension_atoms.proto)
+    extensions 1441; // RegisteredAppStoreStateChanged registered_app_store_state_changed
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
@@ -17406,6 +17408,10 @@ message ContactsProviderStatusReported {
     optional CallerAccountTypeOwnership caller_account_type_ownership = 13;
     // The sync adapter mode for the account of the operation's data .
     optional AccountSyncMode account_sync_mode = 14;
+    // Whether the operation is executed in batch/bulk context or as an individual API call.
+    optional android.stats.contactsprovider.OperationContext operation_context = 15;
+    // Mime types specified in the operation
+    repeated android.stats.contactsprovider.MimeType mime_type = 16;
 }
 
 /**
@@ -17650,6 +17656,9 @@ message VoiceCallSession {
 
     // The call state on call setup
     optional android.telephony.CallState call_state_on_setup = 45;
+
+    // Telecom telemetry ID for the call session
+    optional int32 telecom_telemetry_id = 46;
 }
 
 /**
@@ -20156,6 +20165,7 @@ message Keystore2KeyOperationWithPurposeAndModesInfo {
         WRAP_KEY = 6;
         AGREE_KEY = 7;
         ATTEST_KEY = 8;
+        DECAPSULATE = 9;
     }
     // Purpose of the key operation.
     optional KeyPurpose purpose = 1;
@@ -21585,6 +21595,10 @@ message PackageUninstallationReported {
     optional bool is_system = 8;
     // When this is true, user_ids != original_user_ids
     optional bool is_uninstall_for_users = 9;
+    // Whether the uninstallation is for a registered app store.
+    optional bool is_uninstalling_registered_app_store = 10;
+    // The UID of the package that called the uninstallation.
+    optional int32 calling_uid = 11 [(is_uid) = true];
 }
 
 /**

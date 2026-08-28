@@ -342,6 +342,12 @@ static void write_annotations(FILE* out, int argIndex, const AtomDecl& atomDecl,
 static int write_rust_method_body(FILE* out, const AtomDecl& atomDecl,
                                   const AtomDecl& attributionDecl, const int minApiLevel,
                                   const char* headerCrate) {
+    fprintf(out, "        // SAFETY: trivially safe\n");
+    fprintf(out, "        // __dropper is an exclusive reference to a non-null `AStatsEvent __event instance`.\n");
+    fprintf(out, "        // The object underlying the raw pointers lives for the entire function, so\n");
+    fprintf(out, "        // it is not deallocated while the raw pointers still exist. It is not\n");
+    fprintf(out, "        // accessed through references while the raw pointers exist, nor is it\n");
+    fprintf(out, "        // accessed from other threads concurrently.\n");
     fprintf(out, "        unsafe {\n");
     if (minApiLevel == API_Q) {
         fprintf(stderr, "TODO: Do we need to handle this case?");
@@ -908,6 +914,7 @@ int write_stats_log_rust(FILE* out, const Atoms& atoms, const AtomDecl& attribut
     fprintf(out, "\n");
     fprintf(out, "impl Drop for AStatsEventDropper {\n");
     fprintf(out, "    fn drop(&mut self) {\n");
+    fprintf(out, "        // SAFETY: `&mut self` is an exclusive reference to a non-null AStatsEvent\n");
     fprintf(out, "        unsafe { statspull_bindgen::AStatsEvent_release(self.0) }\n");
     fprintf(out, "    }\n");
     fprintf(out, "}\n");

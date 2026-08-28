@@ -45,6 +45,8 @@ extend Atom {
       [(module_name) = "framework"];
   optional PackageInstallerActivityDialogActionReported package_installer_activity_dialog_action_reported = 1417
       [(module_name) = "packageinstaller"];
+  optional RegisteredAppStoreStateChanged registered_app_store_state_changed =
+      1441 [(module_name) = "framework"];
 }
 
 /**
@@ -362,8 +364,24 @@ message PackageInstallerSessionReported {
     optional bool has_install_self_updates_permission = 62;
     // Whether installer has UPDATE_PACKAGES_WITHOUT_USER_ACTION permission.
     optional bool has_update_packages_without_user_action_permission = 63;
+
     // Whether this session was explicitly allowed for sideloading from unknown sources.
     optional bool session_allowed_for_unknown_sources = 64;
+
+    // --- Store status session ---
+
+    // Whether installer has INSTALL_PACKAGES_AS_REGISTERED_APP_STORE permission.
+    optional bool has_install_packages_as_registered_app_store_permission = 65;
+    // Whether the session is for installing a registered app store.
+    optional bool is_installing_registered_app_store = 66;
+    // Whether the session is for updating an app which was originally installed by the registered app store.
+    optional bool is_reclaimed_by_registered_app_store = 67;
+    // Whether the session is for installing or updating an app while the installer is requesting update ownership.
+    optional bool is_requesting_update_ownership = 68;
+    // Whether the session is created while the installer is in the foreground.
+    optional bool is_created_in_foreground = 69;
+    // Whether the session is completed while the installer is in the foreground.
+    optional bool is_completed_in_foreground = 70;
 }
 
 /**
@@ -713,4 +731,29 @@ message PackageInstallerActivityDialogActionReported {
 
     // The list with user action corresponding to the install stages.
     repeated UserAction user_actions = 3;
+}
+
+/**
+ * Logs the registered app store state changes.
+ *
+ * Pushed from:
+ *   frameworks/base/services/core/java/com/android/server/pm/RegisteredAppStoreController.java
+ */
+message RegisteredAppStoreStateChanged {
+    optional int32 uid = 1 [(is_uid) = true];
+    optional bool is_gained_status = 2;
+    optional bool is_lost_status_with_installs = 3;
+    optional bool is_lost_status_without_installs = 4;
+    enum Reason {
+        UNKNOWN = 0;
+        // Allowlist has changed
+        ALLOWLIST_CHANGED = 1;
+        // App has lost capabilities to be a store
+        CAPABILITY_CHANGED = 2;
+    }
+    optional Reason reason = 5;
+    // Whether the store has installed apps before
+    optional bool has_installed_apps = 6;
+    // Whether the device was in the supported region when the state changed
+    optional bool is_region_supported = 7;
 }
