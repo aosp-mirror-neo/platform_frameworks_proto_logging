@@ -3859,6 +3859,14 @@ message ScheduledJobStateChanged {
     // Parallel arrays for pending reasons and their cumulative durations respectively.
     repeated android.app.job.PendingJobReasonEnum pending_job_reasons = 57;
     repeated int64 pending_job_reasons_durations_ms = 58[(unit) = UNIT_MILLISECONDS];
+
+    enum Category {
+        CATEGORY_UNSPECIFIED = 0;
+        CATEGORY_NONE = 1;
+        CATEGORY_APP_UPDATES = 2;
+    }
+    // Category of the job. See JobInfo.Builder.setCategory().
+    optional Category category = 59;
 }
 
 /**
