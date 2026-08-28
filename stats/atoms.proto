@@ -2181,6 +2181,7 @@ message Atom {
     extensions 1438; // PhotopickerSyncLatencyReported photopicker_sync_latency_reported
     extensions 1439; // PhotopickerThumbnailLatencyReported photopicker_thumbnail_latency_reported
     extensions 1440; // AisealReady aiseal_ready (aiseal/aiseal_extension_atoms.proto)
+    extensions 1441; // RegisteredAppStoreStateChanged registered_app_store_state_changed
     extensions 9999; // Atom9999 atom_9999
     extensions 100182; // AuraFrameCrashOccurred aura_frame_crash_occurred
     // StatsdStats tracks platform atoms with ids up to 1500.
@@ -21590,6 +21591,10 @@ message PackageUninstallationReported {
     optional bool is_system = 8;
     // When this is true, user_ids != original_user_ids
     optional bool is_uninstall_for_users = 9;
+    // Whether the uninstallation is for a registered app store.
+    optional bool is_uninstalling_registered_app_store = 10;
+    // The UID of the package that called the uninstallation.
+    optional int32 calling_uid = 11 [(is_uid) = true];
 }
 
 /**
