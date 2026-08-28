@@ -57,6 +57,7 @@ import "frameworks/proto_logging/stats/enums/bluetooth/hci/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/hfp/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/leaudio/enums.proto";
 import "frameworks/proto_logging/stats/enums/bluetooth/smp/enums.proto";
+import "frameworks/proto_logging/stats/enums/contactsprovider/contactsprovider_enums.proto";
 import "frameworks/proto_logging/stats/enums/contexthub/enums.proto";
 import "frameworks/proto_logging/stats/enums/debug/enums.proto";
 import "frameworks/proto_logging/stats/enums/display/display_enums.proto";
@@ -17406,6 +17407,10 @@ message ContactsProviderStatusReported {
     optional CallerAccountTypeOwnership caller_account_type_ownership = 13;
     // The sync adapter mode for the account of the operation's data .
     optional AccountSyncMode account_sync_mode = 14;
+    // Whether the operation is executed in batch/bulk context or as an individual API call.
+    optional android.stats.contactsprovider.OperationContext operation_context = 15;
+    // Mime types specified in the operation
+    repeated android.stats.contactsprovider.MimeType mime_type = 16;
 }
 
 /**

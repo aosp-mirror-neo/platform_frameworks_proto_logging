@@ -1,0 +1,68 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package android.stats.contactsprovider;
+
+option java_outer_classname = "ContactsProviderProtoEnums";
+option java_multiple_files = true;
+
+// Common data types stored in ContactsProvider.
+// Exhaustive list of types defined in CommonDataKinds in
+// frameworks/base/core/java/android/provider/ContactsContract.java.
+// Any custom data types are logged as MIME_TYPE_CUSTOM_OTHER.
+enum MimeType {
+    MIME_TYPE_UNSPECIFIED = 0;
+    // Logged when a caller queries the generic Data table without a specific MIME type URI.
+    MIME_TYPE_GENERIC_DATA = 1;
+    MIME_TYPE_EMAIL = 2;
+    MIME_TYPE_PHONE = 3;
+    MIME_TYPE_STRUCTURED_NAME = 4;
+    MIME_TYPE_ORGANIZATION = 5;
+    MIME_TYPE_NICKNAME = 6;
+    MIME_TYPE_NOTE = 7;
+    MIME_TYPE_STRUCTURED_POSTAL = 8;
+    MIME_TYPE_GROUP_MEMBERSHIP = 9;
+    MIME_TYPE_PHOTO = 10;
+    MIME_TYPE_IM = 11;
+    MIME_TYPE_SIP_ADDRESS = 12;
+    MIME_TYPE_IDENTITY = 13;
+    MIME_TYPE_RELATION = 14;
+    MIME_TYPE_EVENT = 15;
+    MIME_TYPE_WEBSITE = 16;
+    MIME_TYPE_CUSTOM_OTHER = 17;
+}
+
+// Indicates whether the ApiType operation is executed in a grouped context
+// (batch/bulk) or as a standalone individual API call.
+enum OperationContext {
+    // Default value when the context is not specified or unknown.
+    OPERATION_CONTEXT_UNSPECIFIED = 0;
+
+    // The operation (insert, update, delete, or query) was invoked directly
+    // as a standalone API call (e.g., via ContentResolver#insert).
+    OPERATION_CONTEXT_INDIVIDUAL = 1;
+
+    // The operation was executed as part of an atomic batch transaction
+    // containing multiple ContentProviderOperations, invoked via the
+    // ContentProvider#applyBatch API.
+    OPERATION_CONTEXT_BATCH = 2;
+
+    // The operation was executed as part of a high-volume insertion,
+    // invoked via the ContentProvider#bulkInsert API.
+    OPERATION_CONTEXT_BULK = 3;
+}
