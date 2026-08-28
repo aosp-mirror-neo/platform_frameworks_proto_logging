@@ -17656,6 +17656,9 @@ message VoiceCallSession {
 
     // The call state on call setup
     optional android.telephony.CallState call_state_on_setup = 45;
+
+    // Telecom telemetry ID for the call session
+    optional int32 telecom_telemetry_id = 46;
 }
 
 /**
