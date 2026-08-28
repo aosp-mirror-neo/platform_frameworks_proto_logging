@@ -6347,6 +6347,12 @@ message AppCrashOccurred {
 
     // Total duration of delayed reads in milliseconds
     optional int64 total_delayed_reads_duration_millis = 22;
+
+    // Whether the app was installed by a registered app store.
+    optional bool is_installed_by_registered_app_store = 23;
+
+    // The UID of the installer.
+    optional int32 installer_uid = 24 [(is_uid) = true];
 }
 
 /**
@@ -6459,6 +6465,12 @@ message ANROccurred {
 
     // The id for the ANR event.
     optional int32 anr_id = 23;
+
+    // Whether the app was installed by a registered app store.
+    optional bool is_installed_by_registered_app_store = 24;
+
+    // The UID of the installer.
+    optional int32 installer_uid = 25 [(is_uid) = true];
 }
 
 /**
